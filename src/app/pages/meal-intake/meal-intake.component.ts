@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
-import { MenuBarComponent } from '../../components/menu-bar/menu-bar.component';
+import { MenuBarComponent } from '../../shared/components/menu-bar/menu-bar.component';
 import { MainOptionsComponent } from '../../shared/components/main-options/main-options.component';
-import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
-import { NotifComponent } from '../../components/notif/notif.component';
-import { BackComponent } from '../../components/back/back.component';
-import { AddIntakeComponent } from '../../components/add-intake/add-intake.component';
+import { SearchBarComponent } from '../../shared/components/search-bar/search-bar.component';
+import { NotifComponent } from '../../shared/components/notif/notif.component';
+import { BackComponent } from '../../shared/components/back/back.component';
+import { AddIntakeComponent } from '../../features/intakes/components/add-intake/add-intake.component';
 import { DisplayIntakeComponent } from '../../features/intakes/components/display-intake/display-intake.component';
-import { PrintAllIntakesComponent } from '../../components/print-all-intakes/print-all-intakes.component';
+import { PrintAllIntakesComponent } from '../../shared/components/print-all-intakes/print-all-intakes.component';
 import { IntakeDashboardComponent } from '../../features/intakes/components/intake-dashboard/intake-dashboard.component';
 
 @Component({

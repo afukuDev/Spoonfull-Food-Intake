@@ -5,185 +5,65 @@
   width: 100%;
   min-height: 100%;
   background-color: #CAECE5;
+  // max-width: 600px;
   margin: 0 auto;
   font-family: 'Quicksand', sans-serif;
   display: flex;
   flex-direction: column;
+
+  /* allow children to fit full width */
   align-items: stretch;
+
   box-sizing: border-box;
 
-  // Meal Selection Styles
+// Meal Selection Styles
   .meal-selection-container {
-    .patient-info-bar {
+    .selection-header {
+      text-align: center;
+      margin-bottom: 10px;
+      height: 80px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 4px;
-      padding-right: 16px;
-      border-right: 2px solid rgba(255, 255, 255, 0.3);
-      margin-right: 16px;
-
-      .patient-room {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: white;
-        background: rgba(255, 255, 255, 0.2);
-        padding: 2px 8px;
-        border-radius: 4px;
-        text-align: center;
-      }
-
-      .patient-name {
-        font-size: 1rem;
-        font-weight: 600;
-        color: white;
-      }
-    }
-
-    .selection-header {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      padding: 16px 20px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #00313C, #014d5e);
-      box-shadow: 0 4px 16px rgba(0, 49, 60, 0.35);
+      gap: 5px;
+      background: linear-gradient(135deg, #40C1AC, #2FA695);
+      box-shadow: 0 4px 12px rgba(64, 193, 172, 0.3);
+      padding: 15px 20px;
+        border-radius: 15px;
 
-      .label {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        flex: 1;
-
-        .label-heading-row {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          flex-wrap: wrap;
-          width: 100%;
-
-          .btn-patient-menu {
-            padding: 5px 12px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid #40C1AC;
-            color: #E6FEF9;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background 0.15s, color 0.15s;
-
-            &:hover {
-              background: #40C1AC;
-              color: #00313C;
-            }
-          }
-        }
-
-        h4 {
-          color: #ffffff;
-          font-weight: 800;
-          font-size: 18px;
-          margin: 0;
-          letter-spacing: 0.3px;
-          line-height: 1.2;
-        }
-
-        p {
-          color: #40C1AC;
-          font-size: 13px;
-          font-weight: 700;
-          margin: 0;
-          letter-spacing: 0.2px;
-        }
+      h4 {
+        color: white;
+        font-weight: 700;
+        font-size: 25px;
       }
 
-      .upload-section {
-        flex-shrink: 0;
-
-        .nav-button.primary {
-          background: linear-gradient(135deg, #40C1AC, #2FA695);
-          color: #ffffff;
-          font-size: 13px;
-          font-weight: 700;
-          padding: 10px 16px;
-          border-radius: 10px;
-          border: none;
-          cursor: pointer;
-          white-space: nowrap;
-          box-shadow:
-            0 3px 10px rgba(64, 193, 172, 0.4),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);
-          transition:
-            background 0.25s ease,
-            box-shadow 0.25s ease,
-            transform 0.15s ease,
-            opacity 0.25s ease;
-
-          &:hover {
-            background: linear-gradient(135deg, #2FA695, #258B7A);
-            transform: translateY(-1px);
-            box-shadow:
-              0 6px 16px rgba(47, 166, 149, 0.45),
-              inset 0 1px 0 rgba(255, 255, 255, 0.25);
-          }
-
-          &:active {
-            transform: translateY(0);
-            background: linear-gradient(135deg, #258B7A, #1F7A68);
-            box-shadow:
-              0 2px 6px rgba(31, 122, 104, 0.35),
-              inset 0 2px 4px rgba(0, 0, 0, 0.15);
-          }
-
-          // ── Disabled state: no meal type selected yet ──
-          &.disabled,
-          &:disabled {
-            cursor: not-allowed;
-            opacity: 0.45;
-            background: #B8D8D3;
-            color: rgba(0, 49, 60, 0.5);
-            box-shadow: none;
-            transform: none;
-
-            &:hover {
-              background: #B8D8D3;
-              transform: none;
-              box-shadow: none;
-            }
-
-            &:active {
-              background: #B8D8D3;
-              transform: none;
-              box-shadow: none;
-            }
-          }
-        }
+      p {
+        color: white;
+        font-size: 12px;
+        margin: 0;
       }
     }
 
     .meal-type-buttons {
       display: flex;
+      width: 100%;
+      min-height: 300px;
       flex-direction: column;
       gap: 15px;
       justify-content: center;
-      background: #FFFFFF;
+      align-items: center;
+      background: linear-gradient(135deg, #FFFFFF, #F8FFFE);
       border-radius: 16px;
-      padding: 20px;
-      border: 1px solid #B8D8D3;
-      box-shadow: 0 4px 12px rgba(0, 49, 60, 0.12);
+      padding: 10px;
       width: 100%;
       box-sizing: border-box;
 
       .meal-type-btn {
+        min-width: 200px;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: center; // Center content without icon
         padding: 20px;
         border: none;
         border-radius: 12px;
@@ -192,21 +72,6 @@
         cursor: pointer;
         transition: all 0.3s ease;
         text-align: center;
-        min-height: 125px;
-
-        &.before-meal::before {
-          content: '餐前';
-          font-size: 40px;
-          font-weight: 700;
-          color: white;
-        }
-
-        &.after-meal::before {
-          content: '餐後';
-          font-size: 40px;
-          font-weight: 700;
-          color: white;
-        }
 
         &:hover {
           transform: translateY(-2px);
@@ -218,47 +83,75 @@
         }
 
         &.selected {
-          border: 2px solid #40C1AC;
-          background: linear-gradient(135deg, #40C1AC, #2FA695);
+        border: 2px solid #40C1AC; /* teal highlight */
+        background: linear-gradient(135deg, #40C1AC, #2FA695);
+        color: white;
 
-          &::before {
-            color: white;
-          }
-        }
-
-        &.disabled,
-        &:disabled {
-          cursor: not-allowed;
-          opacity: 0.5;
-          background: #B8D8D3;
-          box-shadow: none;
-
-          &:hover {
-            transform: none;
-            box-shadow: none;
-          }
-
-          &::before {
-            color: #7A9B96;
-          }
-        }
-
-        .btn-text {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
+        .main-text {
           color: white;
+        }
+      }
+
+      &.disabled,
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        background: #B8D8D3; /* muted gray background */
+        box-shadow: none;
+
+        &:hover {
+          transform: none;
+          box-shadow: none;
+        }
+
+        .main-text {
+          color: #7A9B96; /* muted text color */
+        }
+      }
+
+      &.selected {
+        border: 2px solid #40C1AC; /* teal highlight */
+        background: linear-gradient(135deg, #40C1AC, #2FA695);
+        color: white;
+
+        .main-text {
+          color: white;
+        }
+      }
+
+      &.disabled,
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        background: #B8D8D3; /* muted gray background */
+        box-shadow: none;
+
+        &:hover {
+          transform: none;
+          box-shadow: none;
+        }
+
+        .main-text {
+          color: #7A9B96; /* muted text color */
+        }
+      }
+
+      .btn-text {
+        display: flex;
+        flex-direction: column;
+
+        .main-text {
           font-size: 40px;
           font-weight: 700;
-
-          .recorded-badge {
-            font-size: 12px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.75);
-            margin-top: 6px;
-            letter-spacing: 0.3px;
-          }
+          color: white;
+          margin-bottom: 4px;
         }
+
+        .sub-text {
+          font-size: 14px;
+          color: #7A9B96;
+        }
+      }
       }
     }
   }
@@ -267,7 +160,6 @@
   .scanner-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     margin-bottom: 10px;
     padding: 15px 20px;
     background: linear-gradient(135deg, #40C1AC, #2FA695);
@@ -321,11 +213,13 @@
   .qr-scanner-container {
     background: #FFFFFF;
     border-radius: 16px;
-    padding: 20px;
+    padding: 25px 20px;
     border: 1px solid #B8D8D3;
     box-shadow: 0 4px 12px rgba(0, 49, 60, 0.12);
-    width: 100%;
+
+    width: 100%; /* FULL WIDTH */
     box-sizing: border-box;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -338,7 +232,6 @@
 
       .start-scanner-btn {
         width: 100%;
-        max-width: 400px;
         padding: 15px;
         border: none;
         background: linear-gradient(135deg, #40C1AC, #2FA695);
@@ -348,7 +241,7 @@
         font-weight: 600;
         cursor: pointer;
         transition: all 0.3s ease;
-        margin-bottom: 10px;
+        margin-bottom: 20px;
 
         &:hover {
           background: linear-gradient(135deg, #2FA695, #258B7A);
@@ -377,13 +270,12 @@
           video {
             width: 100%;
             height: auto;
-            max-height: 200px;
             display: block;
           }
 
           .scanner-overlay {
             position: absolute;
-            top: 5%;
+            top: 0;
             left: 0;
             right: 0;
             bottom: 0;
@@ -480,6 +372,7 @@
   margin-top: 20px;
   border: 1px solid #B8D8D3;
   box-shadow: 0 4px 12px rgba(0, 49, 60, 0.12);
+
   flex-grow: 1;
   overflow-y: auto;
 }
@@ -503,17 +396,13 @@
 // Responsive Design
 @media screen and (min-width: 600px) {
   .main-container {
+
     .meal-selection-container {
       .meal-type-buttons {
-        flex-direction: column;
-        gap: 10px;
-        justify-content: center;
-        align-items: center;
+        gap: 20px;
 
         .meal-type-btn {
           flex: 1;
-          min-width: 250px;
-          min-height: 125px;
         }
       }
     }
@@ -545,42 +434,60 @@
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 49, 60, 0.1);
   border: 1px solid #B8D8D3;
+
+  /* ✅ Key changes */
   max-height: 420px;
   overflow-y: auto;
   overflow-x: hidden;
+
+  /* Layout preservation */
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
+
+  /* Smooth scrolling feel */
   scroll-behavior: smooth;
   padding: 15px;
 
-  h4 {
+  h4{
     margin-bottom: 10px;
   }
 }
 
-.patient-name {
+.patient-name{
   margin-bottom: 15px;
 }
 
-/* WebKit scrollbar */
-.meals-content::-webkit-scrollbar { width: 8px; }
-.meals-content::-webkit-scrollbar-track { background: transparent; }
+/* ---------------- SCROLLBAR POLISH (NON-BREAKING) ---------------- */
+
+/* WebKit browsers */
+.meals-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.meals-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .meals-content::-webkit-scrollbar-thumb {
   background-color: rgba(0, 49, 60, 0.25);
   border-radius: 4px;
 }
+
 .meals-content::-webkit-scrollbar-thumb:hover {
   background-color: rgba(0, 49, 60, 0.45);
 }
+
+/* Firefox */
 .meals-content {
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 49, 60, 0.35) transparent;
 }
 
+
 .day-section {
-  border: 1px solid #b8d8d3;
+  border: 1px solid #b8d8d3; /* subtle teal-gray */
   background: linear-gradient(135deg, #ffffff, #f9fdfd);
   padding: 12px;
   margin-bottom: 15px;
@@ -588,17 +495,17 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(0, 49, 60, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 49, 60, 0.08); /* subtle depth */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-  .day-header {
-    h3 {
+  .day-header{
+    h3{
       font-size: 18px;
-      font-weight: 800;
-      color: #00313C;
-      margin-bottom: 10px;
-      text-align: center;
-      width: 100%;
+    font-weight: 800;
+    color: #00313C;
+    margin-bottom: 10px;
+    text-align: center;
+    width: 100%;
     }
   }
 }
@@ -626,15 +533,15 @@
   box-shadow: 0 4px 12px rgba(0, 49, 60, 0.1);
 }
 
-.meal-card {
+.meal-card{
   display: flex;
   flex-direction: row;
   border-radius: 8px;
   gap: 10px;
   padding: 10px;
-  background: linear-gradient(135deg, #f9fefc, #ffffff);
+  background: linear-gradient(135deg, #f9fefc, #ffffff); /* light gradient for depth */
   box-shadow: 0 1px 4px rgba(0, 49, 60, 0.06);
-  border: 1px solid #cce7e3;
+  border: 1px solid #cce7e3; /* soft teal-gray */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &.selected {
@@ -642,13 +549,16 @@
   }
 }
 
-.meal-info {
+.meal-info{
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-
-  h4 { font-size: 18px; }
-  p  { font-size: 12px; }
+  h4{
+    font-size: 18px;
+  }
+  p{
+    font-size: 12px;
+  }
 }
 
 .meal-image {
@@ -675,7 +585,6 @@
   padding: 10px;
   background: linear-gradient(135deg, #FFFFFF, #F8FFFE);
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 49, 60, 0.1);
   flex-shrink: 0;
 
   h2 {
@@ -696,18 +605,24 @@ button {
   padding: 6px 9px;
   border: none;
   cursor: pointer;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   white-space: nowrap;
+
   transition:
     background 0.25s ease,
     box-shadow 0.25s ease,
     transform 0.15s ease,
     opacity 0.2s ease;
+
+  /* Subtle baseline depth */
   box-shadow: 0 1px 3px rgba(0, 49, 60, 0.08);
 }
+
+
 
 .nav-button.primary,
 .assign-meals-button,
@@ -742,37 +657,62 @@ button {
 /* ===============================
    LOADING OVERLAY & SPINNER
    =============================== */
-.loading-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(202, 236, 229, 0.85);
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(4px);
-}
 
-.spinner {
-  width: 56px;
-  height: 56px;
-  border: 6px solid rgba(64, 193, 172, 0.25);
-  border-top-color: #40C1AC;
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
-  margin-bottom: 16px;
-}
+   .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(202, 236, 229, 0.85); // matches your theme
+    z-index: 9999;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    backdrop-filter: blur(4px);
+  }
+  
+  .spinner {
+    width: 56px;
+    height: 56px;
+    border: 6px solid rgba(64, 193, 172, 0.25);
+    border-top-color: #40C1AC;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin-bottom: 16px;
+  }
+  
+  .loading-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #00313C;
+    letter-spacing: 0.5px;
+  }
+  
+  /* Spinner animation */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+.nav-button.primary{
+  &.disabled,
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        background: #B8D8D3; /* muted gray background */
+        box-shadow: none;
 
-.loading-text {
-  font-size: 16px;
-  font-weight: 700;
-  color: #00313C;
-  letter-spacing: 0.5px;
-}
+        &:hover {
+          transform: none;
+          box-shadow: none;
+        }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+        .main-text {
+          color: #7A9B96; /* muted text color */
+        }
+      }
 }
 
 .phase-loading {
@@ -786,242 +726,76 @@ button {
   p {
     color: #00313C;
     font-weight: 600;
-    font-size: 24px;
-  }
-}
-
-.outside-meal-time {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-  gap: 8px;
-  text-align: center;
-
-  h4 {
-    color: #00313C;
-    font-size: 18px;
-    font-weight: 700;
-    margin: 0;
-  }
-
-  p {
-    color: #6b7280;
     font-size: 14px;
-    margin: 0;
   }
 }
 
-.assignment-dialog-overlay {
+.spinner-small {
+  width: 32px;
+  height: 32px;
+  border: 4px solid rgba(64, 193, 172, 0.25);
+  border-top-color: #40C1AC;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.error-dialog-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(0, 49, 60, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  z-index: 2000;
-}
-
-.assignment-dialog {
-  width: min(420px, 100%);
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.assignment-dialog-title {
-  color: #00313C;
-  font-size: 24px;
-  font-weight: 700;
-}
-
-.assignment-dialog-message {
-  color: #35545d;
-  font-size: 18px;
-  line-height: 1.6;
-}
-
-.assignment-dialog-button {
-  align-self: flex-end;
-  min-width: 96px;
-  border: none;
-  border-radius: 10px;
-  background: #40C1AC;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-  padding: 10px 18px;
-  cursor: pointer;
-}
-
-.assignment-dialog-button:hover {
-  background: #2fa28f;
+  padding: 20px;
+  z-index: 10000;
 }
 
 .error-dialog {
-  border-top: 4px solid #e74c3c;
-}
-
-.error-title {
-  color: #e74c3c !important;
-}
-
-/* ============================================================
-   Per-patient today menu modal
-============================================================ */
-.patient-menu-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 49, 60, 0.55);
-  z-index: 1100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.patient-menu-dialog {
+  width: min(640px, 100%);
   background: #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 14px 38px rgba(0, 49, 60, 0.3);
-  width: 100%;
-  max-width: 520px;
-  max-height: 86vh;
-  display: flex;
-  flex-direction: column;
+  border-radius: 18px;
+  border: 2px solid #ff8f8f;
+  box-shadow: 0 24px 48px rgba(0, 49, 60, 0.25);
   overflow: hidden;
 }
 
-.patient-menu-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 18px;
-  background: #e8f7f3;
-  border-bottom: 1px solid #b8e0d3;
+.error-dialog__header {
+  background: #fff2f2;
+  color: #9f1d1d;
+  padding: 18px 22px;
 
-  .patient-menu-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #00313C;
-  }
-
-  .patient-menu-sub {
-    margin-top: 2px;
-    font-size: 0.82rem;
-    color: #4FAFA3;
-  }
-
-  .patient-menu-close {
-    background: none;
-    border: none;
-    font-size: 1.6rem;
-    line-height: 1;
-    color: #7a8a8d;
-    cursor: pointer;
-    padding: 0 4px;
-
-    &:hover { color: #00313C; }
-  }
-}
-
-.patient-menu-body {
-  padding: 16px 18px;
-  overflow-y: auto;
-  flex: 1;
-
-  .meal-section {
-    margin-bottom: 16px;
-    &:last-child { margin-bottom: 0; }
-  }
-
-  .meal-section-title {
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 6px 10px;
-    border-radius: 6px;
-    margin-bottom: 8px;
-
-    &.lunch { background: #fff8e1; color: #a07404; border: 1px solid #f5e3a4; }
-    &.dinner { background: #e6f0ff; color: #2a4e7a; border: 1px solid #b8cde8; }
-  }
-
-  .meal-list {
-    list-style: none;
+  h3 {
     margin: 0;
-    padding: 0 0 0 8px;
-
-    li {
-      padding: 6px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.95rem;
-      color: #00313C;
-      border-bottom: 1px solid #f0f4f3;
-
-      &:last-child { border-bottom: none; }
-
-      .dot { color: #4FAFA3; }
-
-      .meal-name { flex: 1; }
-
-      .first-tag {
-        padding: 1px 8px;
-        background: #c2851f;
-        color: #ffffff;
-        border-radius: 10px;
-        font-size: 0.72rem;
-        font-weight: 700;
-      }
-
-      .meal-plate {
-        color: #7a8a8d;
-        font-size: 0.82rem;
-      }
-
-      &.primary .meal-name {
-        font-weight: 700;
-      }
-    }
-  }
-
-  .meal-empty {
-    padding: 12px;
-    text-align: center;
-    color: #a63a23;
-    font-style: italic;
-    background: #fdecea;
-    border: 1px dashed #f4c2bb;
-    border-radius: 6px;
-    font-size: 0.88rem;
+    font-size: 24px;
+    font-weight: 700;
   }
 }
 
-.patient-menu-footer {
-  display: flex;
-  justify-content: center;
-  padding: 12px 18px;
-  border-top: 1px solid #e6ecea;
-  background: #f8fbfa;
+.error-dialog__body {
+  padding: 20px 22px 10px;
 
-  .patient-menu-btn-ok {
-    padding: 10px 30px;
-    background: #2d9f8c;
-    border: 1px solid #2d9f8c;
-    color: #ffffff;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-
-    &:hover { background: #1f8373; }
+  p {
+    margin: 0 0 10px;
+    color: #00313c;
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: break-word;
   }
+}
+
+.error-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 22px 20px;
+}
+
+.error-dialog__button {
+  border: none;
+  border-radius: 10px;
+  background: #00313c;
+  color: #ffffff;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
 }

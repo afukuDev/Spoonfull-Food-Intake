@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { MenuBarComponent } from '../../components/menu-bar/menu-bar.component';
-import { NotifComponent } from "../../components/notif/notif.component";
-import { WelcomeUserComponent } from "../../components/welcome-user/welcome-user.component";
-import { SearchBarComponent } from "../../components/search-bar/search-bar.component";
+import { MenuBarComponent } from '../../shared/components/menu-bar/menu-bar.component';
+import { NotifComponent } from "../../shared/components/notif/notif.component";
+import { WelcomeUserComponent } from "../../shared/components/welcome-user/welcome-user.component";
+import { SearchBarComponent } from "../../shared/components/search-bar/search-bar.component";
 import { DateContainerComponent } from "../../shared/components/date-container/date-container.component";
-import { DailyConsumptionComponent } from "../../components/daily-consumption/daily-consumption.component";
-import { NutrientIntakeComponent } from "../../components/nutrient-intake/nutrient-intake.component";
+import { DailyConsumptionComponent } from "../../shared/components/daily-consumption/daily-consumption.component";
+import { NutrientIntakeComponent } from "../../shared/components/nutrient-intake/nutrient-intake.component";
 import { Router } from '@angular/router';
 
 @Component({

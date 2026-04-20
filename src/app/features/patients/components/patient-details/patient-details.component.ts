@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { QrTestComponent } from '../../../../components/qr-test/qr-test.component';
+import { QrTestComponent } from '../qr-test/qr-test.component';
 import { PatientService } from '../../../../core/services/patient.service';
 import { RecommendedIntakeService } from '../../../../core/services/recommended-intake.service';
 import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
