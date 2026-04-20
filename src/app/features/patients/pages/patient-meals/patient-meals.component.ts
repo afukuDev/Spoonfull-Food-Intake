@@ -1,11 +1,11 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { MealAssignmentService } from '../../core/services/meal-assignment.service';
-import { PatientService } from '../../core/services/patient.service';
-import { DateService } from '../../core/services/date.service';
-import { MealAssignment } from '../../core/models/meal-assignment.mode';
-import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
+import { PatientService } from '../../../../core/services/patient.service';
+import { DateService } from '../../../../core/services/date.service';
+import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { LTCPatient } from '../../../../core/models/ltc-patient.model';
 import { Subscription, skip } from 'rxjs';
 
 import * as XLSX from 'xlsx';

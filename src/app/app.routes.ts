@@ -4,7 +4,7 @@ import { HomepageComponent } from './pages/homepage/homepage.component';
 import { MealIntakeComponent } from './pages/meal-intake/meal-intake.component';
 import { MealCatalogComponent } from './features/meals/pages/meal-catalog/meal-catalog.component';
 import { IngredientsComponent } from './pages/ingredients/ingredients.component';
-import { PatientInfoComponent } from './pages/patient-info/patient-info.component';
+import { PatientInfoComponent } from './features/patients/pages/patient-info/patient-info.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 
 import { authGuard } from './guards/auth.guard';

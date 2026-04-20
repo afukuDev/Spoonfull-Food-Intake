@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { MealsService } from '../../core/services/meals.service';
-import { PatientService } from '../../core/services/patient.service';
-import { MealAssignmentService } from '../../core/services/meal-assignment.service';
-import { DateService } from '../../core/services/date.service';
-import { Meal } from '../../core/models/meal.model';
-import { LTCPatient } from '../../core/models/ltc-patient.model';
-import { MealAssignment } from '../../core/models/meal-assignment.mode';
+import { MealsService } from '../../../../core/services/meals.service';
+import { PatientService } from '../../../../core/services/patient.service';
+import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
+import { DateService } from '../../../../core/services/date.service';
+import { Meal } from '../../../../core/models/meal.model';
+import { LTCPatient } from '../../../../core/models/ltc-patient.model';
+import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 

@@ -1,18 +1,18 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { QrTestComponent } from '../qr-test/qr-test.component';
-import { PatientService } from '../../core/services/patient.service';
-import { RecommendedIntakeService } from '../../core/services/recommended-intake.service';
-import { MealAssignmentService } from '../../core/services/meal-assignment.service';
-import { LTCPatient } from '../../core/models/ltc-patient.model';
-import { RecommendedIntake } from '../../core/models/recommended-intake.model';
+import { QrTestComponent } from '../../../../components/qr-test/qr-test.component';
+import { PatientService } from '../../../../core/services/patient.service';
+import { RecommendedIntakeService } from '../../../../core/services/recommended-intake.service';
+import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
+import { LTCPatient } from '../../../../core/models/ltc-patient.model';
+import { RecommendedIntake } from '../../../../core/models/recommended-intake.model';
 
 import jsQR from 'jsqr';
-import { GetAnalysisService } from '../../core/services/get-analysis.service';
-import { MealAssignment } from '../../core/models/meal-assignment.mode';
-import { MealsService } from '../../core/services/meals.service';
-import { RecommenderService } from '../../core/services/recommender.service';
-import { PlateTypeLabelPipe } from '../../shared/pipes/plate-type-label.pipe';
+import { GetAnalysisService } from '../../../../core/services/get-analysis.service';
+import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { MealsService } from '../../../../core/services/meals.service';
+import { RecommenderService } from '../../../../core/services/recommender.service';
+import { PlateTypeLabelPipe } from '../../../../shared/pipes/plate-type-label.pipe';
 
 interface MealIntakeChunk {
   result: number;

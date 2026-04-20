@@ -5,12 +5,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription, forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
-import { LTCPatient } from '../../core/models/ltc-patient.model';
-import { MealAssignment } from '../../core/models/meal-assignment.mode';
-import { Meal } from '../../core/models/meal.model';
-import { MealAssignmentService } from '../../core/services/meal-assignment.service';
-import { MealsService } from '../../core/services/meals.service';
-import { PatientService } from '../../core/services/patient.service';
+import { LTCPatient } from '../../../../core/models/ltc-patient.model';
+import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { Meal } from '../../../../core/models/meal.model';
+import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
+import { MealsService } from '../../../../core/services/meals.service';
+import { PatientService } from '../../../../core/services/patient.service';
 
 interface MealAssignmentForm {
   dayId: string;

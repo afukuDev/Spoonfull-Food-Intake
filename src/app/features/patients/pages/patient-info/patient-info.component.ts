@@ -1,32 +1,32 @@
 import { ChangeDetectorRef, Component, OnInit, HostListener } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 
-import { MenuBarComponent } from "../../components/menu-bar/menu-bar.component";
-import { BackComponent } from "../../components/back/back.component";
-import { SearchBarComponent } from "../../components/search-bar/search-bar.component";
-import { NotifComponent } from "../../components/notif/notif.component";
-import { MainOptionsComponent } from "../../shared/components/main-options/main-options.component";
-import { DateContainerComponent } from "../../shared/components/date-container/date-container.component";
-import { PatientCardComponent } from "../../components/patient-card/patient-card.component";
-import { MealAssignmentComponent } from "../../components/meal-assignment/meal-assignment.component";
+import { MenuBarComponent } from "../../../../components/menu-bar/menu-bar.component";
+import { BackComponent } from "../../../../components/back/back.component";
+import { SearchBarComponent } from "../../../../components/search-bar/search-bar.component";
+import { NotifComponent } from "../../../../components/notif/notif.component";
+import { MainOptionsComponent } from "../../../../shared/components/main-options/main-options.component";
+import { DateContainerComponent } from "../../../../shared/components/date-container/date-container.component";
+import { PatientCardComponent } from "../../../../components/patient-card/patient-card.component";
+import { MealAssignmentComponent } from "../../../../components/meal-assignment/meal-assignment.component";
 
 import { FormsModule } from '@angular/forms';
 import { filter } from 'rxjs';
 import { PatientDetailsComponent } from '../../components/patient-details/patient-details.component';
-import { CloudTestService } from '../../core/services/cloud-test.service';
+import { CloudTestService } from '../../../../core/services/cloud-test.service';
 import { EditPatientComponent } from "../../components/edit-patient/edit-patient.component";
 import { AddPatientComponent } from "../../components/add-patient/add-patient.component";
-import { WaterIntakeComponent } from "../../components/water-intake/water-intake.component";
-import { ProteinIntakeComponent } from "../../components/protein-intake/protein-intake.component";
-import { PatientMealsComponent } from "../../components/patient-meals/patient-meals.component";
-import { PatientIntakeComponent } from "../../components/patient-intake/patient-intake.component";
-import { DisplayPatientComponent } from "../../components/display-patient/display-patient.component";
-import { PrintAllPatientsComponent } from "../../components/print-all-patients/print-all-patients.component";
-import { IntakeService } from '../../core/services/intake.service';
-import { PatientService } from '../../core/services/patient.service';
-import { LTCPatient } from '../../core/models/ltc-patient.model';
-import { PatientAnalysisComponent } from '../../components/patient-analysis/patient-analysis.component';
-import { ViewIntakeComponent } from "../../components/view-intake/view-intake.component";
+import { WaterIntakeComponent } from "../../../../components/water-intake/water-intake.component";
+import { ProteinIntakeComponent } from "../../../../components/protein-intake/protein-intake.component";
+import { PatientMealsComponent } from '../../pages/patient-meals/patient-meals.component';
+import { PatientIntakeComponent } from "../../../../components/patient-intake/patient-intake.component";
+import { DisplayPatientComponent } from "../../../../components/display-patient/display-patient.component";
+import { PrintAllPatientsComponent } from "../../../../components/print-all-patients/print-all-patients.component";
+import { IntakeService } from '../../../../core/services/intake.service';
+import { PatientService } from '../../../../core/services/patient.service';
+import { LTCPatient } from '../../../../core/models/ltc-patient.model';
+import { PatientAnalysisComponent } from '../../../../components/patient-analysis/patient-analysis.component';
+import { ViewIntakeComponent } from "../../../../components/view-intake/view-intake.component";
 
 @Component({
   selector: 'app-patient-info',
