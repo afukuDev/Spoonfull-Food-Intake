@@ -3,12 +3,12 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { catchError, forkJoin, of, switchMap } from 'rxjs';
 
-import { IntakeService } from '../../services/intake.service';
+import { IntakeService } from '../../core/services/intake.service';
 
 
-import { IntakeRecord } from '../../models/food-intake.model';
-import { EstimationResult, FoodItem } from '../../models/estimation.model';
-import { EstimationService } from '../../services/estimate.service';
+import { IntakeRecord } from '../../core/models/food-intake.model';
+import { EstimationResult, FoodItem } from '../../core/models/estimation.model';
+import { EstimationService } from '../../core/services/estimate.service';
 
 @Component({
   selector: 'app-view-intake',

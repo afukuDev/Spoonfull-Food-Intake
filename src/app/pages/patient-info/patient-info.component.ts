@@ -13,7 +13,7 @@ import { MealAssignmentComponent } from "../../components/meal-assignment/meal-a
 import { FormsModule } from '@angular/forms';
 import { filter } from 'rxjs';
 import { PatientDetailsComponent } from '../../components/patient-details/patient-details.component';
-import { CloudTestService } from '../../services/cloud-test.service';
+import { CloudTestService } from '../../core/services/cloud-test.service';
 import { EditPatientComponent } from "../../components/edit-patient/edit-patient.component";
 import { AddPatientComponent } from "../../components/add-patient/add-patient.component";
 import { WaterIntakeComponent } from "../../components/water-intake/water-intake.component";
@@ -22,9 +22,9 @@ import { PatientMealsComponent } from "../../components/patient-meals/patient-me
 import { PatientIntakeComponent } from "../../components/patient-intake/patient-intake.component";
 import { DisplayPatientComponent } from "../../components/display-patient/display-patient.component";
 import { PrintAllPatientsComponent } from "../../components/print-all-patients/print-all-patients.component";
-import { IntakeService } from '../../services/intake.service';
-import { PatientService } from '../../services/patient.service';
-import { LTCPatient } from '../../models/ltc-patient.model';
+import { IntakeService } from '../../core/services/intake.service';
+import { PatientService } from '../../core/services/patient.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
 import { PatientAnalysisComponent } from '../../components/patient-analysis/patient-analysis.component';
 import { ViewIntakeComponent } from "../../components/view-intake/view-intake.component";
 

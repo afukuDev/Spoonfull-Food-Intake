@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { EngineeringService } from '../services/engineering.service';
+import { EngineeringService } from '../core/services/engineering.service';
 
 /**
  * Gates /engineering/* sub-routes behind the engineering-mode password session.

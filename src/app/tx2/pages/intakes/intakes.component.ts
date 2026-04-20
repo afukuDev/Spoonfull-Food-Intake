@@ -6,12 +6,12 @@ import { firstValueFrom, timeout } from 'rxjs';
 
 import { HeaderComponent } from '../../components/header/header.component';
 import { AddIntakeComponent } from '../../components/add-intake/add-intake.component';
-import { LTCPatient } from '../../../models/ltc-patient.model';
-import { PatientService } from '../../../services/patient.service';
-import { MealAssignmentService } from '../../../services/meal-assignment.service';
-import { DateService } from '../../../services/date.service';
-import { SettingsService } from '../../../services/settings.service';
-import { toISODate, isAssignmentForToday } from '../../../utils/meal.utils';
+import { LTCPatient } from '../../../core/models/ltc-patient.model';
+import { PatientService } from '../../../core/services/patient.service';
+import { MealAssignmentService } from '../../../core/services/meal-assignment.service';
+import { DateService } from '../../../core/services/date.service';
+import { SettingsService } from '../../../core/services/settings.service';
+import { toISODate, isAssignmentForToday } from '../../../core/utils/meal.utils';
 
 @Component({
   selector: 'app-intakes',

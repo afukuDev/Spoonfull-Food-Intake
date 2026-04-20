@@ -4,14 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { forkJoin, Observable } from 'rxjs';
 
-import { PatientService } from '../../services/patient.service';
-import { MealAssignmentService } from '../../services/meal-assignment.service';
-import { DateService } from '../../services/date.service';
-import { SettingsService } from '../../services/settings.service';
-import { LTCPatient } from '../../models/ltc-patient.model';
-import { Meal } from '../../models/meal.model';
-import { MealAssignment } from '../../models/meal-assignment.mode';
-import { toISODate, getSlotKey } from '../../utils/meal.utils';
+import { PatientService } from '../../core/services/patient.service';
+import { MealAssignmentService } from '../../core/services/meal-assignment.service';
+import { DateService } from '../../core/services/date.service';
+import { SettingsService } from '../../core/services/settings.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { Meal } from '../../core/models/meal.model';
+import { MealAssignment } from '../../core/models/meal-assignment.mode';
+import { toISODate, getSlotKey } from '../../core/utils/meal.utils';
 
 interface WeekDay {
   label: string;

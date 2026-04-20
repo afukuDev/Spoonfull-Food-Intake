@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { EngineeringService, ModuleConfig } from '../../services/engineering.service';
+import { EngineeringService, ModuleConfig } from '../../core/services/engineering.service';
 
 @Component({
   selector: 'app-engineering',

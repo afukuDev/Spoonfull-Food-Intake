@@ -3,8 +3,8 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
-import { LTCPatient } from '../../models/ltc-patient.model';
-import { PatientService } from '../../services/patient.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { PatientService } from '../../core/services/patient.service';
 
 @Component({
   selector: 'app-display-patient',

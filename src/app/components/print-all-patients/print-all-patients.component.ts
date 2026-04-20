@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LTCPatient } from '../../models/ltc-patient.model';
-import { PatientService } from '../../services/patient.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { PatientService } from '../../core/services/patient.service';
 
 @Component({
   selector: 'app-print-all-patients',

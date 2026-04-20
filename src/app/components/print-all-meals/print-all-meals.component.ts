@@ -1,10 +1,10 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { Meal } from '../../models/meal.model';
-import { MealsService } from '../../services/meals.service';
-import { IngredientsService } from '../../services/ingredients.service';
-import { SettingsService } from '../../services/settings.service';
-import { DateService } from '../../services/date.service';
-import { Ingredient } from '../../models/ingredient.model';
+import { Meal } from '../../core/models/meal.model';
+import { MealsService } from '../../core/services/meals.service';
+import { IngredientsService } from '../../core/services/ingredients.service';
+import { SettingsService } from '../../core/services/settings.service';
+import { DateService } from '../../core/services/date.service';
+import { Ingredient } from '../../core/models/ingredient.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin, Observable } from 'rxjs';
@@ -12,7 +12,7 @@ import { PlateTypeLabelPipe } from '../../pipes/plate-type-label.pipe';
 import {
   getMealCode as sharedGetMealCode,
   formatOpenDateLabel,
-} from '../../utils/meal.utils';
+} from '../../core/utils/meal.utils';
 
 @Component({
   selector: 'app-print-all-meals',

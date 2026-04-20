@@ -1,16 +1,16 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
-import { LTCPatient } from '../../models/ltc-patient.model';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
 import { Subscription } from 'rxjs';
-import { PatientService } from '../../services/patient.service';
-import { IntakeService } from '../../services/intake.service';
+import { PatientService } from '../../core/services/patient.service';
+import { IntakeService } from '../../core/services/intake.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IntakeRecord } from '../../models/food-intake.model';
+import { IntakeRecord } from '../../core/models/food-intake.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
-import { DateService } from '../../services/date.service';
+import { DateService } from '../../core/services/date.service';
 
 @Component({
   selector: 'app-patient-intake',

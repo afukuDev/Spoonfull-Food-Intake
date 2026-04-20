@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { IntakeService } from '../../services/intake.service';
-import { IntakeRecord } from '../../models/food-intake.model';
+import { IntakeService } from '../../core/services/intake.service';
+import { IntakeRecord } from '../../core/models/food-intake.model';
 
 interface PatientSummary {
   ltcPatientId: number;

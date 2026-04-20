@@ -2,11 +2,11 @@ import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { forkJoin, Subscription, interval, skip } from 'rxjs';
-import { IntakeService } from '../../services/intake.service';
-import { PatientService } from '../../services/patient.service';
-import { DateService } from '../../services/date.service';
-import { IntakeRecord } from '../../models/food-intake.model';
-import { LTCPatient } from '../../models/ltc-patient.model';
+import { IntakeService } from '../../core/services/intake.service';
+import { PatientService } from '../../core/services/patient.service';
+import { DateService } from '../../core/services/date.service';
+import { IntakeRecord } from '../../core/models/food-intake.model';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
 
 interface RecentUpload {
   patientId: number;

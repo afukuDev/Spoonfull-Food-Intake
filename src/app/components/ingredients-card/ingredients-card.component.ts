@@ -1,10 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 
-import { Ingredient } from '../../models/ingredient.model';
-import { FoodGroupService } from '../../services/food-group.service';
-import { FoodGroup } from '../../models/food-group.model';
-import { NutrientService } from '../../services/nutrient.service';
-import { Nutrient } from '../../models/nutrient.model';
+import { Ingredient } from '../../core/models/ingredient.model';
+import { FoodGroupService } from '../../core/services/food-group.service';
+import { FoodGroup } from '../../core/models/food-group.model';
+import { NutrientService } from '../../core/services/nutrient.service';
+import { Nutrient } from '../../core/models/nutrient.model';
 
 @Component({
   selector: 'app-ingredients-card',

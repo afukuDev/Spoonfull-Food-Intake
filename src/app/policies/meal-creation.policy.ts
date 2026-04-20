@@ -1,4 +1,4 @@
-import { Meal, MenuMode } from '../models/meal.model';
+import { Meal, MenuMode } from '../core/models/meal.model';
 
 /**
  * Rule A — 菜色新增唯一性查重

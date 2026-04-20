@@ -5,7 +5,7 @@ import { routes } from './app.routes';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideHttpClient } from '@angular/common/http';
 import { environment } from '../environments/environment';
-import { SettingsService } from './services/settings.service';
+import { SettingsService } from './core/services/settings.service';
 import { getApp } from '@firebase/app';
 
 function initializeAppSettings(settingsService: SettingsService) {

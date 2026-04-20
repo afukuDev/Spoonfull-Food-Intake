@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { Patient } from '../models/patient.model';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 import { LTCPatient } from '../models/ltc-patient.model';
 
 @Injectable({

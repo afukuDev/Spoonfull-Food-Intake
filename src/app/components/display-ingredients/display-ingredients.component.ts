@@ -3,8 +3,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { IngredientsCardComponent } from "../ingredients-card/ingredients-card.component";
-import { IngredientsService } from '../../services/ingredients.service';
-import { Ingredient } from '../../models/ingredient.model';
+import { IngredientsService } from '../../core/services/ingredients.service';
+import { Ingredient } from '../../core/models/ingredient.model';
 
 @Component({
   selector: 'app-display-ingredients',

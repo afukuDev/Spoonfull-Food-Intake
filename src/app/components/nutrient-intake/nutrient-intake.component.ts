@@ -3,9 +3,9 @@ import { SeeHistoryButtonComponent } from "../see-history-button/see-history-but
 import { IntakeLegendComponent } from "../intake-legend/intake-legend.component";
 
 import { PieChartComponent } from "../pie-chart/pie-chart.component";
-import { FoodGroupService } from '../../services/food-group.service';
-import { LTCPatient } from '../../models/ltc-patient.model';
-import { PatientService } from '../../services/patient.service';
+import { FoodGroupService } from '../../core/services/food-group.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { PatientService } from '../../core/services/patient.service';
 import { CommonModule } from '@angular/common';
 
 @Component({

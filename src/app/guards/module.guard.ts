@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { EngineeringService } from '../services/engineering.service';
+import { EngineeringService } from '../core/services/engineering.service';
 import { firstValueFrom, filter, take } from 'rxjs';
 
 const ROUTE_TO_MODULE: Record<string, string> = {

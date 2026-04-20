@@ -2,7 +2,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { EngineeringService } from '../../services/engineering.service';
+import { EngineeringService } from '../../core/services/engineering.service';
 
 interface MenuOption {
   text: string;

@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { SearchBarComponent } from "../search-bar/search-bar.component";
 import { NotificationComponent } from "../notif/notif.component";
-import { SettingsService } from '../../../services/settings.service';
+import { SettingsService } from '../../../core/services/settings.service';
 
 interface MenuOption {
   text: string;

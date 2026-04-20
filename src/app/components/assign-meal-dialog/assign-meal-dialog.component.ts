@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Meal } from '../../models/meal.model';
-import { LTCPatient } from '../../models/ltc-patient.model';
-import { MealAssignmentService, BulkAssignResponse } from '../../services/meal-assignment.service';
-import { PatientService } from '../../services/patient.service';
+import { Meal } from '../../core/models/meal.model';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { MealAssignmentService, BulkAssignResponse } from '../../core/services/meal-assignment.service';
+import { PatientService } from '../../core/services/patient.service';
 
 type AssignMode = 'all' | 'manual';
 

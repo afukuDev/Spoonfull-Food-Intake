@@ -2,11 +2,11 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
-import { Meal } from '../../models/meal.model';
-import { MealsService } from '../../services/meals.service';
-import { DateService } from '../../services/date.service';
-import { SettingsService } from '../../services/settings.service';
-import { toISODate, compactDate } from '../../utils/meal.utils';
+import { Meal } from '../../core/models/meal.model';
+import { MealsService } from '../../core/services/meals.service';
+import { DateService } from '../../core/services/date.service';
+import { SettingsService } from '../../core/services/settings.service';
+import { toISODate, compactDate } from '../../core/utils/meal.utils';
 
 @Component({
   selector: 'app-add-meal-excel-import',

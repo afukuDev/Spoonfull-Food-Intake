@@ -3,24 +3,24 @@ import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { MealsService } from '../../services/meals.service';
-import { DateService } from '../../services/date.service';
+import { MealsService } from '../../core/services/meals.service';
+import { DateService } from '../../core/services/date.service';
 import { PlateTypeLabelPipe } from '../../pipes/plate-type-label.pipe';
-import { Meal } from '../../models/meal.model';
+import { Meal } from '../../core/models/meal.model';
 
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 import { forkJoin, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
-import { SettingsService } from '../../services/settings.service';
+import { SettingsService } from '../../core/services/settings.service';
 import { AssignMealDialogComponent } from '../assign-meal-dialog/assign-meal-dialog.component';
-import { BulkAssignResponse } from '../../services/meal-assignment.service';
+import { BulkAssignResponse } from '../../core/services/meal-assignment.service';
 import {
   getMealCode as sharedGetMealCode,
   getSlotKey,
   formatDayLabel as sharedFormatDayLabel,
   formatOpenDateLabel,
-} from '../../utils/meal.utils';
+} from '../../core/utils/meal.utils';
 
 @Component({
   selector: 'app-display-meal',

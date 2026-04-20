@@ -1,10 +1,10 @@
 import { Component, OnInit, OnChanges, SimpleChanges, Input, EventEmitter, Output, ElementRef, HostListener } from '@angular/core';
-import { PatientService } from '../../services/patient.service';
-import { RecommendedIntakeService } from '../../services/recommended-intake.service';
-import { LTCPatient } from '../../models/ltc-patient.model';
-import { RecommendedIntake } from '../../models/recommended-intake.model';
+import { PatientService } from '../../core/services/patient.service';
+import { RecommendedIntakeService } from '../../core/services/recommended-intake.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { RecommendedIntake } from '../../core/models/recommended-intake.model';
 
-import { Meal } from '../../models/meal.model';
+import { Meal } from '../../core/models/meal.model';
 import { Router } from '@angular/router';
 
 @Component({

@@ -2,10 +2,10 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { skip, Subscription } from 'rxjs';
-import { MealsService } from '../../services/meals.service';
-import { DateService } from '../../services/date.service';
-import { Meal } from '../../models/meal.model';
-import { compactDate, getMealMode } from '../../utils/meal.utils';
+import { MealsService } from '../../core/services/meals.service';
+import { DateService } from '../../core/services/date.service';
+import { Meal } from '../../core/models/meal.model';
+import { compactDate, getMealMode } from '../../core/utils/meal.utils';
 
 @Component({
   selector: 'app-todays-meal',

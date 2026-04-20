@@ -1,7 +1,7 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
 import { SeeHistoryButtonComponent } from "../see-history-button/see-history-button.component";
-import { Patient } from '../../models/patient.model';
-import { PatientService } from '../../services/patient.service';
+import { Patient } from '../../core/models/patient.model';
+import { PatientService } from '../../core/services/patient.service';
 
 @Component({
   selector: 'app-bp-card',

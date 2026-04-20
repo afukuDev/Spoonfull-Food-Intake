@@ -5,18 +5,18 @@ import { Router, RouterModule } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { saveAs } from 'file-saver';
 
-import { MealsService, MergePreviewResponse } from '../../services/meals.service';
-import { MealAssignmentService } from '../../services/meal-assignment.service';
-import { IntakeService } from '../../services/intake.service';
-import { DateService } from '../../services/date.service';
-import { SettingsService } from '../../services/settings.service';
-import { Meal, MenuMode } from '../../models/meal.model';
+import { MealsService, MergePreviewResponse } from '../../core/services/meals.service';
+import { MealAssignmentService } from '../../core/services/meal-assignment.service';
+import { IntakeService } from '../../core/services/intake.service';
+import { DateService } from '../../core/services/date.service';
+import { SettingsService } from '../../core/services/settings.service';
+import { Meal, MenuMode } from '../../core/models/meal.model';
 import { PlateTypeLabelPipe } from '../../pipes/plate-type-label.pipe';
 import {
   getMealCode as sharedGetMealCode,
   formatDayLabel,
   formatOpenDateLabel,
-} from '../../utils/meal.utils';
+} from '../../core/utils/meal.utils';
 import {
   findDuplicateMealNames,
   buildDuplicateErrorMessage,

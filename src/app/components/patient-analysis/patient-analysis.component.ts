@@ -10,11 +10,11 @@ import { CommonModule } from '@angular/common';
 import { Chart, registerables } from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { ActivatedRoute } from '@angular/router';
-import { PatientService } from '../../services/patient.service';
-import { LTCPatient } from '../../models/ltc-patient.model';
+import { PatientService } from '../../core/services/patient.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
 import { Subscription } from 'rxjs';
 import { FormsModule } from '@angular/forms';
-import { RecommenderService } from '../../services/recommender.service';
+import { RecommenderService } from '../../core/services/recommender.service';
 
 Chart.register(...registerables, annotationPlugin);
 

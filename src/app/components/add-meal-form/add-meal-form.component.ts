@@ -5,15 +5,15 @@ import { Router } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
-import { Meal } from '../../models/meal.model';
+import { Meal } from '../../core/models/meal.model';
 import {
   MEAL_TIME_OPTIONS,
   DAY_CYCLE_OPTIONS,
   PLATE_TYPE_OPTIONS,
-} from '../../models/meal-constants';
-import { MealsService } from '../../services/meals.service';
-import { DateService } from '../../services/date.service';
-import { BulkAssignResponse } from '../../services/meal-assignment.service';
+} from '../../core/models/meal-constants';
+import { MealsService } from '../../core/services/meals.service';
+import { DateService } from '../../core/services/date.service';
+import { BulkAssignResponse } from '../../core/services/meal-assignment.service';
 import { AssignMealDialogComponent } from '../assign-meal-dialog/assign-meal-dialog.component';
 import {
   findSlotDuplicates,

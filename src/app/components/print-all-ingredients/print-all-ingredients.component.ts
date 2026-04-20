@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Ingredient } from '../../models/ingredient.model';
-import { IngredientsService } from '../../services/ingredients.service';
+import { Ingredient } from '../../core/models/ingredient.model';
+import { IngredientsService } from '../../core/services/ingredients.service';
 
 @Component({
   selector: 'app-print-all-ingredients',

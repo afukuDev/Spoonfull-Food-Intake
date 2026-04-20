@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ConsumptionBarComponent } from "../consumption-bar/consumption-bar.component";
-import { LTCPatient } from '../../models/ltc-patient.model';
-import { PatientService } from '../../services/patient.service';
+import { LTCPatient } from '../../core/models/ltc-patient.model';
+import { PatientService } from '../../core/services/patient.service';
 
 
 @Component({
