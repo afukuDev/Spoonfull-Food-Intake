@@ -5,22 +5,22 @@ import { Router, RouterModule } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { saveAs } from 'file-saver';
 
-import { MealsService, MergePreviewResponse } from '../../core/services/meals.service';
-import { MealAssignmentService } from '../../core/services/meal-assignment.service';
-import { IntakeService } from '../../core/services/intake.service';
-import { DateService } from '../../core/services/date.service';
-import { SettingsService } from '../../core/services/settings.service';
-import { Meal, MenuMode } from '../../core/models/meal.model';
-import { PlateTypeLabelPipe } from '../../shared/pipes/plate-type-label.pipe';
+import { MealsService, MergePreviewResponse } from '../../../../core/services/meals.service';
+import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
+import { IntakeService } from '../../../../core/services/intake.service';
+import { DateService } from '../../../../core/services/date.service';
+import { SettingsService } from '../../../../core/services/settings.service';
+import { Meal, MenuMode } from '../../../../core/models/meal.model';
+import { PlateTypeLabelPipe } from '../../../../shared/pipes/plate-type-label.pipe';
 import {
   getMealCode as sharedGetMealCode,
   formatDayLabel,
   formatOpenDateLabel,
-} from '../../core/utils/meal.utils';
+} from '../../../../core/utils/meal.utils';
 import {
   findDuplicateMealNames,
   buildDuplicateErrorMessage,
-} from '../../policies/meal-creation.policy';
+} from '../../../../policies/meal-creation.policy';
 
 /**
  * MVP scope (Phase 1, 2026-04-18):

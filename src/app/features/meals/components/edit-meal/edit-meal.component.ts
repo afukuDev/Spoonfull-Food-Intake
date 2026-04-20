@@ -2,15 +2,15 @@ import { Component, Input, OnInit, OnChanges, SimpleChanges, HostListener } from
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { MealsService } from '../../core/services/meals.service';
-import { DateService } from '../../core/services/date.service';
-import { PlateTypeLabelPipe } from '../../shared/pipes/plate-type-label.pipe';
-import { Meal } from '../../core/models/meal.model';
+import { MealsService } from '../../../../core/services/meals.service';
+import { DateService } from '../../../../core/services/date.service';
+import { PlateTypeLabelPipe } from '../../../../shared/pipes/plate-type-label.pipe';
+import { Meal } from '../../../../core/models/meal.model';
 import { forkJoin } from 'rxjs';
 import {
   findSlotDuplicates,
   buildSlotDuplicateErrorMessage,
-} from '../../policies/meal-creation.policy';
+} from '../../../../policies/meal-creation.policy';
 
 interface EditableDish {
   id: number | null;

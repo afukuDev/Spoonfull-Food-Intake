@@ -5,20 +5,20 @@ import { Router } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
-import { Meal } from '../../core/models/meal.model';
+import { Meal } from '../../../../core/models/meal.model';
 import {
   MEAL_TIME_OPTIONS,
   DAY_CYCLE_OPTIONS,
   PLATE_TYPE_OPTIONS,
-} from '../../core/models/meal-constants';
-import { MealsService } from '../../core/services/meals.service';
-import { DateService } from '../../core/services/date.service';
-import { BulkAssignResponse } from '../../core/services/meal-assignment.service';
-import { AssignMealDialogComponent } from '../assign-meal-dialog/assign-meal-dialog.component';
+} from '../../../../core/models/meal-constants';
+import { MealsService } from '../../../../core/services/meals.service';
+import { DateService } from '../../../../core/services/date.service';
+import { BulkAssignResponse } from '../../../../core/services/meal-assignment.service';
+import { AssignMealDialogComponent } from '../../dialogs/assign-meal-dialog/assign-meal-dialog.component';
 import {
   findSlotDuplicates,
   buildSlotDuplicateErrorMessage,
-} from '../../policies/meal-creation.policy';
+} from '../../../../policies/meal-creation.policy';
 
 /**
  * Single-/batch-add dish form. The + button inserts a new empty slot below;

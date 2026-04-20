@@ -1,11 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
-import { MealsService } from '../../core/services/meals.service';
-import { DateService } from '../../core/services/date.service';
-import { PlateTypeLabelPipe } from '../../shared/pipes/plate-type-label.pipe';
-import { Meal } from '../../core/models/meal.model';
-import { getMealCode as sharedGetMealCode } from '../../core/utils/meal.utils';
+import { MealsService } from '../../../../core/services/meals.service';
+import { DateService } from '../../../../core/services/date.service';
+import { PlateTypeLabelPipe } from '../../../../shared/pipes/plate-type-label.pipe';
+import { Meal } from '../../../../core/models/meal.model';
+import { getMealCode as sharedGetMealCode } from '../../../../core/utils/meal.utils';
 
 @Component({
   selector: 'app-show-meal',

@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { MenuBarComponent } from '../../components/menu-bar/menu-bar.component';
-import { BackComponent } from '../../components/back/back.component';
-import { NotifComponent } from '../../components/notif/notif.component';
-import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
-import { MainOptionsComponent } from '../../shared/components/main-options/main-options.component';
-import { DateContainerComponent } from '../../shared/components/date-container/date-container.component';
+import { MenuBarComponent } from '../../../../components/menu-bar/menu-bar.component';
+import { BackComponent } from '../../../../components/back/back.component';
+import { NotifComponent } from '../../../../components/notif/notif.component';
+import { SearchBarComponent } from '../../../../components/search-bar/search-bar.component';
+import { MainOptionsComponent } from '../../../../shared/components/main-options/main-options.component';
+import { DateContainerComponent } from '../../../../shared/components/date-container/date-container.component';
 import { AddMealComponent } from '../../components/add-meal/add-meal.component';
 import { DisplayMealComponent } from '../../components/display-meal/display-meal.component';
 import { PrintAllMealsComponent } from '../../components/print-all-meals/print-all-meals.component';
