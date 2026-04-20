@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { TagsComponent } from '../tags/tags.component';
+import { TagsComponent } from '../../shared/components/tags/tags.component';
 
 @Component({
   selector: 'app-intake-log',

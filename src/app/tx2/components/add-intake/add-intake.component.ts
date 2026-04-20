@@ -14,7 +14,7 @@ import { WeightService } from '../../../core/services/weight.service';
 import { PatientService } from '../../../core/services/patient.service';
 import { SettingsService } from '../../../core/services/settings.service';
 import { NotificationService } from '../../services/notification.service';
-import { PopUpComponent } from '../../../components/pop-up/pop-up.component';
+import { PopUpComponent } from '../../../shared/components/pop-up/pop-up.component';
 import { toISODate, isAssignmentForToday } from '../../../core/utils/meal.utils';
 
 type MealPeriod = '午餐' | '晚餐' | 0;

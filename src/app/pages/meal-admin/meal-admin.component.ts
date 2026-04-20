@@ -11,7 +11,7 @@ import { IntakeService } from '../../core/services/intake.service';
 import { DateService } from '../../core/services/date.service';
 import { SettingsService } from '../../core/services/settings.service';
 import { Meal, MenuMode } from '../../core/models/meal.model';
-import { PlateTypeLabelPipe } from '../../pipes/plate-type-label.pipe';
+import { PlateTypeLabelPipe } from '../../shared/pipes/plate-type-label.pipe';
 import {
   getMealCode as sharedGetMealCode,
   formatDayLabel,

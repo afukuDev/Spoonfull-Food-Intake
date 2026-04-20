@@ -8,7 +8,7 @@ import { Ingredient } from '../../core/models/ingredient.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin, Observable } from 'rxjs';
-import { PlateTypeLabelPipe } from '../../pipes/plate-type-label.pipe';
+import { PlateTypeLabelPipe } from '../../shared/pipes/plate-type-label.pipe';
 import {
   getMealCode as sharedGetMealCode,
   formatOpenDateLabel,

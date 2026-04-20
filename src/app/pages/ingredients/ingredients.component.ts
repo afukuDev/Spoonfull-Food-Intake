@@ -7,7 +7,7 @@ import { NotifComponent } from "../../components/notif/notif.component";
 import { FilterIconComponent } from "../../components/filter-icon/filter-icon.component";
 import { FilterOptionsComponent } from "../../components/filter-options/filter-options.component";
 
-import { MainOptionsComponent } from "../../components/main-options/main-options.component";
+import { MainOptionsComponent } from "../../shared/components/main-options/main-options.component";
 import { IngredientsCategoriesComponent } from "../../components/ingredients-categories/ingredients-categories.component";
 import { filter } from 'rxjs';
 import { DisplayIngredientsComponent } from "../../components/display-ingredients/display-ingredients.component";

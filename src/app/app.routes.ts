@@ -14,7 +14,7 @@ import { IntakesComponent } from './tx2/pages/intakes/intakes.component';
 import { MealsComponent } from './tx2/pages/meals/meals.component';
 import { HomeComponent } from './tx2/pages/home/home.component';
 import { NotificationComponent } from './tx2/components/notif/notif.component';
-import { PopUpComponent } from './components/pop-up/pop-up.component';
+import { PopUpComponent } from './shared/components/pop-up/pop-up.component';
 import { EngineeringComponent } from './pages/engineering/engineering.component';
 import { ForbiddenComponent } from './pages/forbidden/forbidden.component';
 import { MealAdminComponent } from './pages/meal-admin/meal-admin.component';

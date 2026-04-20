@@ -5,8 +5,8 @@ import { MenuBarComponent } from "../../components/menu-bar/menu-bar.component";
 import { BackComponent } from "../../components/back/back.component";
 import { SearchBarComponent } from "../../components/search-bar/search-bar.component";
 import { NotifComponent } from "../../components/notif/notif.component";
-import { MainOptionsComponent } from "../../components/main-options/main-options.component";
-import { DateContainerComponent } from "../../components/date-container/date-container.component";
+import { MainOptionsComponent } from "../../shared/components/main-options/main-options.component";
+import { DateContainerComponent } from "../../shared/components/date-container/date-container.component";
 import { PatientCardComponent } from "../../components/patient-card/patient-card.component";
 import { MealAssignmentComponent } from "../../components/meal-assignment/meal-assignment.component";
 

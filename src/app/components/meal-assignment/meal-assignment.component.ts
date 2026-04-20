@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, EventEmitter, Output, OnDestroy } from '@angular/core';
-import { TagsComponent } from "../tags/tags.component";
+import { TagsComponent } from "../../shared/components/tags/tags.component";
 import { Meal } from '../../core/models/meal.model';
 import { MealAssignment } from '../../core/models/meal-assignment.mode';
 import { MealAssignmentService } from '../../core/services/meal-assignment.service';

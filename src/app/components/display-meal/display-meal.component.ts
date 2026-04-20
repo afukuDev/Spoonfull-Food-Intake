@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { MealsService } from '../../core/services/meals.service';
 import { DateService } from '../../core/services/date.service';
-import { PlateTypeLabelPipe } from '../../pipes/plate-type-label.pipe';
+import { PlateTypeLabelPipe } from '../../shared/pipes/plate-type-label.pipe';
 import { Meal } from '../../core/models/meal.model';
 
 import * as XLSX from 'xlsx';

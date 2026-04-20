@@ -17,7 +17,7 @@ import { Auth } from '@angular/fire/auth';
 import { LTCPatient } from '../../core/models/ltc-patient.model';
 import { IntakeRecord } from '../../core/models/food-intake.model';
 import { SettingsService } from '../../core/services/settings.service';
-import { PopUpComponent } from '../pop-up/pop-up.component';
+import { PopUpComponent } from '../../shared/components/pop-up/pop-up.component';
 import { environment } from '../../../environments/environment';
 
 @Component({

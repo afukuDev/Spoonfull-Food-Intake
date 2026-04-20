@@ -4,7 +4,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { DateService } from '../../core/services/date.service';
+import { DateService } from '../../../core/services/date.service';
 
 @Component({
   selector: 'app-date-container',

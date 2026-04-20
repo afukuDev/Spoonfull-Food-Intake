@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { MenuBarComponent } from '../../components/menu-bar/menu-bar.component';
-import { MainOptionsComponent } from '../../components/main-options/main-options.component';
+import { MainOptionsComponent } from '../../shared/components/main-options/main-options.component';
 import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
 import { NotifComponent } from '../../components/notif/notif.component';
 import { BackComponent } from '../../components/back/back.component';

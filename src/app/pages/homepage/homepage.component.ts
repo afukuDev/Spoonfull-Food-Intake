@@ -5,7 +5,7 @@ import { MenuBarComponent } from '../../components/menu-bar/menu-bar.component';
 import { NotifComponent } from "../../components/notif/notif.component";
 import { WelcomeUserComponent } from "../../components/welcome-user/welcome-user.component";
 import { SearchBarComponent } from "../../components/search-bar/search-bar.component";
-import { DateContainerComponent } from "../../components/date-container/date-container.component";
+import { DateContainerComponent } from "../../shared/components/date-container/date-container.component";
 import { DailyConsumptionComponent } from "../../components/daily-consumption/daily-consumption.component";
 import { NutrientIntakeComponent } from "../../components/nutrient-intake/nutrient-intake.component";
 import { Router } from '@angular/router';
