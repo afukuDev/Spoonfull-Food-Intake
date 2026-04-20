@@ -23,12 +23,20 @@ export interface EngineeringSession {
   reminder_before_minutes: number;
 }
 
+export interface EngineeringConfig {
+  session_timeout_minutes: number;
+  reminder_before_minutes: number;
+}
+
+interface ExtendResponse { expires_at: string; }
+interface VerifyResponse { valid: boolean; }
+
 @Injectable({ providedIn: 'root' })
 export class EngineeringService {
   private get baseUrl(): string { return `${this.appConfig.apiBaseUrl}/api/eng`; }
   private token: string | null = null;
   private expiresAt: Date | null = null;
-  private timerInterval: any = null;
+  private timerInterval: ReturnType<typeof setInterval> | null = null;
   private reminderShown = false;
 
   modules$ = new BehaviorSubject<ModuleConfig[]>([]);
@@ -95,7 +103,7 @@ export class EngineeringService {
 
   async extend(): Promise<void> {
     const res = await firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/extend/`, {}, { headers: this.headers })
+      this.http.post<ExtendResponse>(`${this.baseUrl}/extend/`, {}, { headers: this.headers })
     );
     this.expiresAt = new Date(res.expires_at);
     this.reminderShown = false;
@@ -106,7 +114,7 @@ export class EngineeringService {
   async verify(): Promise<boolean> {
     try {
       const res = await firstValueFrom(
-        this.http.post<any>(`${this.baseUrl}/verify/`, {}, { headers: this.headers })
+        this.http.post<VerifyResponse>(`${this.baseUrl}/verify/`, {}, { headers: this.headers })
       );
       return res.valid === true;
     } catch {
@@ -116,16 +124,16 @@ export class EngineeringService {
 
   // === Config ===
 
-  getConfig(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/config/`, { headers: this.headers });
+  getConfig(): Observable<EngineeringConfig> {
+    return this.http.get<EngineeringConfig>(`${this.baseUrl}/config/`, { headers: this.headers });
   }
 
-  updateConfig(data: any): Observable<any> {
-    return this.http.put(`${this.baseUrl}/config/`, data, { headers: this.headers });
+  updateConfig(data: Partial<EngineeringConfig>): Observable<EngineeringConfig> {
+    return this.http.put<EngineeringConfig>(`${this.baseUrl}/config/`, data, { headers: this.headers });
   }
 
-  changePassword(oldPassword: string, newPassword: string): Observable<any> {
-    return this.http.post(`${this.baseUrl}/change-password/`, {
+  changePassword(oldPassword: string, newPassword: string): Observable<{ detail: string }> {
+    return this.http.post<{ detail: string }>(`${this.baseUrl}/change-password/`, {
       old_password: oldPassword,
       new_password: newPassword,
     }, { headers: this.headers });
@@ -133,14 +141,14 @@ export class EngineeringService {
 
   // === Module control (auth required) ===
 
-  updateModule(id: number, data: Partial<ModuleConfig>): Observable<any> {
-    return this.http.patch(`${this.baseUrl}/module-config/${id}/`, data, { headers: this.headers });
+  updateModule(id: number, data: Partial<ModuleConfig>): Observable<ModuleConfig> {
+    return this.http.patch<ModuleConfig>(`${this.baseUrl}/module-config/${id}/`, data, { headers: this.headers });
   }
 
   // === Dashboard ===
 
-  getDashboard(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/dashboard/`, { headers: this.headers });
+  getDashboard(): Observable<unknown> {
+    return this.http.get<unknown>(`${this.baseUrl}/dashboard/`, { headers: this.headers });
   }
 
   // === Session management ===

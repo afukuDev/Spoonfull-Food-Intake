@@ -98,7 +98,8 @@ export class PatientAnalysisComponent implements AfterViewInit, OnDestroy, OnIni
 
     request$.subscribe({
       next: (response) => {
-        this.recommendationText = response['response'] ?? JSON.stringify(response, null, 2);
+        const r = response as Record<string, unknown>;
+        this.recommendationText = (r['response'] as string) ?? JSON.stringify(response, null, 2);
         this.recommendationLoading = false;
       },
       error: (err) => {

@@ -5,7 +5,7 @@ import jsQR from 'jsqr';
 @Injectable({ providedIn: 'root' })
 export class ScannerService {
   private stream: MediaStream | null = null;
-  private scanInterval: any;
+  private scanInterval: ReturnType<typeof setInterval> | null = null;
   private videoEl: HTMLVideoElement | null = null;
   private qrResult$ = new Subject<string>();
 
@@ -51,7 +51,7 @@ export class ScannerService {
   }
 
   stop(): void {
-    clearInterval(this.scanInterval);
+    if (this.scanInterval !== null) clearInterval(this.scanInterval);
     if (this.videoEl?.srcObject) {
       (this.videoEl.srcObject as MediaStream).getTracks().forEach(t => t.stop());
       this.videoEl.srcObject = null;

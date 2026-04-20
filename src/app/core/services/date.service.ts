@@ -33,7 +33,7 @@ export class DateService implements OnDestroy {
   });
   public mealCycle$: Observable<MealCycleInfo> = this.mealCycleSubject.asObservable();
 
-  private cycleCheckInterval: any;
+  private cycleCheckInterval: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     private settingsService: SettingsService,

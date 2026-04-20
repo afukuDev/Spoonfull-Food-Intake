@@ -39,8 +39,8 @@ export class IntakeService {
     return this.http.get<IntakeRecord[]>(this.apiUrl, { params });
   }
 
-  createIntake(data: FormData): Observable<any> {
-    return this.http.post(`${this.apiUrl}`, data);
+  createIntake(data: FormData): Observable<IntakeRecord> {
+    return this.http.post<IntakeRecord>(`${this.apiUrl}`, data);
   }
   
   // createIntake(intake: Partial<IntakeRecord>): Observable<IntakeRecord> {
@@ -116,7 +116,7 @@ getMealAssignmentID(
   ltcPatientId: number,
   mealPeriod: '午餐' | '晚餐',
   date: Date = new Date()
-): Observable<number | 0> {
+): Observable<number> {
 
   const targetDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
@@ -138,12 +138,12 @@ getMealAssignmentID(
         return isSameDate && record.meal_detail.meal_time === mealPeriod;
       });
 
-      if (!matchedIntake) return null;
+      if (!matchedIntake) return 0;
 
       // Assuming IntakeRecord has a reference to MealAssignment
       // For example, if IntakeRecord has "meal_assignment" field
      // return (matchedIntake as any).meal_detail['meal_name'] || null;
-      return (matchedIntake as any).meal || 0;
+      return matchedIntake.meal || 0;
     })
   );
 }

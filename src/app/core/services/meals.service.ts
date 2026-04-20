@@ -4,6 +4,16 @@ import { Meal } from '../models/meal.model';
 import { map, Observable, firstValueFrom } from 'rxjs';
 import { AppConfigService } from './app-config.service';
 
+export interface MealCycleUploadResponse {
+  created_count: number;
+  updated_count: number;
+  no_changes_count: number;
+  skipped_count: number;
+  duplicate_in_excel_count: number;
+  error_count: number;
+  total_individual_meals: number;
+}
+
 export interface MealSummary {
   id: number;
   meal_name: string;
@@ -60,9 +70,9 @@ export class MealsService {
     );
   }
 
-  generateIngredientsFromMeal(formData: FormData): Observable<any> {
+  generateIngredientsFromMeal(formData: FormData): Observable<unknown> {
     const url = `${this.baseUrl}/api/generate-ingredients-from-meal/`;
-    return this.http.post<any>(url, formData);
+    return this.http.post<MealCycleUploadResponse>(url, formData);
   }
 
   captureMealImage() {
@@ -72,8 +82,8 @@ export class MealsService {
     );
   }
 
-  deleteMeal(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}${id}/`);
+  deleteMeal(id: number): Observable<{ orphaned_assignments?: number }> {
+    return this.http.delete<{ orphaned_assignments?: number }>(`${this.apiUrl}${id}/`);
   }
 
   getMealByName(mealName: string): Observable<Meal[]> {
@@ -89,7 +99,7 @@ export class MealsService {
     return this.http.put<Meal>(`${this.apiUrl}${id}/`, data);
   }
 
-  updateMealJson(id: number, data: any): Observable<Meal> {
+  updateMealJson(id: number, data: Partial<Meal>): Observable<Meal> {
     return this.http.patch<Meal>(`${this.apiUrl}${id}/`, data);
   }
 
@@ -123,20 +133,20 @@ export class MealsService {
     );
   }
 
-  updateMealCycle(excelFile: File): Observable<any> {
+  updateMealCycle(excelFile: File): Observable<MealCycleUploadResponse> {
     const url = `${this.baseUrl}/api/add_ltc_meal_cycle/`;
 
     const formData = new FormData();
     formData.append('excel_file', excelFile, excelFile.name);
 
-    return this.http.post<any>(url, formData);
+    return this.http.post<MealCycleUploadResponse>(url, formData);
   }
 
   /**
    * Open-mode Excel import. Backend reads 日期/用餐時間/菜色名稱 and writes
    * meals with menu_mode='open' + serve_date=<parsed date>.
    */
-  addOpenMealCycle(excelFile: File, replaceExisting = false, serveDate?: string): Observable<any> {
+  addOpenMealCycle(excelFile: File, replaceExisting = false, serveDate?: string): Observable<MealCycleUploadResponse> {
     const url = `${this.baseUrl}/api/add_open_meal_cycle/`;
 
     const formData = new FormData();
@@ -147,7 +157,7 @@ export class MealsService {
     if (serveDate) {
       formData.append('serve_date', serveDate);
     }
-    return this.http.post<any>(url, formData);
+    return this.http.post<MealCycleUploadResponse>(url, formData);
   }
 
   /**

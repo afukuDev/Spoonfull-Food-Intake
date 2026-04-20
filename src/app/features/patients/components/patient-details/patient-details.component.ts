@@ -193,8 +193,8 @@ Return ONLY the formatted text exactly as specified above. No extra text.
 
         this.mealIntakeLoading = true;
         this.recommenderService.getDailyMealIntakeSummary(patientId).subscribe({
-          next: (response: MealIntakeSummaryResponse) => {
-            this.mealIntakeSummary = response;
+          next: (response) => {
+            this.mealIntakeSummary = response as MealIntakeSummaryResponse;
             this.mealIntakeLoading = false;
           },
           error: (error) => {
