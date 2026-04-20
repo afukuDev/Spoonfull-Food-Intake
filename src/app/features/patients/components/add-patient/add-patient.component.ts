@@ -7,7 +7,7 @@ import { MealAssignmentService } from '../../../../core/services/meal-assignment
 import { DateService } from '../../../../core/services/date.service';
 import { Meal } from '../../../../core/models/meal.model';
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
-import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { MealAssignment } from '../../../../core/models/meal-assignment.model';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 

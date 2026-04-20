@@ -10,7 +10,7 @@ import { DateService } from '../../../../core/services/date.service';
 import { SettingsService } from '../../../../core/services/settings.service';
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
 import { Meal } from '../../../../core/models/meal.model';
-import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { MealAssignment } from '../../../../core/models/meal-assignment.model';
 import { toISODate, getSlotKey } from '../../../../core/utils/meal.utils';
 
 interface WeekDay {

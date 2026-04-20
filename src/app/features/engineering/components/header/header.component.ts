@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { environment } from '../../../../environments/environment';
+import { environment } from '../../../../../environments/environment';
 import { Auth, onAuthStateChanged, User } from '@angular/fire/auth';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { SearchBarComponent } from "../search-bar/search-bar.component";
 import { NotificationComponent } from "../notif/notif.component";
-import { SettingsService } from '../../../core/services/settings.service';
+import { SettingsService } from '../../../../core/services/settings.service';
 
 interface MenuOption {
   text: string;

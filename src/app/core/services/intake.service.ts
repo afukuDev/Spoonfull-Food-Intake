@@ -5,7 +5,7 @@ import { finalize, Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { SettingsService } from './settings.service';
 import { IntakeRecord } from '../models/food-intake.model';
-import { MealAssignment } from '../models/meal-assignment.mode';
+import { MealAssignment } from '../models/meal-assignment.model';
 import { MealAssignmentService } from './meal-assignment.service';
 
 @Injectable({

@@ -9,11 +9,11 @@ import { SettingsComponent } from './pages/settings/settings.component';
 
 import { authGuard } from './guards/auth.guard';
 import { rootGuard } from './guards/root.guard';
-import { PatientsComponent } from './tx2/pages/patients/patients.component';
+import { PatientsComponent } from './features/engineering/pages/patients/patients.component';
 import { IntakesComponent } from './features/intakes/pages/intakes/intakes.component';
-import { MealsComponent } from './tx2/pages/meals/meals.component';
-import { HomeComponent } from './tx2/pages/home/home.component';
-import { NotificationComponent } from './tx2/components/notif/notif.component';
+import { MealsComponent } from './features/engineering/pages/meals/meals.component';
+import { HomeComponent } from './features/engineering/pages/home/home.component';
+import { NotificationComponent } from './features/engineering/components/notif/notif.component';
 import { PopUpComponent } from './shared/components/pop-up/pop-up.component';
 import { EngineeringComponent } from './pages/engineering/engineering.component';
 import { ForbiddenComponent } from './pages/forbidden/forbidden.component';

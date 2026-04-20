@@ -1,5 +1,5 @@
 import { Meal } from '../models/meal.model';
-import { MealAssignment } from '../models/meal-assignment.mode';
+import { MealAssignment } from '../models/meal-assignment.model';
 import {
   MEAL_TIME_LETTER,
   toISODate,

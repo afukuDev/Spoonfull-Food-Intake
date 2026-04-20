@@ -2,7 +2,7 @@ import { Component, ElementRef, ViewChild, OnDestroy, OnInit } from '@angular/co
 import { Router } from '@angular/router';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import jsQR from 'jsqr';
-import { MealAssignment } from '../../core/models/meal-assignment.mode';
+import { MealAssignment } from '../../core/models/meal-assignment.model';
 import { MealAssignmentService } from '../../core/services/meal-assignment.service';
 import { PatientService } from '../../core/services/patient.service';
 import { CommonModule } from '@angular/common';
@@ -12,7 +12,7 @@ import { DateService } from '../../core/services/date.service';
 import JSZip from 'jszip';
 import { WeightService } from '../../core/services/weight.service';
 import { firstValueFrom, Observable, Subscription } from 'rxjs';
-import { NotificationService } from '../../tx2/services/notification.service';
+import { NotificationService } from '../../features/engineering/services/notification.service';
 import { Auth } from '@angular/fire/auth';
 import { LTCPatient } from '../../core/models/ltc-patient.model';
 import { IntakeRecord } from '../../core/models/food-intake.model';

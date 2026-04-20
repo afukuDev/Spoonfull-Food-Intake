@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Auth } from '@angular/fire/auth';
-import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { MealAssignment } from '../../../../core/models/meal-assignment.model';
 import { Meal } from '../../../../core/models/meal.model';
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
 import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
@@ -13,7 +13,7 @@ import { DateService } from '../../../../core/services/date.service';
 import { WeightService } from '../../../../core/services/weight.service';
 import { PatientService } from '../../../../core/services/patient.service';
 import { SettingsService } from '../../../../core/services/settings.service';
-import { NotificationService } from '../../../../tx2/services/notification.service';
+import { NotificationService } from '../../../../features/engineering/services/notification.service';
 import { PopUpComponent } from '../../../../shared/components/pop-up/pop-up.component';
 import { toISODate, isAssignmentForToday } from '../../../../core/utils/meal.utils';
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NotificationService, NotificationVM as AppNotification } from '../../tx2/services/notification.service';
+import { NotificationService, NotificationVM as AppNotification } from '../../features/engineering/services/notification.service';
 import { Auth } from '@angular/fire/auth';
 import { CommonModule } from '@angular/common';
 

@@ -9,7 +9,7 @@ import { RecommendedIntake } from '../../../../core/models/recommended-intake.mo
 
 import jsQR from 'jsqr';
 import { GetAnalysisService } from '../../../../core/services/get-analysis.service';
-import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { MealAssignment } from '../../../../core/models/meal-assignment.model';
 import { MealsService } from '../../../../core/services/meals.service';
 import { RecommenderService } from '../../../../core/services/recommender.service';
 import { PlateTypeLabelPipe } from '../../../../shared/pipes/plate-type-label.pipe';

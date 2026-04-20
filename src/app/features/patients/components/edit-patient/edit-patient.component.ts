@@ -6,7 +6,7 @@ import { Subscription, forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
-import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { MealAssignment } from '../../../../core/models/meal-assignment.model';
 import { Meal } from '../../../../core/models/meal.model';
 import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
 import { MealsService } from '../../../../core/services/meals.service';

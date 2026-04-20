@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom, timeout } from 'rxjs';
 
-import { HeaderComponent } from '../../../../tx2/components/header/header.component';
+import { HeaderComponent } from '../../../../features/engineering/components/header/header.component';
 import { AddIntakeComponent } from '../../components/add-intake/add-intake.component';
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
 import { PatientService } from '../../../../core/services/patient.service';

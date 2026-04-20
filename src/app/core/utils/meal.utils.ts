@@ -1,5 +1,5 @@
 import { Meal, MenuMode } from '../models/meal.model';
-import { MealAssignment } from '../models/meal-assignment.mode';
+import { MealAssignment } from '../models/meal-assignment.model';
 
 export const MEAL_TIME_LETTER: Record<string, string> = {
   '午餐': 'L',
