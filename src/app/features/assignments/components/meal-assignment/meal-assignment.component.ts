@@ -1,10 +1,10 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, EventEmitter, Output, OnDestroy } from '@angular/core';
-import { TagsComponent } from "../../shared/components/tags/tags.component";
-import { Meal } from '../../core/models/meal.model';
-import { MealAssignment } from '../../core/models/meal-assignment.mode';
-import { MealAssignmentService } from '../../core/services/meal-assignment.service';
-import { MealsService } from '../../core/services/meals.service';
-import { DateService } from '../../core/services/date.service';
+import { TagsComponent } from "../../../../shared/components/tags/tags.component";
+import { Meal } from '../../../../core/models/meal.model';
+import { MealAssignment } from '../../../../core/models/meal-assignment.mode';
+import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
+import { MealsService } from '../../../../core/services/meals.service';
+import { DateService } from '../../../../core/services/date.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';

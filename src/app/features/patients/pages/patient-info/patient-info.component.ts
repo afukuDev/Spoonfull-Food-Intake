@@ -8,7 +8,7 @@ import { NotifComponent } from "../../../../components/notif/notif.component";
 import { MainOptionsComponent } from "../../../../shared/components/main-options/main-options.component";
 import { DateContainerComponent } from "../../../../shared/components/date-container/date-container.component";
 import { PatientCardComponent } from "../../../../components/patient-card/patient-card.component";
-import { MealAssignmentComponent } from "../../../../components/meal-assignment/meal-assignment.component";
+import { MealAssignmentComponent } from "../../../../features/assignments/components/meal-assignment/meal-assignment.component";
 
 import { FormsModule } from '@angular/forms';
 import { filter } from 'rxjs';

@@ -18,7 +18,7 @@ import { PopUpComponent } from './shared/components/pop-up/pop-up.component';
 import { EngineeringComponent } from './pages/engineering/engineering.component';
 import { ForbiddenComponent } from './pages/forbidden/forbidden.component';
 import { MealAdminComponent } from './features/meals/pages/meal-admin/meal-admin.component';
-import { AssignmentsWeekComponent } from './pages/assignments-week/assignments-week.component';
+import { AssignmentsWeekComponent } from './features/assignments/pages/assignments-week/assignments-week.component';
 import { moduleGuard } from './guards/module.guard';
 import { engineeringAuthGuard } from './guards/engineering-auth.guard';
 
