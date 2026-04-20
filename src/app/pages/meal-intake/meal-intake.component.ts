@@ -7,9 +7,9 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar.compo
 import { NotifComponent } from '../../components/notif/notif.component';
 import { BackComponent } from '../../components/back/back.component';
 import { AddIntakeComponent } from '../../components/add-intake/add-intake.component';
-import { DisplayIntakeComponent } from '../../components/display-intake/display-intake.component';
+import { DisplayIntakeComponent } from '../../features/intakes/components/display-intake/display-intake.component';
 import { PrintAllIntakesComponent } from '../../components/print-all-intakes/print-all-intakes.component';
-import { IntakeDashboardComponent } from '../../components/intake-dashboard/intake-dashboard.component';
+import { IntakeDashboardComponent } from '../../features/intakes/components/intake-dashboard/intake-dashboard.component';
 
 @Component({
   selector: 'app-meal-intake',
