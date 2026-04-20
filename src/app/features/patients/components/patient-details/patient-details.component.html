@@ -1,0 +1,227 @@
+<div class="patient-detail">
+  <!-- Global error state -->
+  @if (error && !ltcPatient) {
+    <div class="error">{{ error }}</div>
+  }
+
+  <!-- Patient Basic Info Section - Always show if patient data exists -->
+  @if (ltcPatient) {
+    <div class="content-grid">
+      <!-- Patient Basic Info Section -->
+      <div class="patient-basic-info-container">
+        <div class="patient-info-section">
+          <h3>{{ ltcPatient.name }}</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">病人識別:</span>
+              <span class="value">{{ getPatientDisplayName() }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">年齡:</span>
+              <span class="value">{{ getPatientAge() }} 歲</span>
+            </div>
+            <div class="info-item">
+              <span class="label">性別:</span>
+              <span class="value">{{ ltcPatient.sex === 'male' ? '男' : ltcPatient.sex === 'female' ? '女' : '未知' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">身高:</span>
+              <span class="value">{{ ltcPatient.height_cm || 'N/A' }} cm</span>
+            </div>
+            <div class="info-item">
+              <span class="label">體重:</span>
+              <span class="value">{{ ltcPatient.weight_kg || 'N/A' }} kg</span>
+            </div>
+            <div class="info-item">
+              <span class="label">BMI:</span>
+              <span class="value">{{ getPatientBMI() }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">身體活動量:</span>
+              <span class="value">{{ getActivityLevelDisplay() }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intake-assignment">
+          <button (click)="navigateToPatientIntakes()">患者食物攝取量</button>
+          <button (click)="navigateToPatientMeals()">病人膳食安排</button>
+        </div>
+
+        <!-- QR Code Container -->
+        <div class="qr-container">
+          <h3>病人 QR 碼</h3>
+          <div class="qr-section">
+            <div class="qr-code-container">
+              <app-qr-test [patientId]="ltcPatient.id" type="PatientID"></app-qr-test>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended Intake Section with Loading State -->
+      <div class="recommended-intake-container">
+        <div class="section-header">
+          <h3>每日建議攝取量</h3>
+        </div>
+        
+        @if (loading && !recommendedIntake) {
+          <div class="section-loading">
+            <div class="loading-spinner"></div>
+            <span>載入建議攝取量...</span>
+          </div>
+        } @else if (recommendedIntake) {
+          <div class="recommended-intake-section">
+            <div class="intake-grid">
+              <div class="intake-item">
+                <span class="label">卡路里:</span>
+                <span class="value">{{ recommendedIntake.daily_caloric_needs }} kcal</span>
+              </div>
+              <div class="intake-item">
+                <span class="label">蛋白質:</span>
+                <span class="value">{{ recommendedIntake.protein }} g</span>
+              </div>
+              <div class="intake-item">
+                <span class="label">碳水化合物:</span>
+                <span class="value">{{ recommendedIntake.carbohydrate }} g</span>
+              </div>
+              <div class="intake-item">
+                <span class="label">脂肪:</span>
+                <span class="value">{{ recommendedIntake.fat }} g</span>
+              </div>
+              <div class="intake-item">
+                <span class="label">總纖維:</span>
+                <span class="value">{{ recommendedIntake.total_fiber }} g</span>
+              </div>
+              <div class="intake-item">
+                <span class="label">α-亞麻酸:</span>
+                <span class="value">{{ recommendedIntake.alpha_linolenic_acid }} g</span>
+              </div>
+              <div class="intake-item">
+                <span class="label">亞油酸:</span>
+                <span class="value">{{ recommendedIntake.linoleic_acid }} g</span>
+              </div>
+              <div class="intake-item">
+                <span class="label">水分攝取:</span>
+                <span class="value">{{ recommendedIntake.total_water }} L</span>
+              </div>
+            </div>
+          </div>
+          <div class="analysis-section">
+            <div class="section-header">
+              <h3>病人餐飲攝取摘要</h3>
+            </div>
+            <div class="analysis-content">
+              @if (mealIntakeLoading) {
+                <div class="section-loading">
+                  <div class="loading-spinner"></div>
+                  <span>生成AI分析中...</span>
+                </div>
+              } @else if (mealIntakeError) {
+                <div class="analysis-error">
+                  <p>無法生成分析報告</p>
+                  <p class="error-detail">{{ mealIntakeError }}</p>
+                </div>
+              } @else if (mealIntakeSummary) {
+
+                <!-- AI Summary -->
+                <div class="summary-section">
+                  <p class="analysis-text">{{ mealIntakeSummary.response }}</p>
+                </div>
+
+              } @else {
+                <div class="analysis-placeholder">
+                  <p>等待數據載入完成後生成分析...</p>
+                </div>
+              }
+            </div>
+            <div class="intake-analysis">
+              <button (click)="navigateToIntakesAnaylysis()">患者飲食分析</button>
+            </div>
+          </div>
+        } @else {
+          <div class="no-intake-data">
+            <p>無建議攝取量資料</p>
+          </div>
+        }
+
+        <!-- Meal Assignments Section - Always show if available
+        @if (mealAssignments && mealAssignments.length > 0) {
+          <div class="meal-assignments-section">
+            <h3>膳食分配</h3>
+            <div class="meals-grid">
+              @for (assignment of mealAssignments; track assignment.id) {
+                <div class="meal-item">
+                  <div class="meal-header">
+                    <span class="meal-type">{{ assignment.meal_type }}</span>
+                    <span class="meal-day">第{{ assignment.day_cycle }}天</span>
+                  </div>
+                  @if (assignment.meal_detail) {
+                    <div class="meal-details">
+                      <div class="meal-name">{{ assignment.meal_detail.meal_name }}</div>
+                      @if (assignment.meal_detail.image) {
+                        <div class="meal-image">
+                          <img [src]="assignment.meal_detail.image" [alt]="assignment.meal_detail.meal_name">
+                        </div>
+                      }
+                      @if (assignment.meal_detail.plate_type) {
+                        <div class="plate-type">
+                          <span class="label">餐盤類型:</span>
+                          <span class="value">{{ assignment.meal_detail.plate_type | plateTypeLabel }}</span>
+                        </div>
+                      }
+                    </div>
+                  } @else {
+                    <div class="meal-loading">載入餐點資料...</div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="no-meals-data">
+            <p>無膳食分配資料</p>
+          </div>
+        } -->
+
+        <!-- AI Analysis Section with Loading State -->
+        <!-- <div class="recommended-analysis-section">
+          <div class="section-header">
+            <h3>生成式AI推薦系統分析</h3>
+          </div>
+          <div class="recommended-analysis-content">
+            @if (loading && !recommendedAnalysis) {
+              <div class="section-loading">
+                <div class="loading-spinner"></div>
+                <span>生成AI分析中...</span>
+              </div>
+            } @else if (recommendedAnalysis) {
+              <pre class="analysis-text">{{ recommendedAnalysis }}</pre>
+            } @else if (error) {
+              <div class="analysis-error">
+                <p>無法生成分析報告</p>
+                <p class="error-detail">{{ error }}</p>
+              </div>
+            } @else {
+              <div class="analysis-placeholder">
+                <p>等待數據載入完成後生成分析...</p>
+              </div>
+            }
+          </div>
+        </div> -->
+      </div>
+    </div>
+  } 
+  <!-- @else if (loading) {
+    Only show this loading when patient data is not yet loaded 
+    <div class="initial-loading">
+      <div class="loading-spinner large"></div>
+      <span>載入LTC病人資料...</span>
+    </div>}  -->
+  <!-- @else {
+    <div class="no-patient-data">
+      <p>找不到LTC病人資料</p>
+      <p>病人ID: {{ patientId }}</p>
+    </div>
+  } -->
+</div>

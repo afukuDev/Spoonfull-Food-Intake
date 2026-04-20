@@ -1,0 +1,113 @@
+$ink: #00313C;
+$teal: #40C1AC;
+
+.main-container {
+  width: 100%;
+  background-color: #CAECE5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Quicksand', sans-serif;
+  box-sizing: border-box;
+}
+
+.option-selection-container {
+  text-align: center;
+  padding: 40px 20px;
+  width: 100%;
+
+  h3 {
+    font-size: 28px;
+    color: $ink;
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+    align-items: center;
+
+    .option-card {
+      background: linear-gradient(135deg, #E6FEF9 0%, #F0FFF4 100%);
+      border: 2px solid $teal;
+      border-radius: 16px;
+      padding: 30px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(64, 193, 172, 0.3);
+        border-color: #2FA695;
+      }
+
+      .option-icon { font-size: 48px; margin-bottom: 15px; }
+
+      h4 { color: $ink; font-size: 20px; margin-bottom: 10px; font-weight: 600; }
+
+      p { color: #666; font-size: 14px; margin: 0; }
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .option-selection-container .options-grid {
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+
+    .option-card {
+      flex: 1;
+      max-width: 350px;
+      min-width: 300px;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .option-selection-container {
+    padding: 30px 15px;
+
+    h3 { font-size: 24px; margin-bottom: 30px; }
+
+    .options-grid {
+      gap: 20px;
+
+      .option-card {
+        max-width: 100%;
+        padding: 25px 15px;
+
+        .option-icon { font-size: 40px; }
+        h4 { font-size: 18px; }
+        p { font-size: 13px; }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .option-selection-container {
+    padding: 20px 10px;
+
+    h3 { font-size: 20px; margin-bottom: 25px; }
+
+    .options-grid {
+      gap: 15px;
+
+      .option-card {
+        padding: 20px 15px;
+
+        .option-icon { font-size: 36px; margin-bottom: 10px; }
+        h4 { font-size: 16px; margin-bottom: 8px; }
+        p { font-size: 12px; }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+<div class="main-container">
+
+  <!-- Scanner Header -->
+  @if (!mealSelectionStep && !scanResult) {
+    <div class="scanner-header">
+      <div class="selected-meal-info">
+        <span class="meal-type-subtitle">掃描 QR 碼記錄</span>
+      </div>
+    </div>
+  }
+
+  <!-- QR Scanner Section -->
+  @if (!mealSelectionStep && !scanResult) {
+    <div class="qr-scanner-container">
+      <div class="scanner-section">
+        <button class="start-scanner-btn" (click)="toggleScanner()">
+          {{ showScanner ? '停止攝影機' : '開始掃描 QR 碼' }}
+        </button>
+        @if (showScanner) {
+          <div class="camera-container">
+            <div class="camera-viewport">
+              <video #videoElement autoplay playsinline></video>
+              <div class="scanner-overlay">
+                <div class="scanner-frame"></div>
+                <div class="scanner-instructions">
+                  <p>將 QR 碼對準框內</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Show Add Intake Section -->
+@if (scanResult && hasAvailableAssignment) {
+  <div class="header-section">
+    <h2>新增食物攝取紀錄</h2>
+    <button class="nav-button primary"
+      (click)="openCapturePopup()"
+      [disabled]="mealPhaseStatus == 'done' || !settingsService.machineIp || !selectedMealType || isLoadingPhase">
+      上傳食物攝取記錄
+    </button>
+  </div>
+
+  <div class="meal-selection-container">
+    @if (isLoadingPhase) {
+      <div class="phase-loading">
+        <div class="spinner-small"></div>
+        <p>確認餐期狀態中...</p>
+      </div>
+    }
+
+    @if (!isLoadingPhase) {
+      <div class="meal-type-buttons">
+        @if(mealPhaseStatus !== 'done'){
+          <div class="meal-type-buttons">
+            <button
+              class="meal-type-btn"
+              [class.selected]="selectedMealType === 'Before'"
+              [disabled]="mealPhaseStatus !== null && mealPhaseStatus !== '後'"
+              (click)="setMealType('Before')">
+              <div class="btn-text">
+                <span class="main-text">餐前</span>
+              </div>
+            </button>
+            <button
+              class="meal-type-btn"
+              [class.selected]="selectedMealType === 'After'"
+              [disabled]="mealPhaseStatus !== '前'"
+              (click)="setMealType('After')">
+              <div class="btn-text">
+                <span class="main-text">餐後</span>
+              </div>
+            </button>
+          </div>
+        }
+        @if(mealPhaseStatus == 'done'){
+          <div class="message">
+            <h1>{{ activeMealPeriodLabel }}記錄已被記錄</h1>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}
+
+  <!-- Show "No assignments" only after scanning and no assignments -->
+  @if (scanResult && !hasAvailableAssignment) {
+    <div class="meal-selection-container">
+      <div class="meal-type-buttons">
+
+        @if (checking) {
+          <div class="phase-loading">
+            <div class="spinner-small"></div>
+            <p>確認餐期狀態中...</p>
+          </div>
+        }
+
+        @if (!checking) {
+          <div class="message">
+            <h1>今日無可用餐點分配。</h1>
+          </div>
+        }
+
+      </div>
+    </div>
+  }
+
+  <app-pop-up
+    [visible]="showCapturePopup"
+    (confirmed)="onCaptureConfirmed()"
+    (cancelled)="onCaptureCancelled()">
+  </app-pop-up>
+
+  <ng-container *ngIf="showErrorDialog">
+    <div class="error-dialog-backdrop" (click)="closeErrorDialog()">
+      <div class="error-dialog" (click)="$event.stopPropagation()">
+        <div class="error-dialog__header">
+          <h3>{{ errorDialogTitle }}</h3>
+        </div>
+        <div class="error-dialog__body">
+          <p *ngFor="let detail of errorDialogDetails">{{ detail }}</p>
+        </div>
+        <div class="error-dialog__footer">
+          <button class="error-dialog__button" (click)="closeErrorDialog()">關閉</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="isProcessing">
+    <div class="loading-overlay">
+      <div class="spinner"></div>
+      <p class="loading-text">上傳食物攝取記錄中…</p>
+    </div>
+  </ng-container>  
+
+</div>

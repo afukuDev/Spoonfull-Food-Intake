@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { MenuBarComponent } from "../../components/menu-bar/menu-bar.component";
-import { SetupComponent } from '../../components/setup/setup.component';
+import { MenuBarComponent } from "../../shared/components/menu-bar/menu-bar.component";
+import { SetupComponent } from '../../shared/components/setup/setup.component';
 
 @Component({
   selector: 'app-settings',

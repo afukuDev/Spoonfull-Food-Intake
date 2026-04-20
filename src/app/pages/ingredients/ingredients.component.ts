@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router'; // Add Router import if you want navigation
-import { MenuBarComponent } from "../../components/menu-bar/menu-bar.component";
-import { BackComponent } from "../../components/back/back.component";
-import { SearchBarComponent } from "../../components/search-bar/search-bar.component";
-import { NotifComponent } from "../../components/notif/notif.component";
-import { FilterIconComponent } from "../../components/filter-icon/filter-icon.component";
-import { FilterOptionsComponent } from "../../components/filter-options/filter-options.component";
+import { MenuBarComponent } from "../../shared/components/menu-bar/menu-bar.component";
+import { BackComponent } from "../../shared/components/back/back.component";
+import { SearchBarComponent } from "../../shared/components/search-bar/search-bar.component";
+import { NotifComponent } from "../../shared/components/notif/notif.component";
+import { FilterIconComponent } from "../../shared/components/filter-icon/filter-icon.component";
+import { FilterOptionsComponent } from "../../shared/components/filter-options/filter-options.component";
 
-import { MainOptionsComponent } from "../../components/main-options/main-options.component";
-import { IngredientsCategoriesComponent } from "../../components/ingredients-categories/ingredients-categories.component";
+import { MainOptionsComponent } from "../../shared/components/main-options/main-options.component";
+import { IngredientsCategoriesComponent } from "../../shared/components/ingredients-categories/ingredients-categories.component";
 import { filter } from 'rxjs';
-import { DisplayIngredientsComponent } from "../../components/display-ingredients/display-ingredients.component";
-import { PrintAllIngredientsComponent } from '../../components/print-all-ingredients/print-all-ingredients.component';
+import { DisplayIngredientsComponent } from "../../shared/components/display-ingredients/display-ingredients.component";
+import { PrintAllIngredientsComponent } from '../../shared/components/print-all-ingredients/print-all-ingredients.component';
 
 @Component({
   selector: 'app-ingredients',

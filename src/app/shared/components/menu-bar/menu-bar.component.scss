@@ -1,0 +1,203 @@
+/* --- Desktop: 1280x800 --- */
+.menu-container {
+  width: 260px;
+  background-color: #D9F3EE;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: width 0.25s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  &.collapsed {
+    width: 60px;
+
+    .logo-container { display: none; }
+    .logout-text { display: none; }
+    .menu-options { gap: 15px; }
+    .logout-option {
+      width: 44px;
+      height: 44px;
+      justify-content: center;
+      padding: 0;
+      border-radius: 12px;
+    }
+    .logout-icon { margin-right: 0; }
+  }
+}
+
+.collapse-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #B8E6DC;
+  color: #40C1AC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 12px 0 16px;
+  transition: background 0.15s;
+
+  &:hover { background: #E0F7F4; }
+}
+
+.logo-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+  margin-bottom: 24px;
+
+  img {
+    width: 120px;
+    height: 26px;
+    object-fit: contain;
+  }
+}
+
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: auto;
+
+  .hamburger-line {
+    height: 3px;
+    width: 100%;
+    background-color: #00313C;
+    border-radius: 2px;
+  }
+}
+
+.menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  overflow: hidden;
+}
+
+.logout-option {
+  width: 200px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  cursor: pointer;
+  margin-top: auto;
+  background-color: transparent;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+
+  &:hover { background: rgba(0, 49, 60, 0.05); }
+}
+
+.logout-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.logout-text {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  color: #00313C;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* --- Medium Desktop: 1024x600 --- */
+@media (max-width: 1024px) {
+  .menu-container {
+    width: 210px;
+    &.collapsed { width: 60px; }
+  }
+
+  .menu-options { gap: 16px; }
+
+  .logout-option {
+    width: 180px;
+    height: 48px;
+  }
+
+  .logout-text { font-size: 16px; }
+  .logout-icon { width: 20px; height: 20px; margin-right: 10px; }
+}
+
+/* --- Mobile: <=480px --- */
+@media (max-width: 480px) {
+  .collapse-btn { display: none; }
+
+  .menu-container {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+
+    &.collapsed { width: 100%; }
+  }
+
+  .logout-option { padding: 0 30px; }
+
+  .logo-container {
+    width: 100%;
+    height: 100%;
+    justify-content: flex-start;
+    margin-top: 0;
+    margin-bottom: 0;
+    img { width: 100%; }
+  }
+
+  .hamburger-btn {
+    display: flex;
+    margin-left: 10px;
+    z-index: 1100;
+  }
+
+  .menu-container.mobile-open .hamburger-btn { display: none; }
+
+  .menu-options {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100vh;
+    flex-direction: column;
+    background-color: #D9F3EE;
+    padding: 80px 20px 20px;
+    gap: 20px;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .menu-container.mobile-open .menu-options { left: 0; }
+
+  .mobile-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 999;
+  }
+
+  .mobile-logout { display: flex; margin-top: 30px; }
+}

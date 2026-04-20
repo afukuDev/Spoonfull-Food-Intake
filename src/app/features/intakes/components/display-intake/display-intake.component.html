@@ -1,0 +1,59 @@
+<div class="display-intake-container">
+  <div class="header">
+    <h2>食物攝取紀錄</h2>
+    <div class="header-actions">
+      @if (!isLoading && !error) {
+        <span class="total-count">{{ patients.length }} 位住民有紀錄</span>
+      }
+      <button class="btn-refresh" (click)="refreshRecords()" [disabled]="isLoading">
+        {{ isLoading ? '載入中...' : '重新整理' }}
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>正在載入...</p>
+    </div>
+  }
+
+  @if (error && !isLoading) {
+    <div class="error-state">
+      <p>{{ error }}</p>
+      <button class="btn-refresh" (click)="refreshRecords()">再試一次</button>
+    </div>
+  }
+
+  @if (!isLoading && !error && patients.length > 0) {
+    <table class="patient-table">
+      <thead>
+        <tr>
+          <th class="col-room">房號</th>
+          <th class="col-name">姓名</th>
+          <th class="col-count">筆數</th>
+          <th class="col-latest">最近紀錄</th>
+          <th class="col-action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of patients; track p.ltcPatientId) {
+          <tr (click)="goToPatientIntakes(p.ltcPatientId)">
+            <td class="col-room">{{ p.roomNumber }}-{{ p.bedNumber }}</td>
+            <td class="col-name">{{ p.name }}</td>
+            <td class="col-count">{{ p.recordCount }}</td>
+            <td class="col-latest">{{ formatDate(p.latestDate) }}</td>
+            <td class="col-action"><span class="arrow-icon">&rsaquo;</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (!isLoading && !error && patients.length === 0) {
+    <div class="empty-state">
+      <h3>尚無紀錄</h3>
+      <p>目前沒有任何食物攝取紀錄</p>
+    </div>
+  }
+</div>

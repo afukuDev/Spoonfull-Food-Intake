@@ -1,0 +1,219 @@
+<div class="print-all-meals" (keydown)="onKeyDown($event)">
+  <div class="meals-header">
+    <h2>Meal Records</h2>
+    <div class="header-controls">
+      <div class="print-controls">
+        <button class="btn-print-all" (click)="printAllMeals()" [disabled]="meals.length === 0">
+          Print All Meals
+        </button>
+        <button class="btn-print-selected" (click)="printSelectedMeals()" [disabled]="selectedMeals.size === 0">
+          Print Selected ({{ selectedMeals.size }})
+        </button>
+        <button class="btn-clear-selection" (click)="clearSelection()" [disabled]="selectedMeals.size === 0">
+          Clear Selection
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading) {
+    <div class="loading">
+      <div class="loading-spinner"></div>
+      <span>Loading meals...</span>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error) {
+    <div class="error">
+      {{ error }}
+    </div>
+  }
+
+  <!-- Main Content -->
+  @if (!loading && !error && meals.length > 0) {
+    <div class="main-content">
+      <!-- Meals Table - Now takes full width -->
+      <div class="meals-table-container">
+        <!-- Table Controls -->
+        <div class="table-controls">
+          <div class="selection-controls">
+            <button class="btn-select-all"
+              (click)="selectAllCurrentPage()"
+              [disabled]="isAllCurrentPageSelected()">
+              Select All on Page
+            </button>
+            <button class="btn-deselect-all"
+              (click)="deselectAllCurrentPage()"
+              [disabled]="!isAnyCurrentPageSelected()">
+              Deselect All on Page
+            </button>
+          </div>
+        </div>
+        <!-- Table -->
+        <div class="table-wrapper">
+          <table class="meals-table">
+            <thead>
+              <tr>
+                <th></th> <!-- Placeholder -->
+                <th>Meal Name</th>
+                <th>Meal Time</th>
+                <th>{{ dayColumnLabel }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (meal of paginatedMeals; track trackByMealId(i, meal); let i = $index) {
+                <tr
+                  [class.selected]="selectedMeals.has(meal.id)"
+                  (click)="toggleMealSelection(meal.id)"
+                  class="meal-row">
+                  <!-- Checkbox -->
+                  <td class="meal-checkbox">
+                    <input type="checkbox"
+                      [checked]="selectedMeals.has(meal.id)"
+                      (click)="$event.stopPropagation()"
+                      (change)="toggleMealSelection(meal.id, $event)">
+                    </td>
+                    <!-- Meal Name -->
+                    <td class="meal-name">
+                      {{ meal.meal_name }}
+                    </td>
+                    <!-- Meal Time -->
+                    <td class="meal-time">{{ meal.meal_time }}</td>
+                    <!-- Day / Date -->
+                    <td class="day-cycle">{{ formatDayLabel(meal) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination Controls -->
+          @if (totalPages > 1) {
+            <div class="pagination-container">
+              <div class="pagination-info">
+                <span>Showing {{ getStartIndex() }} to {{ getEndIndex() }} of {{ totalMeals }} entries</span>
+              </div>
+              <div class="pagination-controls">
+                <!-- First Page -->
+                <button class="btn-page"
+                  (click)="goToFirstPage()"
+                  [disabled]="currentPage === 1"
+                  title="First Page">
+                  ⟪
+                </button>
+                <!-- Previous Page -->
+                <button class="btn-page"
+                  (click)="goToPreviousPage()"
+                  [disabled]="currentPage === 1"
+                  title="Previous Page">
+                  ⟨
+                </button>
+                <!-- Page Numbers -->
+                @for (page of getVisiblePages(); track page) {
+                  <button
+                    class="btn-page"
+                    [class.active]="page === currentPage"
+                    [disabled]="page === '...'"
+                    (click)="goToPage(page)"
+                    [title]="page === '...' ? '' : 'Go to page ' + page">
+                    {{ page }}
+                  </button>
+                }
+                <!-- Next Page -->
+                <button class="btn-page"
+                  (click)="goToNextPage()"
+                  [disabled]="currentPage === totalPages"
+                  title="Next Page">
+                  ⟩
+                </button>
+                <!-- Last Page -->
+                <button class="btn-page"
+                  (click)="goToLastPage()"
+                  [disabled]="currentPage === totalPages"
+                  title="Last Page">
+                  ⟫
+                </button>
+              </div>
+              <!-- Jump to Page -->
+              <div class="jump-to-page">
+                <label for="targetPage">Go to page:</label>
+                <input type="number"
+                  id="targetPage"
+                  [(ngModel)]="targetPage"
+                  [min]="1"
+                  [max]="totalPages"
+                  placeholder="Page #"
+                  (keyup.enter)="goToTargetPage()">
+                  <button class="btn-go"
+                    (click)="goToTargetPage()"
+                    [disabled]="!targetPage || targetPage < 1 || targetPage > totalPages">
+                    Go
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- No Meals State -->
+      @if (!loading && !error && meals.length === 0) {
+        <div class="no-meals">
+          <p>No meals found.</p>
+        </div>
+      }
+
+      <!-- Print Modal Popup -->
+      @if (showPrintModal) {
+        <div class="print-modal-overlay" #popupModal (click)="onModalBackdropClick($event)">
+          <div class="print-modal-content" (click)="$event.stopPropagation()">
+            <div class="print-modal-header">
+              <h3>Print Preview - {{ getPrintModeTitle() }}</h3>
+              <div class="modal-controls">
+                <button class="btn-print" (click)="executePrint()">Print</button>
+                <button class="btn-close" (click)="closePrintModal()">×</button>
+              </div>
+            </div>
+            <div class="print-modal-body">
+              <div class="print-preview-content" #printContent>
+                <div class="print-document">
+                  <div class="print-header">
+                    <h1>Meal Records Report</h1>
+                    <p>Generated on: {{ currentDate | date:'full' }}</p>
+                    <p>Total Records: {{ mealsForPrint.length }}</p>
+                    <p>Print Mode: {{ getPrintModeTitle() }}</p>
+                  </div>
+                  <table class="print-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Meal Name</th>
+                        <th>Meal Time</th>
+                        <th>{{ dayColumnLabel }}</th>
+                        <th>Plate Type</th>
+                        <th>Ingredients</th>
+                        <th>Created</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (meal of mealsForPrint; track trackByMealId($index, meal)) {
+                        <tr>
+                          <td>{{ meal.id }}</td>
+                          <td>{{ meal.meal_name }}</td>
+                          <td>{{ meal.meal_time }}</td>
+                          <td>{{ formatDayLabel(meal) }}</td>
+                          <td>{{ meal.plate_type | plateTypeLabel }}</td>
+                          <td>{{ getMealIngredients(meal) }}</td>
+                          <td>{{ meal.created_at | date:'short' }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>

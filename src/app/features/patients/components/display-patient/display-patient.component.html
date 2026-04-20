@@ -1,0 +1,178 @@
+<div class="display-patient-container">
+  <div class="header">
+    <h2>所有患者</h2>
+    <div class="header-actions">
+      @if (!isLoading && !error) {
+        <span class="total-count">總計: {{ totalPatients }} 患者</span>
+      }
+
+      <button
+        type="button"
+        class="btn-template"
+        (click)="downloadTemplate()">
+        下載範本
+      </button>
+
+      <button
+        type="button"
+        class="btn-upload"
+        (click)="openExcelPicker()"
+        [disabled]="uploadInProgress">
+        @if (uploadInProgress) {
+          <span>上傳中...</span>
+        } @else {
+          <span>上傳住民資料 Excel</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="btn-import"
+        (click)="importResidentExcel()"
+        [disabled]="importInProgress">
+        @if (importInProgress) {
+          <span>匯入中...</span>
+        } @else {
+          <span>匯入 Excel</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="btn-refresh"
+        (click)="getPatients()"
+        [disabled]="isLoading">
+        @if (!isLoading) {
+          <span>重新整理</span>
+        }
+        @if (isLoading) {
+          <span>載入中...</span>
+        }
+      </button>
+
+      <input
+        #residentExcelInput
+        class="excel-file-input"
+        type="file"
+        accept=".xlsx,.xls"
+        (change)="onResidentExcelSelected($event)">
+    </div>
+  </div>
+
+  @if (uploadedExcelName || excelStatusMessage) {
+    <div class="excel-status" [class.success]="excelStatusType === 'success'" [class.error]="excelStatusType === 'error'">
+      @if (uploadedExcelName) {
+        <span class="excel-file-name">目前伺服器檔案：{{ uploadedExcelName }}</span>
+      }
+      @if (excelStatusMessage) {
+        <span class="excel-message">{{ excelStatusMessage }}</span>
+      }
+    </div>
+  }
+
+  @if (isLoading) {
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>正在載入患者資料...</p>
+    </div>
+  }
+
+  @if (error && !isLoading) {
+    <div class="error-state">
+      <div class="error-icon">!</div>
+      <p class="error-message">{{ error }}</p>
+      <button type="button" class="btn-retry" (click)="getPatients()">重新載入</button>
+    </div>
+  }
+
+  @if (!isLoading && !error && patients.length > 0) {
+    <div class="patients-grid-container">
+      <div class="page-info">
+        <span class="page-indicator">第 {{ currentPage }} 頁，共 {{ totalPages }} 頁</span>
+      </div>
+
+      <div class="patients-grid">
+        @for (patient of paginatedPatients; track patient.id) {
+          <div class="patient-item">
+            <div class="patient-header">
+              <span class="room-bed">{{ patient.room_number }}-{{ patient.bed_number }}</span>
+              <span class="name">({{ patient.name || '未命名' }})</span>
+            </div>
+            <div class="patient-actions">
+              <a [routerLink]="['/patient-info', patient.id, 'view']" class="btn-action view">查看</a>
+              <a [routerLink]="['/patient-info', patient.id, 'edit']" class="btn-action edit">編輯</a>
+              <button
+                type="button"
+                class="btn-action delete"
+                (click)="deletePatient(patient)"
+                [disabled]="deletingPatientId === patient.id">
+                @if (deletingPatientId === patient.id) {
+                  <span>刪除中</span>
+                } @else {
+                  <span>刪除</span>
+                }
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="pagination-container">
+        <div class="pagination-info">
+          <span>顯示 {{ paginatedPatients.length }} / {{ totalPatients }} 患者</span>
+        </div>
+        <div class="pagination-controls">
+          <div class="nav-buttons">
+            <button
+              type="button"
+              class="btn-page btn-first"
+              [disabled]="currentPage === 1"
+              (click)="goToPage(1)"
+              title="第一頁">
+              «
+            </button>
+            <button
+              type="button"
+              class="btn-page btn-prev"
+              [disabled]="currentPage === 1"
+              (click)="previousPage()">
+              ‹
+            </button>
+            <div class="page-numbers">
+              @for (page of getPageNumbers(); track page) {
+                <button
+                  type="button"
+                  class="btn-page"
+                  [class.active]="page === currentPage"
+                  (click)="goToPage(page)">
+                  {{ page }}
+                </button>
+              }
+            </div>
+            <button
+              type="button"
+              class="btn-page btn-next"
+              [disabled]="currentPage === totalPages"
+              (click)="nextPage()">
+              ›
+            </button>
+            <button
+              type="button"
+              class="btn-page btn-last"
+              [disabled]="currentPage === totalPages"
+              (click)="goToPage(totalPages)"
+              title="最後一頁">
+              »
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (!isLoading && !error && patients.length === 0) {
+    <div class="empty-state">
+      <p>目前沒有任何患者資料。</p>
+    </div>
+  }
+</div>

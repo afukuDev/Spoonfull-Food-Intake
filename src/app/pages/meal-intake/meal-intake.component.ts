@@ -1,61 +1,46 @@
 import { Component } from '@angular/core';
- // Add this import
-import { NavigationEnd, Router } from '@angular/router'; // Add this import
-import { MenuBarComponent } from "../../components/menu-bar/menu-bar.component";
-import { MainOptionsComponent } from "../../components/main-options/main-options.component";
-import { DateContainerComponent } from "../../components/date-container/date-container.component";
-import { FilterIconComponent } from "../../components/filter-icon/filter-icon.component";
-import { SearchBarComponent } from "../../components/search-bar/search-bar.component";
-import { NotifComponent } from "../../components/notif/notif.component";
-import { BackComponent } from "../../components/back/back.component";
-import { FilterOptionsComponent } from "../../components/filter-options/filter-options.component";
-import { IntakeLogComponent } from "../../components/intake-log/intake-log.component";
+import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
-import { AddIntakeComponent } from "../../components/add-intake/add-intake.component";
-import { DisplayIntakeComponent } from '../../components/display-intake/display-intake.component';
-import { PrintAllIntakesComponent } from '../../components/print-all-intakes/print-all-intakes.component';
+import { MenuBarComponent } from '../../shared/components/menu-bar/menu-bar.component';
+import { MainOptionsComponent } from '../../shared/components/main-options/main-options.component';
+import { SearchBarComponent } from '../../shared/components/search-bar/search-bar.component';
+import { NotifComponent } from '../../shared/components/notif/notif.component';
+import { BackComponent } from '../../shared/components/back/back.component';
+import { AddIntakeComponent } from '../../features/intakes/components/add-intake/add-intake.component';
+import { DisplayIntakeComponent } from '../../features/intakes/components/display-intake/display-intake.component';
+import { PrintAllIntakesComponent } from '../../shared/components/print-all-intakes/print-all-intakes.component';
+import { IntakeDashboardComponent } from '../../features/intakes/components/intake-dashboard/intake-dashboard.component';
 
 @Component({
   selector: 'app-meal-intake',
   imports: [
     MenuBarComponent,
     MainOptionsComponent,
-    DateContainerComponent,
-    FilterIconComponent,
     SearchBarComponent,
     NotifComponent,
     BackComponent,
-    FilterOptionsComponent,
-    IntakeLogComponent,
     AddIntakeComponent,
     DisplayIntakeComponent,
-    PrintAllIntakesComponent
-],
+    PrintAllIntakesComponent,
+    IntakeDashboardComponent
+  ],
   templateUrl: './meal-intake.component.html',
   styleUrl: './meal-intake.component.scss'
 })
 export class MealIntakeComponent {
-  isMobileMenuOpen = false; 
-  currentView: string = 'default'; 
-  filterOptions: string[] = [
-    '低過敏源飲食',
-    '高纖維飲食',
-    '低鈉飲食',
-    '低脂飲食',
-    '無乳糖飲食'
-  ];
+  isMobileMenuOpen = false;
+  currentView = 'default';
+  searchQuery = '';
 
-  constructor(private router: Router) {} 
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
-    // Update view on navigation
     this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
+      .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: any) => {
         this.updateCurrentView(event.urlAfterRedirects);
       });
 
-    // Initial view based on URL
     this.updateCurrentView(this.router.url);
   }
 
@@ -69,25 +54,21 @@ export class MealIntakeComponent {
     } else {
       this.currentView = 'default';
     }
-  } 
+  }
 
   navigateToAddIntake(): void {
-    console.log('Navigate to Add Intake Log');
     this.router.navigate(['/meal-intake/add']);
   }
 
   navigateToAllLogs(): void {
-    console.log('Navigate to See All Logs');
     this.router.navigate(['/meal-intake/all']);
   }
 
   navigateToPrintLogs(): void {
-    console.log('Navigate to Print Intake Log');
     this.router.navigate(['/meal-intake/print']);
   }
 
-  // Called by MenuBar to toggle main content dimming
-  onMobileMenuToggle(isOpen: boolean) {
+  onMobileMenuToggle(isOpen: boolean): void {
     this.isMobileMenuOpen = isOpen;
   }
 }

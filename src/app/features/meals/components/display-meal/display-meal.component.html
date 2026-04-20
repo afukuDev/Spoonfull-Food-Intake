@@ -1,0 +1,140 @@
+<div class="display-meal-container">
+  <div class="header">
+    <h2>所有餐點</h2>
+    <div class="header-actions">
+      @if (!isLoading && !error) {
+        <span class="total-count">總計: {{ totalMeals }} 個時段（{{ filteredMeals.length }} 道菜）</span>
+      }
+      <button type="button" class="btn-action" (click)="refreshMeals()" [disabled]="isLoading">
+        {{ isLoading ? '載入中...' : '重新整理' }}
+      </button>
+      <button type="button" class="btn-action" (click)="downloadMealCycleAsExcel()" [disabled]="isLoading || meals.length === 0">
+        {{ isDownloading ? '準備中...' : '下載 Excel' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  @if (!isLoading && !error && meals.length > 0) {
+    <div class="filter-bar">
+      <select [(ngModel)]="filterDay" (change)="applyFilter()">
+        <option value="">全部天數</option>
+        @for (d of [1,2,3,4,5,6,7]; track d) {
+          <option [value]="d">第 {{ d }} 天 ({{ getDateForDay(d) }})</option>
+        }
+      </select>
+      <select [(ngModel)]="filterTime" (change)="applyFilter()">
+        <option value="">全部餐期</option>
+        <option value="午餐">午餐</option>
+        <option value="晚餐">晚餐</option>
+      </select>
+    </div>
+  }
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <div class="status-box">載入中...</div>
+  }
+
+  <!-- Error -->
+  @if (error && !isLoading) {
+    <div class="status-box error">{{ error }}
+      <button class="btn-action" (click)="refreshMeals()">再試一次</button>
+    </div>
+  }
+
+  <!-- Meal Table -->
+  @if (!isLoading && !error && filteredMeals.length > 0) {
+    <table class="meal-table">
+      <thead>
+        <tr>
+          <th class="col-icon"></th>
+          <th class="col-code">代碼</th>
+          <th class="col-day">天數</th>
+          <th class="col-date">日期</th>
+          <th class="col-time">餐期</th>
+          <th class="col-name">菜色名稱</th>
+          <th class="col-plate">餐盤</th>
+          <th class="col-actions">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (meal of paginatedMeals; track meal.id) {
+          <tr>
+            <td class="col-icon">
+              <span class="meal-icon" [class.lunch]="meal.meal_time === '午餐'" [class.dinner]="meal.meal_time === '晚餐'">
+                {{ meal.meal_time === '午餐' ? '☀' : '🌙' }}
+              </span>
+            </td>
+            <td class="col-code">{{ getMealCode(meal) }}</td>
+            <td class="col-day">{{ formatDayLabel(meal) }}</td>
+            <td class="col-date">{{ formatDateLabel(meal) }}</td>
+            <td class="col-time">{{ meal.meal_time }}</td>
+            <td class="col-name">
+              <div class="name-row">
+                <span class="meal-name-text">{{ meal.meal_name }}</span>
+                @if (siblingCount(meal) > 0) {
+                  <button
+                    type="button"
+                    class="sibling-badge"
+                    [class.expanded]="isSlotExpanded(meal)"
+                    (click)="toggleSlotExpand(meal, $event)"
+                    [title]="isSlotExpanded(meal) ? '收合' : '點擊查看此時段所有菜色'"
+                  >
+                    {{ isSlotExpanded(meal) ? '▲ 收合' : '+' + siblingCount(meal) + ' 道 ▼' }}
+                  </button>
+                }
+              </div>
+              @if (isSlotExpanded(meal)) {
+                <ul class="sibling-list">
+                  @for (s of getSlotDishes(meal); track s.id) {
+                    <li [class.representative]="s.id === meal.id">
+                      <span class="dot">•</span>
+                      <span class="sibling-name">{{ s.meal_name }}</span>
+                      @if (s.id === meal.id) { <span class="rep-tag">首選</span> }
+                    </li>
+                  }
+                </ul>
+              }
+            </td>
+            <td class="col-plate">{{ (meal.plate_type | plateTypeLabel) || '-' }}</td>
+            <td class="col-actions">
+              <button class="btn-edit" (click)="editMeal(meal)" title="編輯">✎</button>
+              <button class="btn-assign" (click)="openAssignDialog(meal)" title="配餐給住民">📋</button>
+              <button class="btn-delete" (click)="deleteMeal(meal)" [title]="siblingCount(meal) > 0 ? '刪除整個時段（' + (siblingCount(meal) + 1) + ' 道）' : '刪除'">✕</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <span class="page-info">{{ getStartIndex() }}-{{ getEndIndex() }} / {{ displayMeals.length }}</span>
+      <div class="page-buttons">
+        <button class="btn-page" [disabled]="currentPage === 1" (click)="goToFirstPage()">&laquo;</button>
+        <button class="btn-page" [disabled]="currentPage === 1" (click)="goToPreviousPage()">&lsaquo;</button>
+        @for (page of getVisiblePages(); track page) {
+          <button class="btn-page" [class.active]="page === currentPage" [disabled]="page === '...'" (click)="goToPage(page)">
+            {{ page }}
+          </button>
+        }
+        <button class="btn-page" [disabled]="currentPage === totalPages" (click)="goToNextPage()">&rsaquo;</button>
+        <button class="btn-page" [disabled]="currentPage === totalPages" (click)="goToLastPage()">&raquo;</button>
+      </div>
+    </div>
+  }
+
+  <!-- Empty -->
+  @if (!isLoading && !error && filteredMeals.length === 0) {
+    <div class="status-box">尚無餐點資料</div>
+  }
+
+  <!-- Assign-to-residents dialog (Phase 5) -->
+  <app-assign-meal-dialog
+    [isOpen]="assignDialogOpen"
+    [meals]="assignDialogMeals"
+    (closed)="closeAssignDialog()"
+    (completed)="onAssignCompleted($event)"
+  ></app-assign-meal-dialog>
+</div>

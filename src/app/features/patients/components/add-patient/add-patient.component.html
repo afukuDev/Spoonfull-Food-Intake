@@ -1,0 +1,286 @@
+<div class="patient-form-container">
+  <div class="header-info">
+    <h2>新增病患資訊</h2>
+  </div>
+  <form class="form-container" id="patientForm">
+    <div class="form-content">
+      
+      <!-- REQUIRED SECTION -->
+      <fieldset class="required">
+        <legend>必填資訊</legend>
+
+        <!-- Patient Identifier -->
+        <div class="patient-identifier">
+          <h2>病患識別</h2>
+          <div class="form-group">
+            <label for="roomNumber">房號</label>
+            <input type="text" id="roomNumber" name="roomNumber" [(ngModel)]="roomNumber" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bedNumber">床位</label>
+            <input type="text" id="bedNumber" name="bedNumber" [(ngModel)]="bedNumber" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="name">姓名</label>
+            <input type="text" id="name" name="name" [(ngModel)]="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="national_id">身證</label>
+            <input type="text" id="national_id" name="national_id" [(ngModel)]="national_id" required />
+          </div>
+        </div>
+
+        <!-- Meal Assignments Container (mode-aware) -->
+        <div class="meal-assignments">
+          <div class="meal-assignments-header">
+            <h2>病患餐點分配</h2>
+            @if (currentMenuMode === 'cyclic') {
+              <button
+                type="button"
+                class="btn-add-assignment"
+                (click)="addMealAssignment()"
+                [disabled]="mealAssignments.length >= 5"
+              >
+                + 新增分配
+              </button>
+            }
+          </div>
+
+          @if (currentMenuMode === 'cyclic') {
+            <!-- Cyclic-mode: per-day assignments -->
+            <div class="meal-assignments-list">
+              <div
+                *ngFor="let assignment of mealAssignments; let i = index; trackBy: trackByAssignment"
+                class="meal-assignment-item"
+                [attr.data-assignment-index]="i"
+              >
+                <div class="assignment-header">
+                  <span class="assignment-label">分配 {{ i + 1 }}</span>
+                  <button
+                    type="button"
+                    class="btn-remove-assignment"
+                    (click)="removeMealAssignment(i)"
+                    [disabled]="mealAssignments.length === 1"
+                    title="移除分配"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div class="form-group">
+                  <span>{{ assignment.dayId ? '第 ' + assignment.dayId + ' 天' : '-' }}</span>
+                </div>
+
+                <div class="form-group meals-container" *ngIf="assignment.dayId">
+                  <div class="meal-time-section" *ngIf="assignment.lunchMeals && assignment.lunchMeals.length > 0">
+                    <h4>午餐</h4>
+                    <div class="meals-grid">
+                      <div *ngFor="let meal of assignment.lunchMeals" class="meal-option">
+                        <input
+                          type="checkbox"
+                          [id]="'lunch-' + meal.id + '-' + i"
+                          [value]="meal.id"
+                          [checked]="assignment.selectedLunchMeals.includes(meal.id)"
+                          (change)="onMealSelection('lunch', meal, $event, i)"
+                        >
+                        <label [for]="'lunch-' + meal.id + '-' + i" class="meal-label">
+                          {{ meal.meal_name }}
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="meal-time-section" *ngIf="assignment.dinnerMeals && assignment.dinnerMeals.length > 0">
+                    <h4>晚餐</h4>
+                    <div class="meals-grid">
+                      <div *ngFor="let meal of assignment.dinnerMeals" class="meal-option">
+                        <input
+                          type="checkbox"
+                          [id]="'dinner-' + meal.id + '-' + i"
+                          [value]="meal.id"
+                          [checked]="assignment.selectedDinnerMeals.includes(meal.id)"
+                          (change)="onMealSelection('dinner', meal, $event, i)"
+                        >
+                        <label [for]="'dinner-' + meal.id + '-' + i" class="meal-label">
+                          {{ meal.meal_name }}
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div *ngIf="(!assignment.lunchMeals || assignment.lunchMeals.length === 0) &&
+                             (!assignment.dinnerMeals || assignment.dinnerMeals.length === 0)"
+                       class="no-meals">
+                    <p>第 {{ assignment.dayId }} 天無可用餐點</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          } @else {
+            <!-- Open-mode: flat checkbox list grouped by serve_date -->
+            <div class="open-mode-picker">
+              <div class="picker-header">
+                <p>本系統目前為<strong>開放模式</strong>。勾選要指派給本住民的餐點：</p>
+                <div class="picker-actions">
+                  <button type="button" class="btn-small" (click)="selectAllOpenMeals()">全選</button>
+                  <button type="button" class="btn-small" (click)="clearAllOpenMeals()">全不選</button>
+                  <span class="count-badge">已選 {{ selectedOpenMealIds.size }} 道</span>
+                </div>
+              </div>
+
+              @if (openMealsByDate.length === 0) {
+                <p class="empty-hint">尚無開放模式菜單可分配，請先在「膳食目錄 → 新增膳食 → 匯入 Excel」上傳本週菜單。</p>
+              } @else {
+                <div class="open-meals-list">
+                  @for (group of openMealsByDate; track group.serveDate) {
+                    <div class="date-group">
+                      <h3>{{ group.label }}</h3>
+                      @if (group.lunch.length > 0) {
+                        <div class="meal-time-section">
+                          <h4>午餐</h4>
+                          <div class="meals-grid">
+                            @for (meal of group.lunch; track meal.id) {
+                              <div class="meal-option">
+                                <input
+                                  type="checkbox"
+                                  [id]="'open-lunch-' + meal.id"
+                                  [checked]="isOpenMealSelected(meal.id)"
+                                  (change)="toggleOpenMealSelection(meal.id)"
+                                />
+                                <label [for]="'open-lunch-' + meal.id" class="meal-label">
+                                  {{ meal.meal_name }}
+                                </label>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                      @if (group.dinner.length > 0) {
+                        <div class="meal-time-section">
+                          <h4>晚餐</h4>
+                          <div class="meals-grid">
+                            @for (meal of group.dinner; track meal.id) {
+                              <div class="meal-option">
+                                <input
+                                  type="checkbox"
+                                  [id]="'open-dinner-' + meal.id"
+                                  [checked]="isOpenMealSelected(meal.id)"
+                                  (change)="toggleOpenMealSelection(meal.id)"
+                                />
+                                <label [for]="'open-dinner-' + meal.id" class="meal-label">
+                                  {{ meal.meal_name }}
+                                </label>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </fieldset>
+
+      <!-- OPTIONAL SECTION -->
+      <fieldset class="optional">
+        <legend>選填資訊</legend>
+        
+        <!-- Patient Demographics Row 1 -->
+        <div class="form-row">
+          <div class="col-1">
+            <div class="form-group">
+              <label for="age">年齡</label>
+              <input 
+                type="number" 
+                id="age" 
+                name="age"
+                [(ngModel)]="age" 
+                min="0" 
+                max="120"
+                placeholder="輸入年齡"
+              />
+            </div>
+  
+            <div class="form-group">
+              <label for="sex">性別</label>
+              <select id="sex" name="sex" [(ngModel)]="sex">
+                <option value="" disabled selected>選擇性別</option>
+                <option value="male">男</option>
+                <option value="female">女</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-2">
+            <div class="form-group">
+              <label for="height">身高（cm）</label>
+              <input 
+                type="number" 
+                id="height" 
+                name="height"
+                [(ngModel)]="height" 
+                min="50" 
+                max="250"
+                step="0.1"
+                placeholder="輸入身高（cm）"
+              />
+            </div>
+  
+            <div class="form-group">
+              <label for="weight">體重（kg）</label>
+              <input 
+                type="number" 
+                id="weight" 
+                name="weight" 
+                [(ngModel)]="weight"
+                min="10" 
+                max="300"
+                step="0.1"
+                placeholder="輸入體重（kg）"
+              />
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="form-group">
+              <label for="activityLevel">活動量</label>
+              <select id="activityLevel" name="activityLevel" [(ngModel)]="activityLevel">
+                <option value="" disabled selected>選擇活動量</option>
+                <option value="inactive">無活動</option>
+                <option value="low_active">低活動量</option>
+                <option value="active">中等活動量</option>
+                <option value="very_active">高活動量</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Level and Dietary Restrictions -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dietaryRestrictions">飲食限制</label>
+            <textarea 
+              id="dietaryRestrictions" 
+              name="dietaryRestrictions" 
+              rows="4"
+              placeholder="輸入飲食限制或特殊需求..."
+            ></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+    </div>
+
+    <!-- FORM ACTIONS -->
+    <div class="form-buttons">
+      <button type="reset" class="btn-clear" (click)="clearForm()">全部清除</button>
+      <button type="submit" class="btn-submit" (click)="submitForm()">送出</button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,446 @@
+<div class="meal-admin-container">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="title-row">
+      <button class="back-btn" (click)="goBackToEngineering()" title="返回工程模式">←</button>
+      <div class="title-text">
+        <h1>菜色管理</h1>
+        <p class="subtitle">跨模式檢視、編輯、停用；刪除 / 合併見 Phase 3+（見 HANDOVER §2）</p>
+      </div>
+      <button class="add-btn" (click)="openAddModal()" [disabled]="loading" title="新增菜色">＋ 新增菜色</button>
+      <button class="refresh-btn" (click)="refresh()" [disabled]="loading" title="重新載入">⟳</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><span class="stat-label">總數</span><span class="stat-value">{{ totalCount }}</span></div>
+      <div class="stat"><span class="stat-label">使用中</span><span class="stat-value">{{ activeCount }}</span></div>
+      <div class="stat archived"><span class="stat-label">停用中</span><span class="stat-value">{{ archivedCount }}</span></div>
+      <div class="stat"><span class="stat-label">循環</span><span class="stat-value">{{ cyclicCount }}</span></div>
+      <div class="stat"><span class="stat-label">開放</span><span class="stat-value">{{ openCount }}</span></div>
+      <div class="stat unused"><span class="stat-label">無使用</span><span class="stat-value">{{ unusedCount }}</span></div>
+      <div class="stat high-risk"><span class="stat-label">含攝取紀錄</span><span class="stat-value">{{ highRiskCount }}</span></div>
+    </div>
+  </header>
+
+  <!-- Loading / error -->
+  @if (loading) {
+    <div class="state-msg">載入中...</div>
+  } @else if (loadError) {
+    <div class="state-msg error">{{ loadError }} <button class="link-btn" (click)="loadAll()">重試</button></div>
+  } @else {
+
+    <!-- Toolbar row 1: search -->
+    <div class="toolbar search-row">
+      <div class="search-group">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="搜尋：菜名 / 代碼 / 日期..."
+          [(ngModel)]="searchQuery"
+          (input)="applyFilter()"
+          (keydown.enter)="applyFilter()"
+        />
+        <button class="btn-search" (click)="applyFilter()" title="搜尋">🔍 搜尋</button>
+        @if (searchQuery) {
+          <button class="link-btn" (click)="clearSearchOnly()">清除搜尋</button>
+        }
+      </div>
+      <div class="result-count-wrap">
+        <span class="result-count">共 <strong>{{ filteredMeals.length }}</strong> 筆</span>
+        <button
+          class="btn-export"
+          (click)="exportCSV()"
+          [disabled]="filteredMeals.length === 0"
+          title="將目前篩選後的清單匯出為 CSV（可用 Excel 開啟）"
+        >⬇ 匯出 CSV</button>
+      </div>
+    </div>
+
+    <!-- Toolbar row 2: mode filter (separated so it doesn't get lost among search UI) -->
+    <div class="toolbar filter-row">
+      <span class="filter-label">模式：</span>
+      <div class="filter-chips">
+        <button class="chip" [class.active]="modeFilter === ''" (click)="setModeFilter('')">全部</button>
+        <button class="chip cyclic-chip" [class.active]="modeFilter === 'cyclic'" (click)="setModeFilter('cyclic')">循環</button>
+        <button class="chip open-chip" [class.active]="modeFilter === 'open'" (click)="setModeFilter('open')">開放</button>
+      </div>
+
+      <span class="filter-label">狀態：</span>
+      <div class="filter-chips">
+        <button class="chip" [class.active]="archiveFilter === 'active'" (click)="setArchiveFilter('active')">使用中</button>
+        <button class="chip archived-chip" [class.active]="archiveFilter === 'archived'" (click)="setArchiveFilter('archived')">停用中</button>
+        <button class="chip" [class.active]="archiveFilter === 'all'" (click)="setArchiveFilter('all')">全部</button>
+      </div>
+    </div>
+
+    <!-- Merge toolbar (Phase 4): shows when items selected -->
+    @if (selectedCount > 0) {
+      <div class="merge-bar">
+        <span class="merge-count">已選 <strong>{{ selectedCount }}</strong> 道</span>
+        <button
+          class="btn-merge"
+          (click)="openMergeModal()"
+          [disabled]="selectedCount < 2"
+          [title]="selectedCount < 2 ? '至少選 2 道才能合併' : '合併所選菜色'"
+        >⚙ 合併所選 ({{ selectedCount }})</button>
+        <button class="link-btn" (click)="clearSelection()">清除選取</button>
+      </div>
+    }
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table class="meal-table">
+        <thead>
+          <tr>
+            <th class="col-select"><!-- checkbox header; no select-all to avoid accidental bulk action --></th>
+            <th class="col-code sortable" (click)="setSort('id')">代碼{{ sortIndicator('id') }}</th>
+            <th class="col-mode sortable" (click)="setSort('menu_mode')">模式{{ sortIndicator('menu_mode') }}</th>
+            <th class="col-name sortable" (click)="setSort('meal_name')">菜色名稱{{ sortIndicator('meal_name') }}</th>
+            <th class="col-time sortable" (click)="setSort('meal_time')">餐期{{ sortIndicator('meal_time') }}</th>
+            <th class="col-day sortable" (click)="setSort('day_or_date')">日期／天數{{ sortIndicator('day_or_date') }}</th>
+            <th class="col-plate sortable" (click)="setSort('plate_type')">餐盤{{ sortIndicator('plate_type') }}</th>
+            <th class="col-usage sortable" (click)="setSort('usage')">使用量{{ sortIndicator('usage') }}</th>
+            <th class="col-updated sortable" (click)="setSort('updated_at')">更新時間{{ sortIndicator('updated_at') }}</th>
+            <th class="col-action">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (meal of paginatedMeals; track meal.id) {
+            <tr
+              [class.editing]="isEditing(meal)"
+              [class.high-risk]="isHighRiskMeal(meal)"
+              [class.unused]="totalUsage(meal) === 0"
+              [class.archived]="meal.is_archived"
+              [class.selected]="isSelected(meal)"
+            >
+              <td class="col-select">
+                <input
+                  type="checkbox"
+                  [checked]="isSelected(meal)"
+                  (change)="toggleSelection(meal, $event)"
+                  [title]="'選取此菜以進行合併'"
+                />
+              </td>
+              <td class="col-code">{{ getMealCode(meal) }}</td>
+              <td class="col-mode">
+                <span class="mode-badge" [class.cyclic]="(meal.menu_mode ?? 'cyclic') === 'cyclic'" [class.open]="meal.menu_mode === 'open'">
+                  {{ (meal.menu_mode ?? 'cyclic') === 'open' ? '開放' : '循環' }}
+                </span>
+              </td>
+              <td class="col-name">
+                @if (isEditing(meal)) {
+                  <input type="text" class="edit-input" [(ngModel)]="editBuffer.meal_name" placeholder="菜名" />
+                } @else {
+                  <span class="meal-name">
+                    @if (meal.is_archived) { <span class="archived-tag">[停用]</span> }
+                    {{ meal.meal_name }}
+                  </span>
+                }
+              </td>
+              <td class="col-time">{{ meal.meal_time }}</td>
+              <td class="col-day">{{ getDayOrDate(meal) }}</td>
+              <td class="col-plate">
+                @if (isEditing(meal)) {
+                  <select class="edit-select" [(ngModel)]="editBuffer.plate_type">
+                    @for (pt of plateTypeOptions; track pt.value) {
+                      <option [value]="pt.value">{{ pt.label }}</option>
+                    }
+                  </select>
+                } @else {
+                  {{ meal.plate_type | plateTypeLabel }}
+                }
+              </td>
+              <td class="col-usage">
+                <span class="usage-cell" [class.zero]="totalUsage(meal) === 0" [class.warn]="isHighRiskMeal(meal)">
+                  {{ getUsage(meal).assignments }} 指派 · {{ getUsage(meal).intakes }} 攝取
+                </span>
+              </td>
+              <td class="col-updated">{{ formatUpdatedAt(meal) }}</td>
+              <td class="col-action">
+                @if (isEditing(meal)) {
+                  <button class="btn-save" (click)="saveEdit(meal)" [disabled]="isSaving(meal)">
+                    {{ isSaving(meal) ? '...' : '儲存' }}
+                  </button>
+                  <button class="btn-cancel" (click)="cancelEdit()" [disabled]="isSaving(meal)">取消</button>
+                } @else {
+                  <button class="btn-edit" (click)="startEdit(meal)" [disabled]="!!meal.is_archived">編輯</button>
+                  @if (meal.is_archived) {
+                    <button class="btn-unarchive" (click)="unarchiveMeal(meal)" [disabled]="isArchiving(meal)">
+                      {{ isArchiving(meal) ? '...' : '啟用' }}
+                    </button>
+                  } @else {
+                    <button class="btn-archive" (click)="archiveMeal(meal)" [disabled]="isArchiving(meal)">
+                      {{ isArchiving(meal) ? '...' : '停用' }}
+                    </button>
+                  }
+                  @if (canDelete(meal)) {
+                    <button
+                      class="btn-delete"
+                      (click)="deleteMeal(meal)"
+                      [disabled]="isDeleting(meal)"
+                      [title]="getUsage(meal).assignments > 0 ? '有 ' + getUsage(meal).assignments + ' 筆指派連結，刪除會產生孤兒' : '無使用，可安全刪除'"
+                    >
+                      {{ isDeleting(meal) ? '...' : '刪除' }}
+                    </button>
+                  }
+                }
+              </td>
+            </tr>
+          }
+          @if (paginatedMeals.length === 0) {
+            <tr><td colspan="10" class="empty-state">{{ searchQuery || modeFilter ? '沒有符合條件的菜色' : '尚無菜色資料' }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Inline edit error -->
+    @if (editError) {
+      <div class="state-msg error inline">{{ editError }}</div>
+    }
+
+    <!-- Pagination -->
+    @if (filteredMeals.length > pageSize) {
+      <div class="pagination">
+        <button (click)="goToPage(1)" [disabled]="currentPage === 1">« 首頁</button>
+        <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">‹ 上一頁</button>
+        <span class="page-indicator">第 {{ currentPage }} / {{ totalPages }} 頁</span>
+        <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">下一頁 ›</button>
+        <button (click)="goToPage(totalPages)" [disabled]="currentPage === totalPages">末頁 »</button>
+        <span class="page-size-selector">
+          每頁
+          <select [(ngModel)]="pageSize" (change)="onPageSizeChange()">
+            @for (size of pageSizeOptions; track size) {
+              <option [value]="size">{{ size }}</option>
+            }
+          </select>
+          筆
+        </span>
+      </div>
+    }
+
+    <!-- Deferred features notice -->
+    <aside class="deferred-notice">
+      <h3>📦 功能進度</h3>
+      <ul>
+        <li><s><strong>停用／啟用</strong>：Phase 2 已完成 ✅</s></li>
+        <li><s><strong>真刪除</strong>：Phase 3 已完成 ✅ — 零攝取才顯示按鈕；有指派會雙重確認；後端 FoodIntake 引用硬擋</s></li>
+        <li><s><strong>合併重複菜</strong>：Phase 4 已完成 ✅ — 勾選 ≥2 道 → 合併所選 → 挑 canonical → 預覽影響 → 確認</s></li>
+      </ul>
+      <p class="hint">💡 新增菜色時，後端會自動比對同名菜並繼承 plate_type + ingredients（<code>_inherit_from_existing_dish</code>）。</p>
+      <p class="hint">合併會把所有 source 的指派／攝取紀錄重新指向 canonical，再刪除 source。交易性操作，中途失敗會 rollback。</p>
+    </aside>
+  }
+
+  <!-- Quick add modal -->
+  @if (showAddModal) {
+    <div class="modal-overlay" (click)="closeAddModal()">
+      <div class="modal-content add-modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>新增菜色</h3>
+          <button class="btn-close" (click)="closeAddModal()" [disabled]="addSaving">×</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-hint">填基本欄位即可。若菜名已存在，後端會自動繼承既有的餐盤與食材（<code>_inherit_from_existing_dish</code>）。</p>
+
+          <div class="form-row">
+            <label>菜名 <span class="required">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="addForm.meal_name"
+              placeholder="例：紅燒豆腐"
+              [disabled]="addSaving"
+              (keydown.enter)="submitAdd()"
+            />
+          </div>
+
+          <div class="form-row">
+            <label>餐期 <span class="required">*</span></label>
+            <select [(ngModel)]="addForm.meal_time" [disabled]="addSaving">
+              @for (t of mealTimeOptions; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>模式 <span class="required">*</span></label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="addMode" value="cyclic" [(ngModel)]="addForm.menu_mode" [disabled]="addSaving" />
+                循環
+              </label>
+              <label>
+                <input type="radio" name="addMode" value="open" [(ngModel)]="addForm.menu_mode" [disabled]="addSaving" />
+                開放
+              </label>
+            </div>
+          </div>
+
+          @if (addForm.menu_mode === 'cyclic') {
+            <div class="form-row">
+              <label>天數 <span class="required">*</span></label>
+              <input
+                type="number"
+                [(ngModel)]="addForm.day_cycle"
+                min="1"
+                max="30"
+                [disabled]="addSaving"
+              />
+            </div>
+          } @else {
+            <div class="form-row">
+              <label>日期 <span class="required">*</span></label>
+              <input
+                type="date"
+                [(ngModel)]="addForm.serve_date"
+                [disabled]="addSaving"
+              />
+            </div>
+          }
+
+          <div class="form-row">
+            <label>餐盤</label>
+            <select [(ngModel)]="addForm.plate_type" [disabled]="addSaving">
+              <option value="">— 留空讓後端繼承同名菜 —</option>
+              @for (pt of plateTypeOptions; track pt.value) {
+                <option [value]="pt.value">{{ pt.label }}</option>
+              }
+            </select>
+          </div>
+
+          @if (addError) {
+            <div class="state-msg error inline">{{ addError }}</div>
+          }
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" (click)="closeAddModal()" [disabled]="addSaving">取消</button>
+          <button class="btn-save" (click)="submitAdd()" [disabled]="addSaving">
+            {{ addSaving ? '新增中...' : '新增' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Phase 4 merge modal -->
+  @if (showMergeModal) {
+    <div class="modal-overlay" (click)="closeMergeModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>
+            @if (mergeStep === 'pick') { 合併菜色 — 步驟 1／2：選擇保留的 canonical }
+            @if (mergeStep === 'preview') { 合併菜色 — 步驟 2／2：確認影響 }
+          </h3>
+          <button class="btn-close" (click)="closeMergeModal()" [disabled]="mergeExecuting || mergePreviewLoading">×</button>
+        </div>
+
+        <div class="modal-body">
+          @if (mergeStep === 'pick') {
+            <p class="modal-hint">所選 <strong>{{ selectedCount }}</strong> 道菜中，請選一道作為保留的 canonical。其他道會被重新指派到 canonical 然後刪除。</p>
+            <ul class="canonical-picker">
+              @for (meal of selectedMealsList; track meal.id) {
+                <li [class.archived]="meal.is_archived">
+                  <label>
+                    <input
+                      type="radio"
+                      name="canonical"
+                      [value]="meal.id"
+                      [checked]="mergeCanonicalId === meal.id"
+                      [disabled]="meal.is_archived"
+                      (change)="setMergeCanonical(meal.id)"
+                    />
+                    <span class="picker-code">{{ getMealCode(meal) }}</span>
+                    <span class="picker-name">
+                      @if (meal.is_archived) { <span class="archived-tag">[停用]</span> }
+                      {{ meal.meal_name }}
+                    </span>
+                    <span class="picker-meta">
+                      {{ meal.meal_time }} · {{ getDayOrDate(meal) }} ·
+                      {{ meal.plate_type | plateTypeLabel }}
+                    </span>
+                    <span class="picker-usage">
+                      {{ getUsage(meal).assignments }} 指派 · {{ getUsage(meal).intakes }} 攝取
+                    </span>
+                  </label>
+                </li>
+              }
+            </ul>
+            @if (mergeError) {
+              <div class="state-msg error inline">{{ mergeError }}</div>
+            }
+          }
+
+          @if (mergeStep === 'preview' && mergePreviewData) {
+            <div class="preview-summary">
+              <div class="preview-block canonical-block">
+                <h4>保留（canonical）</h4>
+                <div class="preview-meal">
+                  <strong>{{ mergePreviewData.canonical.meal_name }}</strong>
+                  <span class="small">#{{ mergePreviewData.canonical.id }} · {{ mergePreviewData.canonical.meal_time }} · {{ mergePreviewData.canonical.menu_mode === 'open' ? '開放' : '循環' }}</span>
+                </div>
+              </div>
+              <div class="preview-block sources-block">
+                <h4>刪除（sources，共 {{ mergePreviewData.sources.length }} 道）</h4>
+                <ul>
+                  @for (s of mergePreviewData.sources; track s.id) {
+                    <li>
+                      <strong>{{ s.meal_name }}</strong>
+                      <span class="small">#{{ s.id }} · {{ s.meal_time }} · {{ s.menu_mode === 'open' ? '開放' : '循環' }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+              <div class="preview-impact">
+                <h4>影響</h4>
+                <ul>
+                  <li>{{ mergePreviewData.impact.reassigned_assignments }} 筆住民指派 → 指向 canonical</li>
+                  <li>{{ mergePreviewData.impact.reassigned_intakes }} 筆攝取紀錄 → 指向 canonical</li>
+                  <li>{{ mergePreviewData.impact.sources_to_delete }} 道 source 菜色 → 永久刪除</li>
+                </ul>
+              </div>
+              @if (mergePreviewData.warnings.length > 0) {
+                <div class="preview-warnings">
+                  <h4>⚠ 警告</h4>
+                  <ul>
+                    @for (w of mergePreviewData.warnings; track w) {
+                      <li>{{ w }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+            @if (mergeError) {
+              <div class="state-msg error inline">{{ mergeError }}</div>
+            }
+          }
+        </div>
+
+        <div class="modal-footer">
+          @if (mergeStep === 'pick') {
+            <button class="btn-cancel" (click)="closeMergeModal()" [disabled]="mergePreviewLoading">取消</button>
+            <button
+              class="btn-save"
+              (click)="loadMergePreview()"
+              [disabled]="mergePreviewLoading || mergeCanonicalId == null"
+            >
+              {{ mergePreviewLoading ? '載入中...' : '下一步：預覽影響' }}
+            </button>
+          }
+          @if (mergeStep === 'preview') {
+            <button class="btn-cancel" (click)="backToPickCanonical()" [disabled]="mergeExecuting">← 返回</button>
+            <button class="btn-cancel" (click)="closeMergeModal()" [disabled]="mergeExecuting">取消</button>
+            <button
+              class="btn-delete"
+              (click)="executeMerge()"
+              [disabled]="mergeExecuting"
+            >
+              {{ mergeExecuting ? '合併中...' : '確認合併' }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

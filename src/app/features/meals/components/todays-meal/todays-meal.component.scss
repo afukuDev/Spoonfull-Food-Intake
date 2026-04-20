@@ -1,0 +1,154 @@
+.intake-container {
+  width: 100%;
+  max-width: 100%;
+  background-color: #E6FEF9;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  box-sizing: border-box;
+
+  .row-1 {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .icon {
+      width: 32px;
+      height: 32px;
+      background-color: #00313C;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 12px;
+      flex-shrink: 0;
+
+      img { width: 55%; height: 55%; }
+    }
+
+    .time {
+      font-family: "Quicksand", sans-serif;
+      font-weight: bold;
+      font-size: 20px;
+      color: #00313C;
+      flex: 1;
+    }
+  }
+
+  .row-2 {
+    width: 100%;
+  }
+}
+
+.status-msg {
+  text-align: center;
+  font-style: italic;
+  color: #677578;
+  padding: 16px;
+  font-size: 14px;
+
+  &.error { color: #e74c3c; }
+}
+
+/* Main meal row */
+.main-meal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+
+  .meal-code {
+    font-family: "Quicksand", sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    color: #677578;
+    white-space: nowrap;
+  }
+
+  .meal-name {
+    font-family: "Quicksand", sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    color: #00313C;
+    flex: 1;
+  }
+}
+
+.view-more {
+  font-family: "Quicksand", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #E6FEF9;
+  background-color: #40C1AC;
+  padding: 4px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+
+  &:hover { background-color: #2FA695; }
+}
+
+/* Expanded meal list */
+.expanded-meals {
+  border-top: 1px solid #B8E6DC;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.meal-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+
+  &.first {
+    font-weight: bold;
+  }
+
+  .meal-code {
+    font-family: "Quicksand", sans-serif;
+    font-size: 12px;
+    color: #677578;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .meal-name {
+    font-family: "Quicksand", sans-serif;
+    font-size: 14px;
+    color: #00313C;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .intake-container { max-width: 420px; }
+  .main-meal-row .meal-name { font-size: 18px; }
+  .meal-item .meal-name { font-size: 16px; }
+}
+
+@media (min-width: 1280px) {
+  .intake-container {
+    width: 430px;
+    border-radius: 24px;
+    padding: 25px;
+  }
+
+  .row-1 {
+    margin-bottom: 20px;
+
+    .icon { width: 48px; height: 48px; border-radius: 16px; }
+    .time { font-size: 28px; }
+  }
+
+  .main-meal-row .meal-name { font-size: 20px; }
+  .main-meal-row .meal-code { font-size: 14px; }
+  .view-more { font-size: 13px; padding: 5px 14px; }
+  .meal-item .meal-name { font-size: 18px; }
+  .meal-item .meal-code { font-size: 13px; }
+}

@@ -1,0 +1,6 @@
+{
+  "apiBaseUrl": "http://localhost:8000",
+  "frontendBaseUrl": "http://localhost:4200",
+  "machineIp": "http://localhost:8000",
+  "machineID": 1
+}
