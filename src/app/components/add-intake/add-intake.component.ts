@@ -17,8 +17,9 @@ import { Auth } from '@angular/fire/auth';
 import { LTCPatient } from '../../core/models/ltc-patient.model';
 import { IntakeRecord } from '../../core/models/food-intake.model';
 import { SettingsService } from '../../core/services/settings.service';
+import { AppConfigService } from '../../core/services/app-config.service';
 import { PopUpComponent } from '../../shared/components/pop-up/pop-up.component';
-import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-add-intake',
@@ -84,6 +85,7 @@ export class AddIntakeComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private auth: Auth,
     public settingsService: SettingsService,
+    private appConfig: AppConfigService,
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -697,7 +699,7 @@ startScanner(): void {
             console.log('recorded_by:', username);
             formData.append('recorded_by', username);
 
-            formData.append('machine', environment.machineID.toString());
+            formData.append('machine', this.appConfig.machineID.toString());
 
             const createdRecord = await this.intakeService.createIntake(formData).toPromise();
             console.log('Intake record created successfully:', createdRecord);

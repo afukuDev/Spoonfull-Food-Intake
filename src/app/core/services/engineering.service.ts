@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, Observable, firstValueFrom } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 
 export interface ModuleConfig {
   id: number;
@@ -25,7 +25,7 @@ export interface EngineeringSession {
 
 @Injectable({ providedIn: 'root' })
 export class EngineeringService {
-  private baseUrl = `${environment.apiBaseUrl}/api/eng`;
+  private get baseUrl(): string { return `${this.appConfig.apiBaseUrl}/api/eng`; }
   private token: string | null = null;
   private expiresAt: Date | null = null;
   private timerInterval: any = null;
@@ -36,7 +36,7 @@ export class EngineeringService {
   remainingSeconds$ = new BehaviorSubject<number>(0);
   showReminder$ = new BehaviorSubject<boolean>(false);
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private appConfig: AppConfigService) {
     this.restoreSession();
     this.loadModules();
   }

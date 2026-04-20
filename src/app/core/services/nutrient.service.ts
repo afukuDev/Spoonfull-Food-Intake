@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 import { HttpClient } from '@angular/common/http';
 import { Nutrient } from '../models/nutrient.model';
 import { Observable } from 'rxjs';
@@ -8,10 +8,10 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class NutrientService {
-  private baseUrl = environment.apiBaseUrl;
-  private apiUrl = `${this.baseUrl}/api/nutrients/`;
+  private get baseUrl(): string { return this.appConfig.apiBaseUrl; }
+  private get apiUrl(): string { return `${this.baseUrl}/api/nutrients/`; }
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private appConfig: AppConfigService) { }
 
   getNutrient(id: number): Observable<Nutrient> {
       return this.http.get<Nutrient>(`${this.apiUrl}${id}/`);

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, firstValueFrom } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { environment } from '../../../../environments/environment';
+import { AppConfigService } from '../../../core/services/app-config.service';
 
 export interface Notification {
   id: number;
@@ -22,12 +22,12 @@ export interface NotificationVM extends Notification {
   providedIn: 'root',
 })
 export class NotificationService {
-  private baseUrl = environment.apiBaseUrl;
-  private apiBase = `${this.baseUrl}/api`; // append notifications url in django here
+  private get baseUrl(): string { return this.appConfig.apiBaseUrl; }
+  private get apiBase(): string { return `${this.baseUrl}/api`; } // append notifications url in django here
   private notifications: NotificationVM[] = [];
   private notificationsSubject = new BehaviorSubject<NotificationVM[]>(this.notifications);
 
-  constructor(private http: HttpClient, private snackBar: MatSnackBar) {}
+  constructor(private http: HttpClient, private snackBar: MatSnackBar, private appConfig: AppConfigService) {}
 
   /** Observable for components */
   getNotifications(): Observable<NotificationVM[]> {

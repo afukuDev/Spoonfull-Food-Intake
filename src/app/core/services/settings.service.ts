@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 
 export interface MealCycle {
   startDate: string;
@@ -18,7 +18,7 @@ export type MenuMode = 'cyclic' | 'open';
 export interface LTCSettings {
   id: number;
   careCenterName: string;
-  machineIp: string | null;       // ← added
+  machineIp: string | null;
   menuMode: MenuMode;
   mealCycle: MealCycle;
   mealTimeRanges: MealTimeRanges;
@@ -34,15 +34,15 @@ export class SettingsService {
   // Exposed publicly so components can call PUT without accessing private members
   readonly http: HttpClient;
 
-  constructor(http: HttpClient) {
+  constructor(http: HttpClient, private appConfig: AppConfigService) {
     this.http = http;
   }
 
   async load(): Promise<void> {
-    const id = environment.machineID;
+    const id = this.appConfig.machineID;
     try {
       const raw = await firstValueFrom(
-        this.http.get<any>(`${environment.apiBaseUrl}/api/settings/${id}/`)
+        this.http.get<any>(`${this.appConfig.apiBaseUrl}/api/settings/${id}/`)
       );
 
       this._settings = {
@@ -66,7 +66,6 @@ export class SettingsService {
     } catch (error) {
       console.error(`Settings load failed for machine ID ${id}:`, error);
       this._settings = null;
-      // Re-throw so callers (e.g. ngOnInit) can react to the failure
       throw error;
     }
   }
@@ -79,9 +78,9 @@ export class SettingsService {
   get mealTimeRanges(): MealTimeRanges | undefined { return this._settings?.mealTimeRanges; }
 
   async updateMenuMode(mode: MenuMode): Promise<void> {
-    const id = environment.machineID;
+    const id = this.appConfig.machineID;
     await firstValueFrom(
-      this.http.patch(`${environment.apiBaseUrl}/api/settings/${id}/`, { menu_mode: mode })
+      this.http.patch(`${this.appConfig.apiBaseUrl}/api/settings/${id}/`, { menu_mode: mode })
     );
     if (this._settings) {
       this._settings.menuMode = mode;

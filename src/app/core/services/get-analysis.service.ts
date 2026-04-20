@@ -1,16 +1,16 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { finalize, Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GetAnalysisService {
-  private baseUrl = environment.apiBaseUrl;
-  private apiUrl = `${this.baseUrl}/api/recommendations/generate`;
+  private get baseUrl(): string { return this.appConfig.apiBaseUrl; }
+  private get apiUrl(): string { return `${this.baseUrl}/api/recommendations/generate`; }
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private appConfig: AppConfigService) { }
 
   // get analysis pass query
   getAnalysis(query: string) : Observable<{ recommendation: string }> {

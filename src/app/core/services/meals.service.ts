@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Meal } from '../models/meal.model';
 import { map, Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 
 export interface MealSummary {
   id: number;
@@ -41,10 +41,10 @@ export interface MergeResponse {
 })
 export class MealsService {
 
-  private baseUrl = environment.apiBaseUrl;
-  private apiUrl = `${this.baseUrl}/api/meals/`;
+  private get baseUrl(): string { return this.appConfig.apiBaseUrl; }
+  private get apiUrl(): string { return `${this.baseUrl}/api/meals/`; }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private appConfig: AppConfigService) {}
 
   getMeal(id: number): Observable<Meal> {
     return this.http.get<Meal>(`${this.apiUrl}${id}/`);

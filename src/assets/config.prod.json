@@ -1,0 +1,6 @@
+{
+  "apiBaseUrl": "http://100.77.99.66:8000",
+  "frontendBaseUrl": "http://100.77.99.66:4200",
+  "machineIp": "http://100.77.99.66:8000",
+  "machineID": 3
+}

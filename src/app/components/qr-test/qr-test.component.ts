@@ -1,6 +1,6 @@
 import { Component, ElementRef, Input, ViewChild, AfterViewInit, input } from '@angular/core';
 import QRCode from 'qrcode';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 
 @Component({
   selector: 'app-qr-test',
@@ -9,6 +9,8 @@ import { environment } from '../../../environments/environment';
 })
 export class QrTestComponent implements AfterViewInit {
   @Input() patientId: number = 1;
+
+  constructor(private appConfig: AppConfigService) {}
   @Input() type: 'Details' | 'Intake' | 'Before' | 'After' | 'PatientID' = 'Details'; 
   @Input() qrSize: number = 100;
   @ViewChild('qrCanvas') qrCanvas!: ElementRef<HTMLCanvasElement>;
@@ -20,10 +22,10 @@ export class QrTestComponent implements AfterViewInit {
     // Just the patient ID
     qrData = this.patientId.toString();
   } else {
-    const detailsUrl = `${environment.frontendBaseUrl}/patient-info/${this.patientId}`;
-    const intakeUrl = `${environment.apiBaseUrl}/api/patients/${this.patientId}/recommended-intake/`;
-    const captureBeforeUrl = `${environment.apiBaseUrl}/api/segment/before`;
-    const captureAfterUrl = `${environment.apiBaseUrl}/api/segment/after`;
+    const detailsUrl = `${this.appConfig.frontendBaseUrl}/patient-info/${this.patientId}`;
+    const intakeUrl = `${this.appConfig.apiBaseUrl}/api/patients/${this.patientId}/recommended-intake/`;
+    const captureBeforeUrl = `${this.appConfig.apiBaseUrl}/api/segment/before`;
+    const captureAfterUrl = `${this.appConfig.apiBaseUrl}/api/segment/after`;
     
     qrData = this.type === 'Intake' ? intakeUrl : 
              this.type === 'Before' ? captureBeforeUrl : 

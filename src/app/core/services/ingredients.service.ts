@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 import { HttpClient } from '@angular/common/http';
 import { Ingredient } from '../models/ingredient.model';
 import { Observable } from 'rxjs';
@@ -8,10 +8,10 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class IngredientsService {
-  private baseUrl = environment.apiBaseUrl;
-  private apiUrl = `${this.baseUrl}/api/ingredients/`;
+  private get baseUrl(): string { return this.appConfig.apiBaseUrl; }
+  private get apiUrl(): string { return `${this.baseUrl}/api/ingredients/`; }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private appConfig: AppConfigService) {}
 
   getIngredient(id: number): Observable<Ingredient> {
     return this.http.get<Ingredient>(`${this.apiUrl}${id}/`);

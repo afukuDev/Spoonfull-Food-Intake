@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MealAssignment, CreateMealAssignment, MealAssignmentRequest } from '../models/meal-assignment.model';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 
 export interface BulkAssignResponse {
   detail: string;
@@ -17,10 +17,10 @@ export interface BulkAssignResponse {
 })
 export class MealAssignmentService {
 
-  private baseUrl = environment.apiBaseUrl;
-  private apiUrl = `${this.baseUrl}/api/meal-assignments/`;
+  private get baseUrl(): string { return this.appConfig.apiBaseUrl; }
+  private get apiUrl(): string { return `${this.baseUrl}/api/meal-assignments/`; }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private appConfig: AppConfigService) {}
 
   /**
    * Get all meal assignments

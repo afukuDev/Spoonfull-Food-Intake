@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { LTCSettings, SettingsService } from '../../core/services/settings.service';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from '../../core/services/app-config.service';
 
 // Simple regex that accepts http(s)://host:port or http(s)://host
 const MACHINE_IP_PATTERN = /^https?:\/\/[\w.-]+(:\d+)?$/;
@@ -34,7 +34,7 @@ export class SetupComponent implements OnInit {
   wledOn = true;
   wledError: string | null = null;
 
-  constructor(private fb: FormBuilder, private settingsService: SettingsService, private http: HttpClient) {}
+  constructor(private fb: FormBuilder, private settingsService: SettingsService, private http: HttpClient, private appConfig: AppConfigService) {}
 
   async ngOnInit() {
     this.loading = true;
@@ -121,7 +121,7 @@ export class SetupComponent implements OnInit {
     if (!id) throw new Error('Settings not loaded');
 
     await firstValueFrom(
-      this.settingsService.http.put(`${environment.apiBaseUrl}/api/settings/${id}/`, data)
+      this.settingsService.http.put(`${this.appConfig.apiBaseUrl}/api/settings/${id}/`, data)
     );
   }
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { environment } from '../../../environments/environment';
+import { AppConfigService } from './app-config.service';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { finalize, Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -12,10 +12,10 @@ import { MealAssignmentService } from './meal-assignment.service';
   providedIn: 'root',
 })
 export class IntakeService {
-  private baseUrl = environment.apiBaseUrl;
-  private apiUrl = `${this.baseUrl}/api/food-intakes/`;
+  private get baseUrl(): string { return this.appConfig.apiBaseUrl; }
+  private get apiUrl(): string { return `${this.baseUrl}/api/food-intakes/`; }
   
-  constructor(private http: HttpClient, private settingsService: SettingsService, private mealAssignments: MealAssignmentService) {}
+  constructor(private http: HttpClient, private appConfig: AppConfigService, private settingsService: SettingsService, private mealAssignments: MealAssignmentService) {}
 
   getIntakes(): Observable<IntakeRecord[]> {
     return this.http.get<IntakeRecord[]>(this.apiUrl);
