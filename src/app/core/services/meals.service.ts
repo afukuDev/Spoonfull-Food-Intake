@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Meal } from '../models/meal.model';
-import { map, Observable } from 'rxjs';
+import { map, Observable, firstValueFrom } from 'rxjs';
 import { AppConfigService } from './app-config.service';
 
 export interface MealSummary {
@@ -230,8 +230,8 @@ export class MealsService {
 
       // Combine both requests
       Promise.all([
-        lunchRequest.toPromise(),
-        dinnerRequest.toPromise()
+        firstValueFrom(lunchRequest),
+        firstValueFrom(dinnerRequest)
       ]).then(([lunchMeals, dinnerMeals]) => {
         observer.next({
           lunch: lunchMeals || [],

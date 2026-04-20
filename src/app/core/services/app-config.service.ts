@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 interface AppConfig {
   apiBaseUrl: string;
@@ -18,9 +19,8 @@ export class AppConfigService {
   };
 
   load(http: HttpClient): Promise<void> {
-    return http.get<AppConfig>('/assets/config.json')
-      .toPromise()
-      .then(c => { this.config = c!; });
+    return firstValueFrom(http.get<AppConfig>('/assets/config.json'))
+      .then(c => { this.config = c; });
   }
 
   get apiBaseUrl(): string     { return this.config.apiBaseUrl; }

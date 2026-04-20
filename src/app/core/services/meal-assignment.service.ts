@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { MealAssignment, CreateMealAssignment, MealAssignmentRequest } from '../models/meal-assignment.model';
 import { AppConfigService } from './app-config.service';
 
@@ -128,7 +128,7 @@ export class MealAssignmentService {
 
     // Return all created assignments
     return new Observable(observer => {
-      Promise.all(requests.map(req => req.toPromise()))
+      Promise.all(requests.map(req => firstValueFrom(req)))
         .then(results => {
           observer.next(results.filter(Boolean) as MealAssignment[]);
           observer.complete();
@@ -159,7 +159,7 @@ export class MealAssignmentService {
     );
 
     return new Observable(observer => {
-      Promise.all(requests.map(req => req.toPromise()))
+      Promise.all(requests.map(req => firstValueFrom(req)))
         .then(results => {
           observer.next(results.filter(Boolean) as MealAssignment[]);
           observer.complete();
@@ -216,7 +216,7 @@ export class MealAssignmentService {
         return;
       }
 
-      Promise.all(requests.map(req => req.toPromise()))
+      Promise.all(requests.map(req => firstValueFrom(req)))
         .then(results => {
           observer.next(results.filter(Boolean) as MealAssignment[]);
           observer.complete();
@@ -252,8 +252,8 @@ export class MealAssignmentService {
    * @returns Observable of deletion results
    */
   deleteMealAssignments(ids: number[]): Observable<void> {
-    const deleteRequests = ids.map(id => 
-      this.http.delete<void>(`${this.apiUrl}${id}/`).toPromise()
+    const deleteRequests = ids.map(id =>
+      firstValueFrom(this.http.delete<void>(`${this.apiUrl}${id}/`))
     );
 
     return new Observable(observer => {
