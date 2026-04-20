@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { Meal } from '../../../models/meal.model';
 import { MealsService } from '../../../services/meals.service';
 import { DateService } from '../../../services/date.service';
+import { compactDate, getMealMode } from '../../../utils/meal.utils';
 
 @Component({
   selector: 'app-todays-meal',
@@ -110,18 +111,16 @@ export class TodaysMealComponent implements OnInit, OnDestroy {
    * @returns Custom meal code (e.g., 'L-6-49' for lunch, day 6, meal ID 49)
    */
   getMealCode(meal: Meal): string {
-    const currentDay = this.getCurrentDayInCycle();
-    
-    // Map time to letter code
-    const timeToLetterMap: { [key: string]: string } = {
-      '午餐': 'L', // Lunch
-      '晚餐': 'D', // Dinner
-      'snack': 'S'  // Snack
+    const timeToLetterMap: Record<string, string> = {
+      '午餐': 'L',
+      '晚餐': 'D',
+      '點心': 'S',
     };
-    
-    const timeCode = timeToLetterMap[this.time] || 'U'; // U for Unknown
-    
-    return `${timeCode}-${currentDay}-${meal.id}`;
+    const timeCode = timeToLetterMap[this.time] || 'U';
+    if (getMealMode(meal) === 'open' && meal.serve_date) {
+      return `${timeCode}-${compactDate(meal.serve_date)}-${meal.id}`;
+    }
+    return `${timeCode}-${this.getCurrentDayInCycle()}-${meal.id}`;
   }
 
   /**

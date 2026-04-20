@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'https://wiselab-foodintake-api.cc.cd',
-  frontendBaseUrl: 'https://wiselab-foodintake-app.cc.cd',
+  apiBaseUrl: 'http://100.77.99.66:8000',
+  frontendBaseUrl: 'http://100.77.99.66:4200',
   firebase: {
     apiKey: "AIzaSyBy7BBj2uglhn79_ezYXfiswBjl-C6dwcQ",
     authDomain: "mobile-food-intake.firebaseapp.com",

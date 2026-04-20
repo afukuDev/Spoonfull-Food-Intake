@@ -217,7 +217,9 @@ export class DisplayMealComponent implements OnInit, OnChanges {
     // Hard mode filter first: system mode decides which meals are visible.
     // Legacy rows without menu_mode default to 'cyclic' via ?? fallback.
     const mode = this.settingsService.menuMode;
-    let result = this.meals.filter(m => (m.menu_mode ?? 'cyclic') === mode);
+    let result = this.meals.filter(m =>
+      mode === 'open' ? m.serve_date != null : m.serve_date == null
+    );
 
     if (this.filterDay) {
       result = result.filter(m => String(m.day_cycle) === this.filterDay);
