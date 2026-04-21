@@ -67,7 +67,7 @@ export class PrintAllIngredientsComponent implements OnInit {
   }
 
   // Selection Methods
-  toggleIngredientSelection(ingredientId: number, event?: any): void {
+  toggleIngredientSelection(ingredientId: number, event?: Event): void {
     if (this.selectedIngredients.has(ingredientId)) {
       this.selectedIngredients.delete(ingredientId);
     } else {
@@ -124,7 +124,7 @@ export class PrintAllIngredientsComponent implements OnInit {
     this.updatePaginatedIngredients();
   }
 
-  goToPage(page: any): void {
+  goToPage(page: number | string): void {
     if (typeof page === 'number' && page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
       this.updatePaginatedIngredients();

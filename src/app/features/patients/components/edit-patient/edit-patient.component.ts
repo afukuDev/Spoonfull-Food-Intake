@@ -6,7 +6,7 @@ import { Subscription, forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
-import { MealAssignment } from '../../../../core/models/meal-assignment.model';
+import { MealAssignment, CreateMealAssignment } from '../../../../core/models/meal-assignment.model';
 import { Meal } from '../../../../core/models/meal.model';
 import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
 import { MealsService } from '../../../../core/services/meals.service';
@@ -557,7 +557,7 @@ export class EditPatientComponent implements OnInit, OnDestroy {
     this.subscriptions.add(updateSub);
   }
 
-  private processMealAssignments(): any[] {
+  private processMealAssignments(): CreateMealAssignment[] {
     if (!this.patientId) {
       return [];
     }
@@ -585,9 +585,9 @@ export class EditPatientComponent implements OnInit, OnDestroy {
     });
   }
 
-  private compareMealAssignments(existing: MealAssignment[], nextAssignments: any[]) {
+  private compareMealAssignments(existing: MealAssignment[], nextAssignments: CreateMealAssignment[]) {
     const toDelete: MealAssignment[] = [];
-    const toCreate: any[] = [];
+    const toCreate: CreateMealAssignment[] = [];
 
     const existingMap = new Map<string, MealAssignment>();
     existing.forEach((assignment) => {
@@ -616,7 +616,7 @@ export class EditPatientComponent implements OnInit, OnDestroy {
     return { toDelete, toCreate };
   }
 
-  private executeSmartMealAssignmentUpdates(changes: { toDelete: MealAssignment[]; toCreate: any[] }) {
+  private executeSmartMealAssignmentUpdates(changes: { toDelete: MealAssignment[]; toCreate: CreateMealAssignment[] }) {
     const operations = [];
 
     if (changes.toDelete.length > 0) {

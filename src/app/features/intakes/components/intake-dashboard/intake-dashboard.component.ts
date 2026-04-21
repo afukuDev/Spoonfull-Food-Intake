@@ -141,7 +141,7 @@ export class IntakeDashboardComponent implements OnInit, OnDestroy {
         phase: r.meal_phase || '',
         mealTime: r.meal_detail?.meal_time || '',
         time: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`,
-        deviceId: (r as any).device_id || '',
+        deviceId: (r as unknown as Record<string, unknown>)['device_id'] as string || '',
       };
     });
 

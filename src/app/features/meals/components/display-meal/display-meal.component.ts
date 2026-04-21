@@ -423,7 +423,7 @@ export class DisplayMealComponent implements OnInit, OnChanges {
     const requests = siblings.map(s =>
       this.mealsService.deleteMeal(s.id).pipe(
         map(() => ({ ok: true as const, meal: s })),
-        catchError((e: any) => of({ ok: false as const, meal: s, err: e })),
+        catchError((e: unknown) => of({ ok: false as const, meal: s, err: e })),
       ),
     );
 
@@ -433,7 +433,7 @@ export class DisplayMealComponent implements OnInit, OnChanges {
 
       if (blocked.length > 0) {
         const blockedSummary = blocked
-          .map((b: any) => `${b.meal.meal_name}（${b.err?.error?.detail || b.err?.message || '未知錯誤'}）`)
+          .map((b) => { const e = b.err as { error?: { detail?: string }; message?: string }; return `${b.meal.meal_name}（${e?.error?.detail || e?.message || '未知錯誤'}）`; })
           .join('\n');
         alert(
           `已刪除 ${success.length} 道。\n` +
@@ -533,7 +533,7 @@ export class DisplayMealComponent implements OnInit, OnChanges {
    * same column schema as the add_open_meal_cycle backend importer expects
    * (日期 / 用餐時間 / 菜色名稱).
    */
-  private prepareOpenExcelData(mealsArray: Meal[]): any[] {
+  private prepareOpenExcelData(mealsArray: Meal[]): Record<string, unknown>[] {
     const grouped = new Map<string, Map<string, string[]>>();
 
     for (const m of mealsArray) {
@@ -548,7 +548,7 @@ export class DisplayMealComponent implements OnInit, OnChanges {
     }
 
     const mealTimeOrder = ['早餐', '午餐', '晚餐', '點心'];
-    const rows: any[] = [];
+    const rows: Record<string, unknown>[] = [];
     const sortedDates = Array.from(grouped.keys()).sort();
 
     for (const dateKey of sortedDates) {
@@ -574,7 +574,7 @@ export class DisplayMealComponent implements OnInit, OnChanges {
     return rows;
   }
 
-  private prepareExcelDataFromArray2(mealsArray: any[]): any[] {
+  private prepareExcelDataFromArray2(mealsArray: Meal[]): Record<string, unknown>[] {
     // Create a map to group meals by day cycle and meal time
     const groupedMeals = new Map<number, Map<string, any[]>>();
 
@@ -603,7 +603,7 @@ export class DisplayMealComponent implements OnInit, OnChanges {
     });
 
     // Convert grouped data to Excel format
-    const excelData: any[] = [];
+    const excelData: Record<string, unknown>[] = [];
 
     // Sort day cycles in ascending order (1, 2, 3, ..., 14)
     const sortedDayCycles = Array.from(groupedMeals.keys()).sort((a, b) => a - b);

@@ -11,6 +11,8 @@ import { IntakeService } from '../../../../core/services/intake.service';
 import { DateService } from '../../../../core/services/date.service';
 import { SettingsService } from '../../../../core/services/settings.service';
 import { Meal, MenuMode } from '../../../../core/models/meal.model';
+import { MealAssignment } from '../../../../core/models/meal-assignment.model';
+import { IntakeRecord } from '../../../../core/models/food-intake.model';
 import { PlateTypeLabelPipe } from '../../../../shared/pipes/plate-type-label.pipe';
 import {
   getMealCode as sharedGetMealCode,
@@ -118,7 +120,7 @@ export class MealAdminComponent implements OnInit {
     });
   }
 
-  private buildUsageCounts(assignments: any[], intakes: any[]): Map<number, UsageCount> {
+  private buildUsageCounts(assignments: MealAssignment[], intakes: IntakeRecord[]): Map<number, UsageCount> {
     const map = new Map<number, UsageCount>();
 
     const bump = (mealId: number | null | undefined, key: keyof UsageCount) => {
@@ -473,19 +475,19 @@ export class MealAdminComponent implements OnInit {
       return;
     }
 
-    const payload: any = {
+    const payload: Partial<Meal> = {
       meal_name: name,
       meal_time: this.addForm.meal_time,
       menu_mode: this.addForm.menu_mode,
-      plate_type: this.addForm.plate_type || null,
+      plate_type: this.addForm.plate_type || undefined,
       ingredients: [],
     };
     if (this.addForm.menu_mode === 'cyclic') {
-      payload.day_cycle = this.addForm.day_cycle;
-      payload.serve_date = null;
+      payload.day_cycle = this.addForm.day_cycle ?? undefined;
+      payload.serve_date = undefined;
     } else {
       payload.serve_date = this.addForm.serve_date;
-      payload.day_cycle = null;
+      payload.day_cycle = undefined;
     }
 
     const dupes = findDuplicateMealNames([name], this.allMeals);
@@ -496,7 +498,7 @@ export class MealAdminComponent implements OnInit {
 
     this.addSaving = true;
     this.addError = null;
-    this.mealsService.addMeal(payload).subscribe({
+    this.mealsService.addMeal(payload as unknown as Meal).subscribe({
       next: (created) => {
         this.addSaving = false;
         this.showAddModal = false;

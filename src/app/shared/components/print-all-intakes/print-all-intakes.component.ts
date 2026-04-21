@@ -67,7 +67,7 @@ export class PrintAllIntakesComponent implements OnInit {
   }
 
   // Selection Methods
-  toggleIntakeSelection(intakeId: number, event?: any): void {
+  toggleIntakeSelection(intakeId: number, event?: Event): void {
     if (this.selectedIntakes.has(intakeId)) {
       this.selectedIntakes.delete(intakeId);
     } else {
@@ -124,7 +124,7 @@ export class PrintAllIntakesComponent implements OnInit {
     this.updatePaginatedIntakes();
   }
 
-  goToPage(page: any): void {
+  goToPage(page: number | string): void {
     if (typeof page === 'number' && page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
       this.updatePaginatedIntakes();

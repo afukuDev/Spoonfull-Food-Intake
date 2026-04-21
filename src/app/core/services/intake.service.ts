@@ -142,7 +142,6 @@ getMealAssignmentID(
 
       // Assuming IntakeRecord has a reference to MealAssignment
       // For example, if IntakeRecord has "meal_assignment" field
-     // return (matchedIntake as any).meal_detail['meal_name'] || null;
       return matchedIntake.meal || 0;
     })
   );

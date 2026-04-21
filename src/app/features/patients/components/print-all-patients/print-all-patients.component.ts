@@ -67,7 +67,7 @@ export class PrintAllPatientsComponent implements OnInit {
   }
 
   // Selection Methods
-  togglePatientSelection(patientId: number, event?: any): void {
+  togglePatientSelection(patientId: number, event?: Event): void {
     if (this.selectedPatients.has(patientId)) {
       this.selectedPatients.delete(patientId);
     } else {
@@ -124,7 +124,7 @@ export class PrintAllPatientsComponent implements OnInit {
     this.updatePaginatedPatients();
   }
 
-  goToPage(page: any): void {
+  goToPage(page: number | string): void {
     if (typeof page === 'number' && page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
       this.updatePaginatedPatients();

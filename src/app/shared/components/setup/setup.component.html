@@ -105,7 +105,7 @@
           *ngFor="let device of wledDevices"
           class="wled-device-item"
           [class.selected]="device.ip === wledSelectedIp"
-          (click)="selectWledDevice(device.ip)">
+          (click)="selectWledDevice(device.ip || '')">
           <span class="device-name">{{ device.name }}</span>
           <span class="device-info">{{ device.ip }} | {{ device.leds }} LEDs | {{ device.arch }}</span>
         </div>

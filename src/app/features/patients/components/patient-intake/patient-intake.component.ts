@@ -153,7 +153,7 @@ public getConsumedPercentage(intake: IntakeRecord): string {
     };
   
     // Write workbook and save
-    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    const excelBuffer: ArrayBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
     const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
     saveAs(blob, `${this.intakes[0].patient_identifier}-Intakes.xlsx`);
   }

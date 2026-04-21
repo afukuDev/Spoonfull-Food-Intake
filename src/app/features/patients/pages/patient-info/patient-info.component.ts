@@ -99,8 +99,8 @@ export class PatientInfoComponent implements OnInit {
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: any) => {
-        const path = event.urlAfterRedirects;
+      .subscribe((event) => {
+        const path = (event as NavigationEnd).urlAfterRedirects;
         this.updateCurrentView(path);
       });
     this.updateCurrentView(this.router.url);

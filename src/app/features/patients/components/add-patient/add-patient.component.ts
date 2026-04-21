@@ -7,7 +7,7 @@ import { MealAssignmentService } from '../../../../core/services/meal-assignment
 import { DateService } from '../../../../core/services/date.service';
 import { Meal } from '../../../../core/models/meal.model';
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
-import { MealAssignment } from '../../../../core/models/meal-assignment.model';
+import { MealAssignment, CreateMealAssignment } from '../../../../core/models/meal-assignment.model';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 
@@ -21,8 +21,8 @@ export interface OpenDateGroup {
 export interface MealAssignmentForm {
   id: string;
   dayId: string;
-  lunchMeals: any[];
-  dinnerMeals: any[];
+  lunchMeals: Meal[];
+  dinnerMeals: Meal[];
   selectedLunchMeals: number[];
   selectedDinnerMeals: number[];
 }
@@ -160,8 +160,8 @@ export class AddPatientComponent implements OnInit {
     }
   }
 
-  onDayChange(event: any, assignmentIndex: number): void {
-    const dayId = event.target.value;
+  onDayChange(event: Event, assignmentIndex: number): void {
+    const dayId = (event.target as HTMLSelectElement).value;
     const assignment = this.mealAssignments[assignmentIndex];
     
     assignment.dayId = dayId;
@@ -172,18 +172,18 @@ export class AddPatientComponent implements OnInit {
     this.loadMealsForDay(dayId, assignmentIndex);
   }
 
-  onMealSelection(mealType: 'lunch' | 'dinner', meal: any, event: any, assignmentIndex: number): void {
+  onMealSelection(mealType: 'lunch' | 'dinner', meal: Meal, event: Event, assignmentIndex: number): void {
     const assignment = this.mealAssignments[assignmentIndex];
     const mealId = meal.id;
     
     if (mealType === 'lunch') {
-      if (event.target.checked) {
+      if ((event.target as HTMLInputElement).checked) {
         assignment.selectedLunchMeals.push(mealId);
       } else {
         assignment.selectedLunchMeals = assignment.selectedLunchMeals.filter(id => id !== mealId);
       }
     } else {
-      if (event.target.checked) {
+      if ((event.target as HTMLInputElement).checked) {
         assignment.selectedDinnerMeals.push(mealId);
       } else {
         assignment.selectedDinnerMeals = assignment.selectedDinnerMeals.filter(id => id !== mealId);
@@ -306,7 +306,7 @@ export class AddPatientComponent implements OnInit {
    * Build open-mode assignment payloads from selectedOpenMealIds.
    * Matches Task B backfill payload shape: just {ltc_patient, meal}.
    */
-  private processOpenModeAssignments(patientId: number): any[] {
+  private processOpenModeAssignments(patientId: number): CreateMealAssignment[] {
     return Array.from(this.selectedOpenMealIds).map(mealId => ({
       ltc_patient: patientId,
       meal: mealId,
@@ -316,8 +316,8 @@ export class AddPatientComponent implements OnInit {
   /**
    * Process form meal assignments into service format
    */
-  private processMealAssignments(patientId: number): any[] {
-    const assignmentsToCreate: any[] = [];
+  private processMealAssignments(patientId: number): CreateMealAssignment[] {
+    const assignmentsToCreate: CreateMealAssignment[] = [];
 
     this.mealAssignments
       .filter(assignment => 
@@ -354,7 +354,7 @@ export class AddPatientComponent implements OnInit {
   /**
    * Handle completion of meal assignment creation
    */
-  private onMealAssignmentsComplete(patientId: number, createdAssignments: any[], error?: any): void {
+  private onMealAssignmentsComplete(patientId: number, createdAssignments: MealAssignment[], error?: unknown): void {
     this.isSubmitting = false;
 
     if (error) {
@@ -439,7 +439,7 @@ export class AddPatientComponent implements OnInit {
   /**
    * Get summary of current meal assignments for display/debugging
    */
-  getMealAssignmentsSummary(): any {
+  getMealAssignmentsSummary(): Record<string, unknown> {
     return {
       totalAssignments: this.mealAssignments.length,
       assignmentsWithMeals: this.mealAssignments.filter(a => 

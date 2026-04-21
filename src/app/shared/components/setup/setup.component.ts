@@ -27,7 +27,7 @@ export class SetupComponent implements OnInit {
   // WLED
   wledExpanded = false;
   wledScanning = false;
-  wledDevices: any[] = [];
+  wledDevices: {ip?: string; name?: string; leds?: number; arch?: string; [key: string]: unknown}[] = [];
   wledSelectedIp: string | null = null;
   wledColor = '#ffffff';
   wledBrightness = 178;
@@ -116,7 +116,7 @@ export class SetupComponent implements OnInit {
     }
   }
 
-  private async updateSettings(data: any) {
+  private async updateSettings(data: Record<string, unknown>) {
     const id = this.settingsService.settings?.id;
     if (!id) throw new Error('Settings not loaded');
 
@@ -137,7 +137,7 @@ export class SetupComponent implements OnInit {
     this.wledError = null;
     this.wledDevices = [];
 
-    this.http.get<any>(`${machineIp}/api/wled/scan/`).subscribe({
+    this.http.get<{devices?: {ip?: string; name?: string; leds?: number; arch?: string; [key: string]: unknown}[]}>(`${machineIp}/api/wled/scan/`).subscribe({
       next: (res) => {
         this.wledDevices = res.devices || [];
         this.wledScanning = false;
@@ -145,8 +145,8 @@ export class SetupComponent implements OnInit {
           this.wledError = '未找到 WLED 裝置';
         } else {
           const saved = localStorage.getItem('wled_ip');
-          const found = this.wledDevices.find((d: any) => d.ip === saved);
-          this.wledSelectedIp = found ? found.ip : this.wledDevices[0].ip;
+          const found = this.wledDevices.find(d => d.ip === saved);
+          this.wledSelectedIp = found?.ip ?? this.wledDevices[0]?.ip ?? null;
           this.loadWledStatus();
         }
       },
@@ -168,7 +168,7 @@ export class SetupComponent implements OnInit {
     const machineIp = this.settingsService.machineIp;
     if (!machineIp) return;
 
-    this.http.get<any>(`${machineIp}/api/wled/status/?ip=${this.wledSelectedIp}`).subscribe({
+    this.http.get<{on?: boolean; bri?: number; seg?: {col?: number[][]}[]}>(`${machineIp}/api/wled/status/?ip=${this.wledSelectedIp}`).subscribe({
       next: (state) => {
         this.wledOn = state.on ?? true;
         this.wledBrightness = state.bri ?? 128;
@@ -181,7 +181,7 @@ export class SetupComponent implements OnInit {
     });
   }
 
-  sendWledCommand(cmd: any): void {
+  sendWledCommand(cmd: Record<string, unknown>): void {
     if (!this.wledSelectedIp) return;
     const machineIp = this.settingsService.machineIp;
     if (!machineIp) return;

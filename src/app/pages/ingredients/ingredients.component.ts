@@ -89,8 +89,8 @@ export class IngredientsComponent {
     // Update view on navigation
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: any) => {
-        this.updateCurrentView(event.urlAfterRedirects);
+      .subscribe((event) => {
+        this.updateCurrentView((event as NavigationEnd).urlAfterRedirects);
       });
 
     // Initial view based on URL
@@ -110,7 +110,7 @@ export class IngredientsComponent {
   }  
 
   // Method to handle category selection
-  onCategorySelected(category: any): void {
+  onCategorySelected(category: string): void {
     console.log('Selected category:', category);
     // Add navigation or filtering logic here
     // Example: this.router.navigate(['/ingredients', category.id]);

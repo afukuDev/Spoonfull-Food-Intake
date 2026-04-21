@@ -208,11 +208,11 @@ export class AddMealFormComponent implements OnInit {
     return null;
   }
 
-  private buildBasePayload(): any {
-    const base: any = {
+  private buildBasePayload(): Partial<Meal> {
+    const base: Partial<Meal> = {
       meal_time: this.meal.meal_time,
       menu_mode: this.menuMode,
-      plate_type: this.meal.plate_type || null,
+      plate_type: this.meal.plate_type || undefined,
       ingredients: [],
     };
     if (this.menuMode === 'cyclic') {
@@ -220,7 +220,7 @@ export class AddMealFormComponent implements OnInit {
       base.serve_date = null;
     } else {
       base.serve_date = this.meal.serve_date;
-      base.day_cycle = null;
+      base.day_cycle = undefined;
     }
     return base;
   }
@@ -257,9 +257,9 @@ export class AddMealFormComponent implements OnInit {
 
     this.isSubmitting = true;
     const requests = names.map(name =>
-      this.mealsService.addMeal({ ...base, meal_name: name }).pipe(
+      this.mealsService.addMeal({ ...base, meal_name: name } as unknown as Meal).pipe(
         map(result => ({ ok: true as const, name, result })),
-        catchError((e: any) => of({ ok: false as const, name, err: e })),
+        catchError((e: unknown) => of({ ok: false as const, name, err: e })),
       ),
     );
 
@@ -269,8 +269,9 @@ export class AddMealFormComponent implements OnInit {
       const failed = results.filter(r => !r.ok);
 
       if (failed.length > 0) {
-        const failedLines = (failed as any[]).map(f => {
-          const reason = f.err?.error?.meal_name?.[0] || f.err?.error?.detail || '新增失敗';
+        const failedLines = failed.map(f => {
+          const fe = f.err as { error?: { meal_name?: string[]; detail?: string } };
+          const reason = fe?.error?.meal_name?.[0] || fe?.error?.detail || '新增失敗';
           return `${f.name}（${reason}）`;
         }).join('\n');
         alert(`成功 ${success.length} 道、失敗 ${failed.length} 道：\n${failedLines}`);

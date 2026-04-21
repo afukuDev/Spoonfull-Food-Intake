@@ -312,7 +312,7 @@ export class EditMealComponent implements OnInit, OnChanges {
     const creates$ = this.dishes
       .filter(d => d.isNew)
       .map(d => {
-        const payload: any = {
+        const payload: Partial<Meal> = {
           meal_name: d.meal_name.trim(),
           meal_time: this.mealTime,
           plate_type: d.plate_type,
@@ -324,7 +324,7 @@ export class EditMealComponent implements OnInit, OnChanges {
         } else {
           payload.day_cycle = this.dayCycle;
         }
-        return this.mealsService.addMeal(payload);
+        return this.mealsService.addMeal(payload as unknown as Meal);
       });
 
     const deletes$ = this.removedIds.map(id => this.mealsService.deleteMeal(id));
