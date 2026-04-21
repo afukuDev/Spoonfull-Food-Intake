@@ -56,8 +56,9 @@ export class IngredientsCardComponent implements OnInit {
     }
   }
  
-  onImageError(event: any): void {
-    event.target.src = this.defaultImage;
-    event.target.style.display = 'none';
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    img.src = this.defaultImage;
+    img.style.display = 'none';
   }
 }

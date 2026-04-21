@@ -36,7 +36,7 @@ export class MealPeriodResolverService {
     const todayStr = this.dateService.getMealFilterParamsForDate(currentDate)['serve_date'];
 
     let filtered = assignments.filter(a => {
-      const md: any = a.meal_detail;
+      const md = a.meal_detail;
       if (!md) return false;
       if (mode === 'open') return md.menu_mode === 'open' && md.serve_date === todayStr;
       return (md.menu_mode ?? 'cyclic') === 'cyclic' && Number(md.day_cycle) === dayCycle;

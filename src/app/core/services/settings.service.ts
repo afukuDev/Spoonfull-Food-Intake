@@ -15,6 +15,19 @@ export interface MealTimeRanges {
 
 export type MenuMode = 'cyclic' | 'open';
 
+interface RawSettings {
+  id: number;
+  care_center_name: string;
+  machine_ip: string | null;
+  menu_mode: string;
+  meal_cycle_start_date: string;
+  meal_cycle_length: number;
+  lunch_start: string;
+  lunch_end: string;
+  dinner_start: string;
+  dinner_end: string;
+}
+
 export interface LTCSettings {
   id: number;
   careCenterName: string;
@@ -42,7 +55,7 @@ export class SettingsService {
     const id = this.appConfig.machineID;
     try {
       const raw = await firstValueFrom(
-        this.http.get<any>(`${this.appConfig.apiBaseUrl}/api/settings/${id}/`)
+        this.http.get<RawSettings>(`${this.appConfig.apiBaseUrl}/api/settings/${id}/`)
       );
 
       this._settings = {

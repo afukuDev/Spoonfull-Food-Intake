@@ -115,7 +115,7 @@ export class PatientCardComponent implements OnInit, OnChanges {
     // Comment this out since it's causing the issue
     /*
     this.recommendedIntakeService.getRecommendedIntake(ltcPatientId).subscribe({
-      next: (response: any) => {
+      next: (response) => {
         this.recommendedIntake = response.nutritional_recommendations;
         this.intakeUnit = response.units.protein;
         this.loading = false;

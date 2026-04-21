@@ -5,6 +5,16 @@ import { Router, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { EngineeringService, ModuleConfig } from '../../core/services/engineering.service';
 
+interface DashboardData {
+  patients?: number;
+  meals?: number;
+  meal_assignments?: number;
+  food_intakes_total?: number;
+  food_intakes_today?: number;
+  latest_intake?: { device_id?: string; [key: string]: unknown } | null;
+  [key: string]: unknown;
+}
+
 @Component({
   selector: 'app-engineering',
   imports: [CommonModule, FormsModule, RouterModule],
@@ -22,7 +32,7 @@ export class EngineeringComponent implements OnInit, OnDestroy {
   modules: ModuleConfig[] = [];
 
   // Dashboard
-  dashboard: any = null;
+  dashboard: DashboardData | null = null;
   dashboardLoading = false;
 
   // Settings
@@ -74,8 +84,9 @@ export class EngineeringComponent implements OnInit, OnDestroy {
     try {
       await this.engService.login(this.password);
       this.password = '';
-    } catch (e: any) {
-      this.loginError = e?.error?.error || '密碼錯誤';
+    } catch (e: unknown) {
+      const ee = e as { error?: { error?: string } };
+      this.loginError = ee?.error?.error || '密碼錯誤';
     } finally {
       this.loginLoading = false;
     }
@@ -102,7 +113,7 @@ export class EngineeringComponent implements OnInit, OnDestroy {
   async loadDashboard(): Promise<void> {
     this.dashboardLoading = true;
     this.engService.getDashboard().subscribe({
-      next: (data) => { this.dashboard = data; this.dashboardLoading = false; },
+      next: (data) => { this.dashboard = data as DashboardData; this.dashboardLoading = false; },
       error: () => { this.dashboardLoading = false; },
     });
   }

@@ -37,8 +37,8 @@ export class MealIntakeComponent {
   ngOnInit(): void {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe((event: any) => {
-        this.updateCurrentView(event.urlAfterRedirects);
+      .subscribe((event) => {
+        this.updateCurrentView((event as NavigationEnd).urlAfterRedirects);
       });
 
     this.updateCurrentView(this.router.url);

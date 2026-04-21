@@ -201,7 +201,7 @@ export class AddMealExcelImportComponent {
     const filename = this.buildTemplateFilename();
     this.mealsService.getMealsFiltered({ menu_mode: 'cyclic' }).subscribe({
       next: (allMeals: Meal[]) => {
-        const data: any[] = [];
+        const data: Record<string, unknown>[] = [];
         for (let day = 1; day <= 7; day++) {
           const dateStr = toISODate(this.dateService.getDateForCycleDay(day));
           for (const mealTime of ['午餐', '晚餐']) {
@@ -214,7 +214,7 @@ export class AddMealExcelImportComponent {
         this.exportTemplateExcel(data, filename, 'cyclic');
       },
       error: () => {
-        const data: any[] = [];
+        const data: Record<string, unknown>[] = [];
         for (let day = 1; day <= 7; day++) {
           const dateStr = toISODate(this.dateService.getDateForCycleDay(day));
           for (const mealTime of ['午餐', '晚餐']) {
@@ -229,7 +229,7 @@ export class AddMealExcelImportComponent {
   private downloadOpenTemplate(): void {
     const filename = this.buildTemplateFilename();
     const today = this.dateService.getTodayDate();
-    const data: any[] = [];
+    const data: Record<string, unknown>[] = [];
     for (let i = 0; i < 7; i++) {
       const d = new Date(today);
       d.setDate(today.getDate() + i);
@@ -241,7 +241,7 @@ export class AddMealExcelImportComponent {
     this.exportTemplateExcel(data, filename, 'open');
   }
 
-  private exportTemplateExcel(data: any[], filename: string, mode: 'cyclic' | 'open'): void {
+  private exportTemplateExcel(data: Record<string, unknown>[], filename: string, mode: 'cyclic' | 'open'): void {
     import('xlsx').then(XLSX => {
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.json_to_sheet(data);

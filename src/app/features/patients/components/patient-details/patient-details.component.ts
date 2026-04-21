@@ -59,7 +59,7 @@ export class PatientDetailsComponent implements OnInit, OnChanges{
   error: string | null = null;
   
   private stream: MediaStream | null = null;
-  private scanInterval: any;
+  private scanInterval: ReturnType<typeof setInterval> | null = null;
 
   query: string = '';
 
@@ -193,8 +193,8 @@ Return ONLY the formatted text exactly as specified above. No extra text.
 
         this.mealIntakeLoading = true;
         this.recommenderService.getDailyMealIntakeSummary(patientId).subscribe({
-          next: (response: MealIntakeSummaryResponse) => {
-            this.mealIntakeSummary = response;
+          next: (response) => {
+            this.mealIntakeSummary = response as MealIntakeSummaryResponse;
             this.mealIntakeLoading = false;
           },
           error: (error) => {
@@ -320,7 +320,7 @@ Return ONLY the formatted text exactly as specified above. No extra text.
   /**
    * Get debug info for current state
    */
-  getDebugInfo(): any {
+  getDebugInfo(): Record<string, unknown> {
     return {
       patientId: this.patientId,
       hasLTCPatient: !!this.ltcPatient,

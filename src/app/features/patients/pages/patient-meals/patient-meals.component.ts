@@ -209,7 +209,7 @@ export class PatientMealsComponent implements OnInit, OnChanges, OnDestroy {
       SheetNames: ['膳食分配']
     };
 
-    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    const excelBuffer: ArrayBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
     const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
 
     const modeSuffix = isOpen ? '開放' : '循環';

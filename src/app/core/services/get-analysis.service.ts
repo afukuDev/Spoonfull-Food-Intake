@@ -43,6 +43,6 @@ export class GetAnalysisService {
     
     const body = { prompt: prompt }; // Use the actual prompt parameter
     
-    return this.http.post<any>(testUrl, body, { headers });
+    return this.http.post<unknown>(testUrl, body, { headers });
   }
 }

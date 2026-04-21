@@ -23,6 +23,8 @@ export interface CreateMealAssignment {
   patient?: number;
   ltc_patient?: number;
   meal: number;
+  day_cycle?: string;
+  meal_type?: string;
 }
 
 // Optional: Helper type for meal assignment creation with multiple meals

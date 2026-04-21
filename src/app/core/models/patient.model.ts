@@ -10,8 +10,8 @@ export interface Patient {
     systolic_bp?: number | null;
     diastolic_bp?: number | null;
     activity_level: string;
-    lunch_meal?: any | null;
-    dinner_meal?: any | null;
+    lunch_meal?: number | null;
+    dinner_meal?: number | null;
     created_at: string;
     updated_at: string;
   }

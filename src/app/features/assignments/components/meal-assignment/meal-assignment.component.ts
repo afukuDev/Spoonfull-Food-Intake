@@ -136,9 +136,9 @@ export class MealAssignmentComponent implements OnInit, OnChanges, OnDestroy {
     let filteredAssignments = assignments.filter(assignment => {
       const matchesMealType = assignment.meal_type === targetMealTime;
       if (!matchesMealType) return false;
-      const mode = (assignment as any).menu_mode || assignment.meal_detail?.menu_mode || 'cyclic';
+      const mode = assignment.menu_mode || assignment.meal_detail?.menu_mode || 'cyclic';
       if (this.currentMenuMode === 'open') {
-        const serveDate = (assignment as any).serve_date || assignment.meal_detail?.serve_date;
+        const serveDate = assignment.serve_date || assignment.meal_detail?.serve_date;
         return mode === 'open' && serveDate === this.currentSelectedDateStr;
       }
       return mode === 'cyclic' && parseInt(assignment.day_cycle) === this.currentDayCycle;
@@ -236,9 +236,9 @@ export class MealAssignmentComponent implements OnInit, OnChanges, OnDestroy {
     return this.mealAssignments.filter(assignment => {
       const matchesMealType = assignment.meal_type === targetMealTime;
       if (!matchesMealType) return false;
-      const mode = (assignment as any).menu_mode || assignment.meal_detail?.menu_mode || 'cyclic';
+      const mode = assignment.menu_mode || assignment.meal_detail?.menu_mode || 'cyclic';
       if (this.currentMenuMode === 'open') {
-        const serveDate = (assignment as any).serve_date || assignment.meal_detail?.serve_date;
+        const serveDate = assignment.serve_date || assignment.meal_detail?.serve_date;
         return mode === 'open' && serveDate === this.currentSelectedDateStr;
       }
       return mode === 'cyclic' && parseInt(assignment.day_cycle) === this.currentDayCycle;
@@ -320,7 +320,7 @@ export class MealAssignmentComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Get debug info for current state
    */
-  getDebugInfo(): any {
+  getDebugInfo(): Record<string, unknown> {
     return {
       patientId: this.patientId,
       mealType: this.mealType,

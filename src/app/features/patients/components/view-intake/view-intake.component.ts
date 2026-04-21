@@ -34,7 +34,13 @@ export class ViewIntakeComponent implements OnInit {
   estimationBefore: EstimationResult | null = null;
   estimationAfter: EstimationResult | null = null;
 
-  intakeData: any = {};
+  intakeData: {
+    totalItems?: number;
+    totalWeight?: number;
+    consumptionPercentage?: number;
+    itemDetails?: { name?: string; before?: number; after?: number; consumed?: number; percentage?: number; [key: string]: unknown }[];
+    [key: string]: unknown;
+  } = {};
 
   constructor(
     private intakeService: IntakeService,
@@ -180,7 +186,7 @@ export class ViewIntakeComponent implements OnInit {
         ? Math.round((volumeConsumed / beforeTotalVolume) * 10000) / 100
         : 0;
 
-    const itemDetails: any[] = [];
+    const itemDetails: { name?: string; before?: number; after?: number; consumed?: number; percentage?: number; [key: string]: unknown }[] = [];
 
     if (this.estimationBefore) {
 

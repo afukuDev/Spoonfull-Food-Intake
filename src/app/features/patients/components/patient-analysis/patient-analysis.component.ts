@@ -98,7 +98,8 @@ export class PatientAnalysisComponent implements AfterViewInit, OnDestroy, OnIni
 
     request$.subscribe({
       next: (response) => {
-        this.recommendationText = response['response'] ?? JSON.stringify(response, null, 2);
+        const r = response as Record<string, unknown>;
+        this.recommendationText = (r['response'] as string) ?? JSON.stringify(response, null, 2);
         this.recommendationLoading = false;
       },
       error: (err) => {
@@ -215,7 +216,7 @@ export class PatientAnalysisComponent implements AfterViewInit, OnDestroy, OnIni
   if (this.lineChart) {
     this.lineChart.data.labels = labels;
     this.lineChart.data.datasets[0].data = data;
-    (this.lineChart.options.scales!['y'] as any).max = yMax;
+    ((this.lineChart.options.scales!['y'] as Record<string, unknown>))['max'] = yMax;
     this.lineChart.update();
   }
 
@@ -223,7 +224,7 @@ export class PatientAnalysisComponent implements AfterViewInit, OnDestroy, OnIni
   if (this.barChart) {
     this.barChart.data.labels = labels;
     this.barChart.data.datasets[0].data = data;
-    (this.barChart.options.scales!['y'] as any).max = yMax; 
+    ((this.barChart.options.scales!['y'] as Record<string, unknown>))['max'] = yMax; 
     this.barChart.update();
   }
 }

@@ -32,7 +32,7 @@ export class LogInComponent {
       // await setPersistence(this.auth, browserSessionPersistence);
 
       this.router.navigate(['/intakes']);
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.errorMessage = 'Login failed: Invalid credentials. Please try again.';
       console.error(error.errorMessage);
     }
