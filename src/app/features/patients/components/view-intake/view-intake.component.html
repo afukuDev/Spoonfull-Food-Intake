@@ -1,119 +1,74 @@
 <div class="display-intake">
+
   @if (loading) {
-    <div class="loading">正在載入分割結果...</div>
+    <div class="loading">正在載入...</div>
   }
+
   @if (error) {
     <div class="error">{{ error }}</div>
   }
 
-  <!-- Segmentation Results - Hidden after calculate button is clicked -->
-  @if (!loading && !error && estimationBefore && !showIntakeResults) {
-
-    <div class="segmentation-result">
-      <div class="segment-section">
-        <h3>飯前</h3>
-        <img [src]="estimationBefore!.segmented_image" alt="Before Segmented Image">
-        <p><strong>已識別的食物數量:</strong> {{ estimationBefore!.food_items!.length }}</p>
-        <ul>
-          <!-- Replace ! with ! everywhere -->
-          <li *ngFor="let item of estimationBefore!.food_items">
-            {{ item.food_class }}
-          </li>
-        </ul>
-        <p><strong>重量:</strong> {{ beforeIntake!.weight_g }} g</p>
-        <div class="volumes">
-          <strong>預估體積 (ml):</strong>
-          <div class="volume-item" *ngFor="let item of estimationBefore!.food_items">
-            {{ item.food_class }}: {{ item.volume_ml | number:'1.2-2' }} ml
-          </div>
-        </div>
-      </div>
-
-      <div class="segment-section" *ngIf="estimationAfter">
-        <h3>餐後</h3>
-        <img [src]="estimationAfter!.segmented_image" alt="After Segmented Image">
-        <p><strong>已識別的食物數量:</strong> {{ estimationAfter!.food_items!.length }}</p>
-        <ul>
-          <li *ngFor="let item of estimationAfter!.food_items">
-            {{ item.food_class }}
-          </li>
-        </ul>
-        <p><strong>重量:</strong> {{ afterIntake!.weight_g }} g</p>
-        <div class="volumes">
-          <strong>預估體積 (ml):</strong>
-          <div class="volume-item" *ngFor="let item of estimationAfter!.food_items">
-            {{ item.food_class }}: {{ item.volume_ml | number:'1.2-2' }} ml
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <button 
-      class="generate-intake" 
-      (click)="calculateIntake()" 
-      [disabled]="isCalculating || !estimationAfter"
-    >
-      @if (!isCalculating) { <span>計算攝取量</span> }
-      @if (isCalculating) { <span>計算中...</span> }
-    </button>
-  }
-
-  <!-- Intake Calculation Results - Shown after calculate button is clicked -->
-  @if (showIntakeResults) {
+  @if (!loading && !error && beforeIntake) {
     <div class="intake-results-container">
+
       <div class="intake-results-header">
-        <h2>食物攝取</h2>
-        <button class="btn-back" (click)="goBackToResults()"> < </button>
+        <h2>{{ beforeIntake.meal_detail.meal_name }}</h2>
+        <span class="meal-time-badge">{{ beforeIntake.meal_detail.meal_time }}</span>
       </div>
-      <div class="intake-summary">
+
+      <!-- Before / After photos + weights -->
+      <div class="phase-row">
+
+        <div class="phase-card">
+          <h3>餐前</h3>
+          @if (beforeIntake.image) {
+            <img [src]="beforeIntake.image!.toString()" alt="餐前照片">
+          }
+          <div class="weight-value">{{ beforeIntake.weight_g | number:'1.0-1' }} g</div>
+          @if (beforeIntake.volume_ml > 0) {
+            <div class="volume-value">{{ beforeIntake.volume_ml | number:'1.0-1' }} ml</div>
+          }
+        </div>
+
+        <div class="phase-card" [class.no-data]="!afterIntake">
+          <h3>餐後</h3>
+          @if (afterIntake?.image) {
+            <img [src]="afterIntake!.image!.toString()" alt="餐後照片">
+          }
+          @if (afterIntake) {
+            <div class="weight-value">{{ afterIntake.weight_g | number:'1.0-1' }} g</div>
+            @if (afterIntake.volume_ml > 0) {
+              <div class="volume-value">{{ afterIntake.volume_ml | number:'1.0-1' }} ml</div>
+            }
+          } @else {
+            <div class="pending">尚未記錄</div>
+          }
+        </div>
+
+      </div>
+
+      <!-- Consumption summary -->
+      @if (afterIntake) {
         <div class="summary-card">
-          <h3>總攝取量</h3>
+          <h3>攝取摘要</h3>
           <div class="summary-grid">
             <div class="summary-item">
-              <span class="label">菜色數量:</span>
-              <span class="value">{{ intakeData.totalItems }}</span>
+              <span class="label">攝取量</span>
+              <span class="value">{{ consumedWeight | number:'1.0-1' }} g
+                @if (consumedVolume > 0) { / {{ consumedVolume | number:'1.0-1' }} ml }
+              </span>
             </div>
             <div class="summary-item">
-              <span class="label">總重量:</span>
-              <span class="value">{{ intakeData.totalWeight }} g</span>
-            </div>
-            <div class="summary-item">
-              <span class="label">食物體積:</span>
-              <span class="value">{{ intakeData.consumptionPercentage }}%</span>
+              <span class="label">剩食率</span>
+              <span class="value rate" [class.good]="leftoverRate >= 70" [class.warn]="leftoverRate >= 40 && leftoverRate < 70" [class.alert]="leftoverRate < 40">
+                {{ leftoverRate | number:'1.0-1' }} %
+              </span>
             </div>
           </div>
         </div>
-        <div class="consumption-details">
-          <h3>每項菜色攝取量分析</h3>
-          <div class="detail-grid">
-            @for (item of intakeData.itemDetails; track item) {
-              <div class="detail-item">
-                <div class="item-header">
-                  <h4>{{ item.name | titlecase }}</h4>
-                </div>
-                <div class="item-stats">
-                  <div class="stat">
-                    <span class="stat-label">之前:</span>
-                    <span class="stat-value">{{ item.before }} ml</span>
-                  </div>
-                  <div class="stat">
-                    <span class="stat-label">之後:</span>
-                    <span class="stat-value">{{ item.after }} ml</span>
-                  </div>
-                  <div class="stat consumption">
-                    <span class="stat-label">已食用的食物:</span>
-                    <span class="stat-value">{{ item.consumed }} ml</span>
-                  </div>
-                  <div class="stat percentage">
-                    <span class="stat-label">百分比:</span>
-                    <span class="stat-value">{{ item.percentage }}%</span>
-                  </div>
-                </div>
-              </div>
-            }
-          </div>
-        </div>
-      </div>
+      }
+
     </div>
   }
+
 </div>
