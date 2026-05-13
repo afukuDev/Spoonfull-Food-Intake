@@ -21,12 +21,14 @@
   padding: 20px;
   box-shadow: 0 4px 15px rgba(0, 49, 60, 0.1);
   border: 1px solid #E0F7F4;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 
   .intake-results-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
     padding-bottom: 12px;
     border-bottom: 2px solid #40C1AC;
 
@@ -51,7 +53,6 @@
 .phase-row {
   display: flex;
   gap: 16px;
-  margin-bottom: 16px;
 
   .phase-card {
     flex: 1;
@@ -140,8 +141,8 @@
         font-size: 15px;
         color: #00313C;
 
-        &.rate {
-          font-size: 18px;
+        &.rate, &.assess {
+          font-size: 16px;
           &.good  { color: #2e7d32; }
           &.warn  { color: #e65100; }
           &.alert { color: #c62828; }
@@ -154,5 +155,226 @@
 @media (min-width: 768px) {
   .phase-row .phase-card img {
     max-height: 160px;
+  }
+}
+
+// ── VLM AI 分析區塊 ──────────────────────────────────────────
+.vlm-card {
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  background: #fafafa;
+
+  &.vlm-pending, &.vlm-processing {
+    border-color: #fff3e0;
+    background: #fffde7;
+  }
+  &.vlm-done {
+    border-color: #c8e6c9;
+    background: #f1f8f1;
+  }
+  &.vlm-failed {
+    border-color: #ffcdd2;
+    background: #fff8f8;
+  }
+
+  .vlm-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    .vlm-icon { font-size: 20px; }
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #00313C;
+      flex: 1;
+    }
+
+    .vlm-status-badge {
+      font-size: 12px;
+      color: #555;
+      background: #e0e0e0;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+  }
+
+  .vlm-loading {
+    text-align: center;
+    padding: 16px 0;
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #e0e0e0;
+      border-top-color: #40C1AC;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    p { margin: 4px 0; color: #555; font-size: 14px; }
+    .vlm-hint { font-size: 12px; color: #aaa; }
+  }
+
+  .vlm-empty { color: #aaa; font-size: 13px; text-align: center; padding: 8px 0; }
+
+  .vlm-overview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+
+    .vlm-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 90px;
+
+      .stat-label { font-size: 11px; color: #777; margin-bottom: 4px; }
+      .stat-value {
+        font-size: 18px;
+        font-weight: 800;
+        color: #00313C;
+        &.good  { color: #2e7d32; }
+        &.warn  { color: #e65100; }
+        &.alert { color: #c62828; }
+      }
+    }
+  }
+
+  .dish-chart-wrap {
+    min-height: 80px;
+    height: auto;
+    margin-bottom: 14px;
+    canvas { width: 100% !important; }
+  }
+
+  .vlm-food-list {
+    margin-bottom: 14px;
+
+    h4 { margin: 0 0 8px; font-size: 13px; color: #555; font-weight: 600; }
+
+    .vlm-food-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+
+      .food-name {
+        width: 90px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #00313C;
+        flex-shrink: 0;
+
+        .food-cat {
+          display: block;
+          font-size: 10px;
+          color: #999;
+          font-weight: 400;
+        }
+      }
+
+      .food-bar-wrap {
+        flex: 1;
+        height: 10px;
+        background: #e0e0e0;
+        border-radius: 5px;
+        overflow: hidden;
+
+        .food-bar {
+          height: 100%;
+          border-radius: 5px;
+          transition: width 0.4s;
+          &.bar-good  { background: #66bb6a; }
+          &.bar-warn  { background: #ffa726; }
+          &.bar-alert { background: #ef5350; }
+        }
+      }
+
+      .food-pct { font-size: 12px; color: #555; width: 48px; text-align: right; flex-shrink: 0; }
+    }
+  }
+
+  .vlm-recommendation {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #c8e6c9;
+    padding: 12px;
+
+    h4 { margin: 0 0 8px; font-size: 13px; color: #2e7d32; font-weight: 700; }
+    p  { margin: 0; font-size: 13px; color: #333; line-height: 1.6; white-space: pre-line; }
+  }
+
+  .vlm-error {
+    color: #c62828;
+    font-size: 13px;
+    padding: 8px 0;
+    .error-detail { color: #666; }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.weight-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+
+.btn-edit-weight {
+  background: none;
+  border: 1px solid #b2dfdb;
+  border-radius: 4px;
+  color: #00897b;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 1px 6px;
+  line-height: 1.4;
+  &:hover { background: #e0f2f1; }
+}
+
+.weight-edit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  input[type=number] {
+    width: 80px;
+    border: 1px solid #b2dfdb;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 14px;
+    text-align: right;
+  }
+  .btn-save {
+    background: #00897b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    &:disabled { opacity: 0.6; }
+  }
+  .btn-cancel {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    color: #666;
   }
 }

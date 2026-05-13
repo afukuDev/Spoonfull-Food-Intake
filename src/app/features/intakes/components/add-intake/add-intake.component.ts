@@ -1,11 +1,13 @@
-import { Component, ElementRef, Input, ViewChild, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, Output, EventEmitter, ViewChild, OnDestroy, OnInit, SimpleChanges, OnChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { MealAssignment } from '../../../../core/models/meal-assignment.model';
+import { Meal } from '../../../../core/models/meal.model';
 import { LTCPatient } from '../../../../core/models/ltc-patient.model';
 import { IntakeRecord } from '../../../../core/models/food-intake.model';
+import { toISODate, isAssignmentForToday } from '../../../../core/utils/meal.utils';
 import { MealAssignmentService } from '../../../../core/services/meal-assignment.service';
 import { PatientService } from '../../../../core/services/patient.service';
 import { IntakeService } from '../../../../core/services/intake.service';
@@ -15,7 +17,8 @@ import { NotificationService } from '../../../../features/engineering/services/n
 import { Auth } from '@angular/fire/auth';
 import { ScannerService } from '../../../../core/services/scanner.service';
 import { MealPeriodResolverService } from '../../../../core/services/meal-period-resolver.service';
-import { CaptureService } from '../../../../core/services/capture.service';
+import { CaptureService, CaptureZipResult } from '../../../../core/services/capture.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { PopUpComponent } from '../../../../shared/components/pop-up/pop-up.component';
 
 @Component({
@@ -24,9 +27,10 @@ import { PopUpComponent } from '../../../../shared/components/pop-up/pop-up.comp
   styleUrl: './add-intake.component.scss',
   imports: [CommonModule, FormsModule, PopUpComponent]
 })
-export class AddIntakeComponent implements OnInit, OnDestroy {
+export class AddIntakeComponent implements OnInit, OnChanges, OnDestroy {
   @ViewChild('videoElement') videoElement!: ElementRef<HTMLVideoElement>;
-  @Input() scannedPatientId: number | null = null;
+  @Input()  scannedPatientId: number | null = null;
+  @Output() intakeCompleted = new EventEmitter<void>();
 
   // Patient
   patient: LTCPatient | null = null;
@@ -54,6 +58,13 @@ export class AddIntakeComponent implements OnInit, OnDestroy {
   errorDialogTitle = '伺服器錯誤';
   errorDialogDetails: string[] = [];
 
+  // BLE error dialog
+  showBleErrorDialog = false;
+  bleErrorConfirmed = false;
+  private pendingZipResult: CaptureZipResult | null = null;
+  private pendingAssignment: MealAssignment | null = null;
+  private pendingMealPhase: '前' | '後' = '前';
+
   private scanSub: Subscription | null = null;
   private dayCycle: number | null = null;
 
@@ -69,6 +80,7 @@ export class AddIntakeComponent implements OnInit, OnDestroy {
     private scanner: ScannerService,
     public periodResolver: MealPeriodResolverService,
     private captureService: CaptureService,
+    private snackBar: MatSnackBar,
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -77,6 +89,36 @@ export class AddIntakeComponent implements OnInit, OnDestroy {
     }
     this.periodResolver.resolve();
     this.dayCycle = this.dateService.calculateDayCycleForDate(this.currentSelectedDate);
+
+    // When scannedPatientId is provided via @Input (bed-select flow, no QR scanner),
+    // trigger the same load flow that stopScanner() would normally handle.
+    if (this.scannedPatientId !== null) {
+      this.isLoadingPhase = true;
+      this.loadFilteredMeals();
+      this.patientService.getLTCPatient(this.scannedPatientId).subscribe({
+        next: p => { this.patient = p; },
+        error: err => console.error('Failed to load patient:', err)
+      });
+      if (this.periodResolver.mealTimePeriod !== 0) {
+        this.refreshMealPhaseStatus();
+      }
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['scannedPatientId'] && !changes['scannedPatientId'].firstChange
+        && this.scannedPatientId !== null) {
+      this.isLoadingPhase = true;
+      this.checking = true;
+      this.loadFilteredMeals();
+      this.patientService.getLTCPatient(this.scannedPatientId).subscribe({
+        next: p => { this.patient = p; },
+        error: err => console.error('Failed to load patient:', err)
+      });
+      if (this.periodResolver.mealTimePeriod !== 0) {
+        this.refreshMealPhaseStatus();
+      }
+    }
   }
 
   ngOnDestroy(): void {
@@ -210,6 +252,53 @@ export class AddIntakeComponent implements OnInit, OnDestroy {
   // Template alias: truthy when a patient has been scanned
   get scanResult(): number | null { return this.scannedPatientId; }
   get activeMealPeriodLabel(): string { return this.periodResolver.getActive() ?? ''; }
+  get activeAssignment(): MealAssignment | null { return this.resolveAssignment(); }
+
+  get mealPeriodAssignmentLabel(): string {
+    const period = this.periodResolver.getActive();
+    if (!period) return '';
+    const meal = this.activeAssignment;
+    return meal ? `${period} - ${meal.meal_name}` : period;
+  }
+
+  // === 查看配餐 modal ===
+  patientMenuVisible = false;
+  patientMenuDateLabel = '';
+  patientTodayLunchMeals: Meal[] = [];
+  patientTodayDinnerMeals: Meal[] = [];
+
+  openPatientMenu(): void {
+    const mode = this.settingsService.menuMode;
+    const todayISO = toISODate(this.dateService.getTodayDate());
+    const todayCycleDay = this.dateService.calculateDayCycleForDate(this.currentSelectedDate).toString();
+
+    this.patientMenuDateLabel = mode === 'open' ? todayISO : `第 ${todayCycleDay} 天（${todayISO}）`;
+
+    const todaysAssignments = this.mealAssignments.filter(a =>
+      isAssignmentForToday(a, mode, todayISO, todayCycleDay)
+    );
+
+    const extractMealsByTime = (mealTime: '午餐' | '晚餐'): Meal[] => {
+      const seen = new Set<number>();
+      const meals: Meal[] = [];
+      for (const a of todaysAssignments) {
+        const m = a.meal_detail;
+        if (!m || m.meal_time !== mealTime) continue;
+        if (m.id == null || seen.has(m.id)) continue;
+        seen.add(m.id);
+        meals.push(m as Meal);
+      }
+      return meals;
+    };
+
+    this.patientTodayLunchMeals = extractMealsByTime('午餐');
+    this.patientTodayDinnerMeals = extractMealsByTime('晚餐');
+    this.patientMenuVisible = true;
+  }
+
+  closePatientMenu(): void {
+    this.patientMenuVisible = false;
+  }
   getMealTypeDisplayText(): string { return this.selectedMealType === 'Before' ? '餐前' : '餐後'; }
   getCurrentDayInCycle(): number { return this.dateService.calculateDayCycleForDate(this.currentSelectedDate); }
 
@@ -270,25 +359,77 @@ export class AddIntakeComponent implements OnInit, OnDestroy {
     const mealPhase: '前' | '後' = this.selectedMealType === 'Before' ? '前' : '後';
     this.isProcessing = true;
     try {
-      await this.captureService.capture(machineIp, assignment, mealPhase, this.intakes);
-      const user = this.auth.currentUser;
-      if (user) {
-        this.notificationService.addNotification({
-          firebase_uid: user.uid,
-          title: 'New Task',
-          message: `${this.patient!.room_number} 房-${this.patient!.bed_number} 床，已為 ${assignment.meal_name} 餐${mealPhase}提供食物攝取記錄。`,
-          read: false,
-        });
+      const zipResult = await this.captureService.captureZip(machineIp);
+
+      if (!zipResult.weightBleOk) {
+        this.pendingZipResult = zipResult;
+        this.pendingAssignment = assignment;
+        this.pendingMealPhase = mealPhase;
+        this.bleErrorConfirmed = false;
+        this.showBleErrorDialog = true;
+        return;
       }
-      if (this.scannedPatientId) {
-        this.router.navigate(['patient-info', this.scannedPatientId, 'intakes']);
-      }
+
+      await this._submitAndNotify(assignment, mealPhase, zipResult);
     } catch (err) {
       const { title, details } = await this.captureService.buildErrorDetails(err, '設備拍攝服務失敗');
       this.showErr(title, details);
     } finally {
       this.isProcessing = false;
     }
+  }
+
+  async onBleRetry(): Promise<void> {
+    this.showBleErrorDialog = false;
+    this.pendingZipResult = null;
+    await this.doCapture();
+  }
+
+  async onBleConfirm(): Promise<void> {
+    this.bleErrorConfirmed = true;
+  }
+
+  async onBleConfirmedSubmit(): Promise<void> {
+    if (!this.pendingZipResult || !this.pendingAssignment) return;
+    this.showBleErrorDialog = false;
+    this.isProcessing = true;
+    try {
+      await this._submitAndNotify(this.pendingAssignment, this.pendingMealPhase, this.pendingZipResult);
+    } catch (err) {
+      const { title, details } = await this.captureService.buildErrorDetails(err, '設備拍攝服務失敗');
+      this.showErr(title, details);
+    } finally {
+      this.isProcessing = false;
+      this.pendingZipResult = null;
+      this.pendingAssignment = null;
+    }
+  }
+
+  onBleDialogClose(): void {
+    this.showBleErrorDialog = false;
+    this.bleErrorConfirmed = false;
+    this.pendingZipResult = null;
+    this.pendingAssignment = null;
+  }
+
+  private async _submitAndNotify(assignment: MealAssignment, mealPhase: '前' | '後', zipResult: CaptureZipResult): Promise<void> {
+    await this.captureService.submitCapture(assignment, mealPhase, zipResult);
+    const user = this.auth.currentUser;
+    if (user) {
+      this.notificationService.addNotification({
+        firebase_uid: user.uid,
+        title: 'New Task',
+        message: `${this.patient!.room_number} 房-${this.patient!.bed_number} 床，已為 ${assignment.meal_name} 餐${mealPhase}提供食物攝取記錄。`,
+        read: false,
+      });
+    }
+    this.snackBar.open(`✓ 餐${mealPhase}記錄已上傳完成`, '', {
+      duration: 4000,
+      horizontalPosition: 'end',
+      verticalPosition: 'bottom',
+      panelClass: ['large-snackbar'],
+    });
+    this.intakeCompleted.emit();
   }
 
   // ── Error dialog ────────────────────────────────────────────────────────────

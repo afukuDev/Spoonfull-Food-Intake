@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { LTCSettings, SettingsService } from '../../../core/services/settings.service';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
@@ -34,7 +35,11 @@ export class SetupComponent implements OnInit {
   wledOn = true;
   wledError: string | null = null;
 
-  constructor(private fb: FormBuilder, private settingsService: SettingsService, private http: HttpClient, private appConfig: AppConfigService) {}
+  constructor(private fb: FormBuilder, private settingsService: SettingsService, private http: HttpClient, private appConfig: AppConfigService, private router: Router) {}
+
+  goToDevices(): void {
+    this.router.navigate(['/devices']);
+  }
 
   async ngOnInit() {
     this.loading = true;

@@ -3,22 +3,22 @@
     <div class="linechart-container">
       <canvas #lineChart></canvas>
     </div>
-
     <div class="barchart-container">
       <canvas #barChart></canvas>
     </div>
   </div>
+
   <div class="row-2">
     <div class="header">
       <div class="title">
         <h2 *ngIf="ltcPatient">病人（{{ ltcPatient.room_number }}房-{{ ltcPatient.bed_number }}床）飲食分析</h2>
       </div>
       <div class="selection">
-          <select [(ngModel)]="selectedPeriod" (change)="onPeriodChange(selectedPeriod)">
-            <option value="daily">Daily</option>
-            <option value="weekly">Weekly</option>
-            <option value="monthly">Monthly</option>
-          </select>
+        <select [(ngModel)]="selectedPeriod" (change)="onPeriodChange(selectedPeriod)">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
       </div>
     </div>
     <div class="analysis-section">
@@ -39,5 +39,58 @@
         }
       </div>
     </div>
+  </div>
+
+  <!-- 菜色剩食分析 -->
+  <div class="row-3">
+    <div class="dish-stats-header">
+      <h3>各菜色剩食分析</h3>
+      <div class="period-selector">
+        <label>近</label>
+        <select [(ngModel)]="selectedDishPeriod" (change)="loadDishStats()">
+          <option [value]="7">7 天</option>
+          <option [value]="30">30 天</option>
+          <option [value]="90">90 天</option>
+        </select>
+      </div>
+    </div>
+
+    @if (dishStatsLoading) {
+      <div class="dish-loading">載入中...</div>
+    } @else if (dishStats.length === 0) {
+      <div class="dish-empty">尚無 AI 分析紀錄（需要完成 VLM 餐食分析後才會顯示）</div>
+    } @else {
+      <div class="dish-chart-wrap">
+        <canvas #dishChart></canvas>
+      </div>
+      <div class="dish-legend">
+        <span class="leg good">■ ≤20% 幾乎吃完</span>
+        <span class="leg warn">■ 21–50% 部分剩食</span>
+        <span class="leg alert">■ >50% 大量剩食</span>
+      </div>
+      <div class="dish-table">
+        @for (d of dishStats; track d.name) {
+          <div class="dish-row">
+            <span class="dish-name">{{ d.name }}</span>
+            <span class="dish-cat">{{ d.category }}</span>
+            <div class="dish-bar-wrap">
+              <div class="dish-bar"
+                [style.width.%]="d.avg_remaining_percent"
+                [class.bar-good]="d.avg_remaining_percent <= 20"
+                [class.bar-warn]="d.avg_remaining_percent > 20 && d.avg_remaining_percent <= 50"
+                [class.bar-alert]="d.avg_remaining_percent > 50">
+              </div>
+            </div>
+            <span class="dish-pct"
+              [class.good]="d.avg_remaining_percent <= 20"
+              [class.warn]="d.avg_remaining_percent > 20 && d.avg_remaining_percent <= 50"
+              [class.alert]="d.avg_remaining_percent > 50">
+              剩 {{ d.avg_remaining_percent }}%
+            </span>
+            <span class="dish-count">{{ d.count }} 次</span>
+          </div>
+        }
+      </div>
+    }
   </div>
 </div>

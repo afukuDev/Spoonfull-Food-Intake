@@ -67,9 +67,12 @@ export class DisplayPatientComponent implements OnInit {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
       });
 
-      import('file-saver').then(fs => {
-        fs.saveAs(blob, '住民名單資料住宿範本.xlsx');
-      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '住民名單資料住宿範本.xlsx';
+      a.click();
+      URL.revokeObjectURL(url);
     });
   }
 

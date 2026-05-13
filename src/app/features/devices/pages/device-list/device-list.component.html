@@ -1,0 +1,111 @@
+<div class="devices-page">
+  <app-menu-bar></app-menu-bar>
+
+  <div class="page-content">
+
+    <div class="page-header">
+      <div class="header-left">
+        <h1>機台管理</h1>
+        <span class="device-count">共 {{ devices.length }} 台</span>
+      </div>
+      <button class="btn-primary" (click)="goToWizard()">＋ 新增機台</button>
+    </div>
+
+    @if (loading) {
+      <div class="state-msg">載入中…</div>
+    }
+    @if (error) {
+      <div class="state-msg error">{{ error }}</div>
+    }
+
+    <!-- 待審核提示 -->
+    @if (pendingDevices.length > 0) {
+      <div class="pending-banner">
+        <span class="pending-icon">⚠</span>
+        <span>有 <strong>{{ pendingDevices.length }}</strong> 台機器等待審核</span>
+      </div>
+    }
+
+    <!-- 待審核機台 -->
+    @if (pendingDevices.length > 0) {
+      <section class="section">
+        <h2 class="section-title">待審核</h2>
+        <div class="device-grid">
+          @for (d of pendingDevices; track d.id) {
+            <div class="device-card pending">
+              <div class="card-header">
+                <div class="card-title">{{ d.hostname || d.serial }}</div>
+                <span class="status-badge status-pending">待審核</span>
+              </div>
+              <div class="card-meta">
+                <div class="meta-row"><span class="meta-label">序號</span><span class="meta-value mono">{{ d.serial }}</span></div>
+                <div class="meta-row"><span class="meta-label">IP</span><span class="meta-value mono">{{ d.tailscale_ip || '—' }}</span></div>
+                <div class="meta-row"><span class="meta-label">申請時間</span><span class="meta-value">{{ d.registered_at | date:'MM/dd HH:mm' }}</span></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-approve" (click)="goToWizardForDevice(d)">審核並指派 →</button>
+                <button class="btn-danger-sm" (click)="deleteDevice(d)"
+                        [disabled]="deletingId === d.id">移除</button>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- 已核准機台 -->
+    @if (activeDevices.length > 0) {
+      <section class="section">
+        <h2 class="section-title">已註冊機台</h2>
+        <div class="device-grid">
+          @for (d of activeDevices; track d.id) {
+            <div class="device-card" [class.offline]="!d.is_online && d.status !== 'pending'">
+              <div class="card-header">
+                <div class="card-title">{{ d.display_name || d.hostname }}</div>
+                <span class="status-badge" [class]="statusClass(d)">{{ statusLabel(d) }}</span>
+              </div>
+              <div class="card-meta">
+                <div class="meta-row">
+                  <span class="meta-label">代號</span>
+                  <span class="meta-value mono">{{ d.device_id }}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">IP</span>
+                  <span class="meta-value mono">{{ d.tailscale_ip || '—' }}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">最後上線</span>
+                  <span class="meta-value" [class.online-now]="d.is_online">
+                    {{ d.is_online ? '上線中' : lastSeenLabel(d) }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- 健康狀態 -->
+              <div class="health-row">
+                <span class="health-chip ok">
+                  {{ d.health?.weight_source === 'ble' ? '📡 BLE' : '🔌 串口' }}
+                </span>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn-detail" (click)="goToDetail(d)">詳細檢視 →</button>
+                <button class="btn-danger-sm" (click)="deleteDevice(d)"
+                        [disabled]="deletingId === d.id">移除</button>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    @if (!loading && devices.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🖥️</div>
+        <p>尚無已註冊的機台</p>
+        <button class="btn-primary" (click)="goToWizard()">新增第一台機台</button>
+      </div>
+    }
+
+  </div>
+</div>

@@ -4,7 +4,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { finalize, Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { SettingsService } from './settings.service';
-import { IntakeRecord } from '../models/food-intake.model';
+import { IntakeRecord, DishStat } from '../models/food-intake.model';
 import { MealAssignment } from '../models/meal-assignment.model';
 import { MealAssignmentService } from './meal-assignment.service';
 
@@ -19,6 +19,10 @@ export class IntakeService {
 
   getIntakes(): Observable<IntakeRecord[]> {
     return this.http.get<IntakeRecord[]>(this.apiUrl);
+  }
+
+  patchIntake(intakeId: number, data: Partial<IntakeRecord>): Observable<IntakeRecord> {
+    return this.http.patch<IntakeRecord>(`${this.apiUrl}${intakeId}/`, data);
   }
 
   // Add this inside your IntakeService class
@@ -97,10 +101,9 @@ export class IntakeService {
         // ✅ Only include the records that match the requested mealPeriod
         if (record.meal_detail.meal_time !== mealPeriod) return;
 
-        // Add the meal_phase
-        if (record.meal_phase === '前' || record.meal_phase === '後') {
-          existingPhases.add(record.meal_phase);
-        }
+        // Add the meal_phase (API returns '餐前'/'餐後')
+        if (record.meal_phase === '餐前') existingPhases.add('前');
+        if (record.meal_phase === '餐後') existingPhases.add('後');
       });
 
       // Decide return value
@@ -245,5 +248,12 @@ getIntakesByPatientDateAndMealPeriod(
     })
   );
 }
+
+  getDishStats(ltcPatientId: number, days: number = 30): Observable<DishStat[]> {
+    const params = new HttpParams()
+      .set('ltc_patient_id', ltcPatientId.toString())
+      .set('days', days.toString());
+    return this.http.get<DishStat[]>(`${this.apiUrl}dish_stats/`, { params });
+  }
 
 }

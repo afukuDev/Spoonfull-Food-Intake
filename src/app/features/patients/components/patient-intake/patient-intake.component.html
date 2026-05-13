@@ -44,7 +44,7 @@
           <thead>
             <tr>
               <th>日期</th>
-              <th>餐別</th>
+              <th>膳食名稱</th>
               <th>時間</th>
               <th>餐期</th>
               <th>重量 (g)</th>
@@ -57,9 +57,27 @@
           </thead>
           <tbody>
             <tr *ngFor="let intake of paginatedIntakes">
-              <td class="day-cycle">{{ getDateForDayCycle(intake.meal_detail!.day_cycle) }}</td>
-              <td class="meal-name">{{ intake.meal_detail!.meal_name }}</td>
-              <td class="meal-time">{{ intake.meal_detail!.meal_time }}</td>
+              <td class="day-cycle">{{ intake.meal_date || (intake.meal_detail?.day_cycle != null ? getDateForDayCycle(intake.meal_detail!.day_cycle!) : '-') }}</td>
+              <td class="meal-name">
+                <ng-container *ngIf="intake.session_menu && intake.session_menu.length > 0; else singleName">
+                  <span class="main-dish">{{ intake.session_menu[0] }}</span>
+                  <button
+                    *ngIf="intake.session_menu.length > 1"
+                    class="more-dishes-btn"
+                    (click)="toggleMenu(intake.id)"
+                  >+{{ intake.session_menu.length - 1 }} 道</button>
+                  <div class="menu-popover" *ngIf="expandedIntakeId === intake.id">
+                    <div class="menu-popover-item" *ngFor="let dish of intake.session_menu">
+                      {{ dish }}
+                    </div>
+                    <button class="close-popover-btn" (click)="toggleMenu(intake.id)">收起</button>
+                  </div>
+                </ng-container>
+                <ng-template #singleName>
+                  {{ intake.meal_detail?.meal_name || '-' }}
+                </ng-template>
+              </td>
+              <td class="meal-time">{{ intake.meal_detail?.meal_time }}</td>
               <td class="meal-phase">{{ intake.meal_phase }}</td>
               <td>{{ intake.weight_g || '-' }}</td>
               <td>{{ getConsumedPercentage(intake) }}</td>

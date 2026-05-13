@@ -1,3 +1,56 @@
+.meal-name {
+  position: relative;
+
+  .main-dish {
+    font-weight: 500;
+  }
+
+  .more-dishes-btn {
+    margin-left: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    background-color: #1a9e8f;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    &:hover { background-color: #157a6e; }
+  }
+
+  .menu-popover {
+    position: absolute;
+    z-index: 100;
+    top: calc(100% + 4px);
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-width: 140px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+
+    .menu-popover-item {
+      padding: 3px 0;
+      font-size: 13px;
+      border-bottom: 1px solid #f0f0f0;
+      &:last-of-type { border-bottom: none; }
+    }
+
+    .close-popover-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 3px;
+      font-size: 12px;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      &:hover { background: #e0e0e0; }
+    }
+  }
+}
+
 .patient-intake{
   width: 100%;
   background-color: #CAECE5;

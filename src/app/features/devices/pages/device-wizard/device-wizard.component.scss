@@ -1,0 +1,173 @@
+.wizard-page {
+  display: flex;
+  min-height: 100vh;
+  background: #F5F7FA;
+}
+
+.wizard-content {
+  flex: 1;
+  padding: 32px;
+  max-width: 680px;
+}
+
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: #90A4AE; margin-bottom: 20px;
+  .crumb { color: #546E7A; &.link { cursor: pointer; color: #1565C0; &:hover { text-decoration: underline; } } }
+  .sep { color: #CFD8DC; }
+}
+
+.wizard-card {
+  background: white; border-radius: 14px;
+  border: 1px solid #E0E0E0; padding: 32px;
+}
+
+.wizard-title {
+  font-size: 20px; font-weight: 700; color: #1A237E; margin: 0 0 24px;
+}
+
+// ── 步驟條 ────────────────────────────────────────
+.step-bar {
+  display: flex; align-items: center; margin-bottom: 32px;
+}
+
+.step-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  .step-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    background: #ECEFF1; color: #90A4AE; border: 2px solid #CFD8DC;
+    transition: all .2s;
+  }
+  .step-label { font-size: 11px; color: #90A4AE; white-space: nowrap; }
+
+  &.active .step-circle { background: #1565C0; color: white; border-color: #1565C0; }
+  &.active .step-label  { color: #1565C0; font-weight: 600; }
+  &.done .step-circle   { background: #E8F5E9; color: #2E7D32; border-color: #A5D6A7; }
+}
+
+.step-line {
+  flex: 1; height: 2px; background: #ECEFF1; margin: 0 6px; margin-bottom: 18px;
+  &.done { background: #A5D6A7; }
+}
+
+// ── 步驟內容 ─────────────────────────────────────
+.step-body { min-height: 220px; &.center { text-align: center; } }
+.step-heading { font-size: 16px; font-weight: 700; color: #263238; margin: 0 0 8px; }
+.step-desc { font-size: 13px; color: #607D8B; margin: 0 0 20px; line-height: 1.6;
+  code { background: #ECEFF1; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+}
+
+.info-grid { display: flex; flex-direction: column; gap: 8px; }
+.info-row {
+  display: flex; gap: 12px; font-size: 13px;
+  .info-label { color: #90A4AE; min-width: 90px; }
+  .info-value { color: #263238; font-weight: 500; &.mono { font-family: monospace; } }
+}
+
+.notice {
+  padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-top: 12px;
+  &.warn  { background: #FFF8E1; color: #F57F17; border: 1px solid #FFE082; }
+  &.error { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+}
+
+.form-group {
+  margin-bottom: 18px;
+  label { display: block; font-size: 13px; font-weight: 600; color: #37474F; margin-bottom: 6px;
+    .required { color: #E53935; }
+  }
+  input {
+    width: 100%; box-sizing: border-box;
+    border: 1px solid #CFD8DC; border-radius: 7px;
+    padding: 9px 12px; font-size: 14px; color: #263238;
+    &.invalid { border-color: #E53935; }
+    &:focus { outline: none; border-color: #1565C0; }
+  }
+  .field-error { color: #E53935; font-size: 11px; }
+  .hint { color: #90A4AE; font-size: 11px; }
+}
+
+// ── 完成頁 ───────────────────────────────────────
+.step-body.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0 16px;
+  gap: 0;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1B5E20;
+    margin: 0 0 24px;
+  }
+}
+
+.success-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: 400px;
+  background: #F5F7FA;
+  border-radius: 10px;
+  border: 1px solid #E0E0E0;
+  overflow: hidden;
+  margin-bottom: 24px;
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid #E0E0E0;
+
+    &:last-child { border-bottom: none; }
+
+    .info-label {
+      color: #90A4AE;
+      min-width: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .info-value {
+      color: #263238;
+      font-weight: 600;
+      font-size: 14px;
+      &.mono { font-family: monospace; font-size: 13px; }
+    }
+  }
+}
+
+.step-desc.center-desc {
+  text-align: center;
+  max-width: 400px;
+  color: #78909C;
+}
+
+// ── 按鈕 ─────────────────────────────────────────
+.wizard-actions {
+  display: flex; justify-content: flex-end; gap: 10px; margin-top: 28px;
+  padding-top: 20px; border-top: 1px solid #ECEFF1;
+}
+.btn-back {
+  background: #ECEFF1; color: #546E7A; border: none; border-radius: 8px;
+  padding: 10px 20px; font-size: 14px; cursor: pointer;
+  &:hover { background: #CFD8DC; }
+}
+.btn-next {
+  background: #1565C0; color: white; border: none; border-radius: 8px;
+  padding: 10px 24px; font-size: 14px; font-weight: 600; cursor: pointer;
+  &:hover { background: #0D47A1; }
+  &:disabled { background: #B0BEC5; cursor: not-allowed; }
+}

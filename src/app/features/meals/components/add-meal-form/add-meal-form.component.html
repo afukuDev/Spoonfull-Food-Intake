@@ -14,7 +14,7 @@
       <label>菜名 <span class="required">*</span></label>
 
       @for (name of mealNames; track $index; let i = $index) {
-        <div class="input-with-action">
+        <div class="input-with-action autocomplete-slot">
           <input
             type="text"
             class="form-input meal-name-input"
@@ -23,9 +23,10 @@
             [name]="'mealName' + i"
             [(ngModel)]="mealNames[i]"
             (keydown.enter)="onMealNameEnter(i, $event)"
-            (input)="onMealNameInput()"
-            (blur)="onMealNameBlurAt(i)"
+            (input)="onMealNameInput(i, $event)"
+            (blur)="onMealNameBlurAt(i); closeSuggestions(i)"
             placeholder="例：紅燒豆腐"
+            autocomplete="off"
           />
           @if (getMealNameStatus(mealNames[i]) !== '') {
             <span
@@ -38,16 +39,24 @@
           <button
             type="button"
             class="btn-name-add"
-            (click)="addMealNameAt(i)"
+            (click)="addMealNameAtWithSuggestion(i)"
             title="再加一道"
           >＋</button>
           <button
             type="button"
             class="btn-name-remove"
-            (click)="removeMealNameAt(i)"
+            (click)="removeMealNameAtWithSuggestion(i)"
             [disabled]="mealNames.length <= 1"
             [title]="mealNames.length <= 1 ? '至少保留一列' : '移除這列'"
           >×</button>
+
+          @if (activeSuggestionSlot === i && (suggestions[i] ?? []).length > 0) {
+            <ul class="autocomplete-dropdown">
+              @for (s of (suggestions[i] ?? []); track s) {
+                <li (mousedown)="selectSuggestion(i, s)">{{ s }}</li>
+              }
+            </ul>
+          }
         </div>
       }
       <small class="form-hint">

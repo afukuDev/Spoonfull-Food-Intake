@@ -357,3 +357,23 @@
     line-height: 1.4;
   }
 }
+.devices-card {
+  .devices-desc {
+    font-size: 13px;
+    color: #607D8B;
+    margin: 0 0 16px;
+    line-height: 1.6;
+  }
+  .devices-actions { display: flex; }
+  .btn-devices {
+    background: #1565C0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover { background: #0D47A1; }
+  }
+}

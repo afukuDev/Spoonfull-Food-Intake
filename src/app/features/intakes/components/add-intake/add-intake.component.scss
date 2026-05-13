@@ -579,21 +579,178 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  gap: 10px;
   margin-bottom: 15px;
   padding: 10px;
   background: linear-gradient(135deg, #FFFFFF, #F8FFFE);
   border-radius: 8px;
   flex-shrink: 0;
 
-  h2 {
-    color: #00313C;
-    font-family: "Quicksand", sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    margin: 0;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  // 左：深色病患卡片
+  .patient-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #00313C;
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-width: 70px;
+    flex-shrink: 0;
+
+    .patient-room {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .patient-name {
+      font-size: 12px;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+  }
+
+  // 中：標題 + 配餐資訊（flex: 1 撐滿）
+  .label {
+    flex: 1;
+
+    .label-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      h4 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #00313C;
+      }
+
+      .btn-patient-menu {
+        font-size: 11px;
+        padding: 2px 8px;
+        background: #e0f5f0;
+        border: 1px solid #4a9d8e;
+        border-radius: 4px;
+        color: #00313C;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover { background: #c8ede6; }
+      }
+    }
+
+    p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: #4a9d8e;
+    }
+  }
+
+  // 右：上傳按鈕（nav-button primary 已有樣式，這裡確保靠右）
+  .nav-button { flex-shrink: 0; }
+}
+
+// 查看配餐 modal
+.patient-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.patient-menu-dialog {
+  background: #fff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .patient-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px;
+    background: #00313C;
+    color: #fff;
+
+    .patient-menu-title { font-size: 14px; font-weight: 700; }
+    .patient-menu-sub   { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+
+    .patient-menu-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+  }
+
+  .patient-menu-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+
+    .meal-section { margin-bottom: 12px; }
+
+    .meal-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      &.lunch  { color: #d97706; }
+      &.dinner { color: #4338ca; }
+    }
+
+    .meal-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 0;
+        font-size: 13px;
+        color: #374151;
+
+        &.primary { font-weight: 600; }
+
+        .first-tag {
+          font-size: 10px;
+          background: #4a9d8e;
+          color: #fff;
+          padding: 1px 5px;
+          border-radius: 3px;
+        }
+      }
+    }
+
+    .meal-empty { font-size: 12px; color: #9ca3af; }
+  }
+
+  .patient-menu-footer {
+    padding: 12px 16px;
+    text-align: right;
+    border-top: 1px solid #e5e7eb;
+
+    .patient-menu-btn-ok {
+      background: #00313C;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 20px;
+      font-size: 13px;
+      cursor: pointer;
+    }
   }
 }
 
@@ -793,6 +950,29 @@ button {
   border: none;
   border-radius: 10px;
   background: #00313c;
+  color: #ffffff;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-dialog__button--secondary {
+  border: 2px solid #00313c;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #00313c;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.error-dialog__button--danger {
+  border: none;
+  border-radius: 10px;
+  background: #c0392b;
   color: #ffffff;
   padding: 10px 18px;
   font-size: 15px;

@@ -24,9 +24,17 @@
           @if (beforeIntake.image) {
             <img [src]="beforeIntake.image!.toString()" alt="餐前照片">
           }
-          <div class="weight-value">{{ beforeIntake.weight_g | number:'1.0-1' }} g</div>
-          @if (beforeIntake.volume_ml > 0) {
-            <div class="volume-value">{{ beforeIntake.volume_ml | number:'1.0-1' }} ml</div>
+          @if (editingWeightPhase === '前') {
+            <div class="weight-edit">
+              <input type="number" [(ngModel)]="manualWeight" step="0.1" min="0" placeholder="g">
+              <button class="btn-save" (click)="saveWeight()" [disabled]="savingWeight">✓</button>
+              <button class="btn-cancel" (click)="cancelEditWeight()">✕</button>
+            </div>
+          } @else {
+            <div class="weight-value">
+              {{ beforeIntake.weight_g | number:'1.0-1' }} g
+              <button class="btn-edit-weight" (click)="startEditWeight('前')" title="手動輸入秤重">✎</button>
+            </div>
           }
         </div>
 
@@ -36,9 +44,17 @@
             <img [src]="afterIntake!.image!.toString()" alt="餐後照片">
           }
           @if (afterIntake) {
-            <div class="weight-value">{{ afterIntake.weight_g | number:'1.0-1' }} g</div>
-            @if (afterIntake.volume_ml > 0) {
-              <div class="volume-value">{{ afterIntake.volume_ml | number:'1.0-1' }} ml</div>
+            @if (editingWeightPhase === '後') {
+              <div class="weight-edit">
+                <input type="number" [(ngModel)]="manualWeight" step="0.1" min="0" placeholder="g">
+                <button class="btn-save" (click)="saveWeight()" [disabled]="savingWeight">✓</button>
+                <button class="btn-cancel" (click)="cancelEditWeight()">✕</button>
+              </div>
+            } @else {
+              <div class="weight-value">
+                {{ afterIntake.weight_g | number:'1.0-1' }} g
+                <button class="btn-edit-weight" (click)="startEditWeight('後')" title="手動輸入秤重">✎</button>
+              </div>
             }
           } @else {
             <div class="pending">尚未記錄</div>
@@ -47,26 +63,125 @@
 
       </div>
 
-      <!-- Consumption summary -->
-      @if (afterIntake) {
+      <!-- Consumption summary — 僅在 AI 分析完成後顯示 -->
+      @if (afterIntake && vlmStatus === 'done') {
         <div class="summary-card">
           <h3>攝取摘要</h3>
           <div class="summary-grid">
             <div class="summary-item">
-              <span class="label">攝取量</span>
-              <span class="value">{{ consumedWeight | number:'1.0-1' }} g
+              <span class="label">進食量</span>
+              <span class="value">
+                {{ consumedWeight | number:'1.0-1' }} g
                 @if (consumedVolume > 0) { / {{ consumedVolume | number:'1.0-1' }} ml }
               </span>
             </div>
-            <div class="summary-item">
-              <span class="label">剩食率</span>
-              <span class="value rate" [class.good]="leftoverRate >= 70" [class.warn]="leftoverRate >= 40 && leftoverRate < 70" [class.alert]="leftoverRate < 40">
-                {{ leftoverRate | number:'1.0-1' }} %
-              </span>
-            </div>
+            @if (afterIntake?.vlm_result?.after?.intake_assessment) {
+              <div class="summary-item">
+                <span class="label">攝取評估</span>
+                <span class="value assess"
+                  [class.good]="afterIntake!.vlm_result!.after!.intake_assessment === '攝取量充足'"
+                  [class.warn]="afterIntake!.vlm_result!.after!.intake_assessment === '攝取量尚可' || afterIntake!.vlm_result!.after!.intake_assessment === '攝取量不足'"
+                  [class.alert]="afterIntake!.vlm_result!.after!.intake_assessment === '攝取量嚴重不足'">
+                  {{ afterIntake!.vlm_result!.after!.intake_assessment }}
+                </span>
+              </div>
+            }
           </div>
         </div>
       }
+
+      <!-- VLM AI 分析區塊 -->
+      <div class="vlm-card" [class]="'vlm-' + (vlmStatus ?? 'none')">
+
+        <div class="vlm-header">
+          <span class="vlm-icon">🤖</span>
+          <h3>AI 飲食分析</h3>
+          <span class="vlm-status-badge">{{ vlmStatusLabel }}</span>
+        </div>
+
+        <!-- 等待 / 分析中 -->
+        @if (vlmStatus === 'pending' || vlmStatus === 'processing') {
+          <div class="vlm-loading">
+            <div class="spinner"></div>
+            <p>{{ vlmStatusLabel }}</p>
+            <p class="vlm-hint">分析完成後將自動顯示結果，每 15 秒自動更新</p>
+          </div>
+        }
+
+        <!-- 無餐後資料 -->
+        @if (!afterIntake) {
+          <div class="vlm-empty">尚未上傳餐後資料，拍攝完成後將自動觸發 AI 分析</div>
+        }
+
+        <!-- 分析完成 -->
+        @if (vlmStatus === 'done' && afterIntake?.vlm_result) {
+          <div class="vlm-result">
+
+            <!-- 剩食概覽 -->
+            @if (afterIntake!.vlm_result!.after) {
+              <div class="vlm-overview">
+                <div class="vlm-stat">
+                  <span class="stat-label">整體剩食率</span>
+                  <span class="stat-value"
+                    [class.good]="afterIntake!.vlm_result!.after!.overall_remaining_percent <= 20"
+                    [class.warn]="afterIntake!.vlm_result!.after!.overall_remaining_percent > 20 && afterIntake!.vlm_result!.after!.overall_remaining_percent <= 50"
+                    [class.alert]="afterIntake!.vlm_result!.after!.overall_remaining_percent > 50">
+                    {{ afterIntake!.vlm_result!.after!.overall_remaining_percent }}%
+                  </span>
+                </div>
+                @if (scaleRemainingRate !== null) {
+                  <div class="vlm-stat">
+                    <span class="stat-label">整體剩食率（秤重）</span>
+                    <span class="stat-value"
+                      [class.good]="scaleRemainingRate <= 20"
+                      [class.warn]="scaleRemainingRate > 20 && scaleRemainingRate <= 50"
+                      [class.alert]="scaleRemainingRate > 50">
+                      {{ scaleRemainingRate | number:'1.0-1' }}%
+                    </span>
+                  </div>
+                }
+                <div class="vlm-stat">
+                  <span class="stat-label">攝取評估</span>
+                  <span class="stat-value"
+                    [class.good]="afterIntake!.vlm_result!.after!.intake_assessment === '攝取量充足'"
+                    [class.warn]="afterIntake!.vlm_result!.after!.intake_assessment === '攝取量尚可' || afterIntake!.vlm_result!.after!.intake_assessment === '攝取量不足'"
+                    [class.alert]="afterIntake!.vlm_result!.after!.intake_assessment === '攝取量嚴重不足'">
+                    {{ afterIntake!.vlm_result!.after!.intake_assessment }}
+                  </span>
+                </div>
+                <!-- 估計攝取量（AI 目測，非磅秤數據，暫時隱藏）-->
+              </div>
+            }
+
+            <!-- 各食物剩食橫條圖 -->
+            @if (afterIntake!.vlm_result!.after?.food_items?.length) {
+              <div class="dish-chart-wrap">
+                <canvas #dishChart></canvas>
+              </div>
+            }
+
+            <!-- 國健署建議 -->
+            @if (afterIntake!.vlm_result!.recommendation) {
+              <div class="vlm-recommendation">
+                <h4>🏥 營養師建議（依國健署 DRI）</h4>
+                <p>{{ afterIntake!.vlm_result!.recommendation }}</p>
+              </div>
+            }
+
+          </div>
+        }
+
+        <!-- 分析失敗 -->
+        @if (vlmStatus === 'failed') {
+          <div class="vlm-error">
+            ❌ AI 分析失敗
+            @if (afterIntake?.vlm_result?.error) {
+              <span class="error-detail">：{{ afterIntake!.vlm_result!.error }}</span>
+            }
+          </div>
+        }
+
+      </div>
 
     </div>
   }

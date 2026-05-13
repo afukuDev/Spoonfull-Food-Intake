@@ -79,6 +79,15 @@
     <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
   </div>
 
+  <!-- 機台管理 -->
+  <div class="setup-card devices-card">
+    <h2 class="setup-title">機台管理</h2>
+    <p class="devices-desc">管理已連線的採集機台（小 Nano），包含審核新機台、查看連線狀態與健康資訊。</p>
+    <div class="devices-actions">
+      <button class="btn-devices" (click)="goToDevices()">前往機台管理 →</button>
+    </div>
+  </div>
+
   <!-- WLED Control -->
   <div class="setup-card wled-card">
     <h2 class="setup-title wled-toggle" (click)="wledExpanded = !wledExpanded">

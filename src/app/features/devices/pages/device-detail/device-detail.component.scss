@@ -1,0 +1,180 @@
+.detail-page {
+  display: flex;
+  min-height: 100vh;
+  background: #F5F7FA;
+}
+
+.page-content {
+  flex: 1;
+  padding: 32px;
+  max-width: 760px;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  background: #ECEFF1; color: #37474F;
+  border: none; border-radius: 8px;
+  padding: 8px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  &:hover { background: #CFD8DC; }
+}
+
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px;
+  .crumb { color: #546E7A;
+    &.link { color: #1565C0; cursor: pointer; &:hover { text-decoration: underline; } }
+  }
+  .sep { color: #CFD8DC; }
+}
+
+.state-msg { padding: 20px; text-align: center; color: #546E7A;
+  &.error { color: #C62828; }
+}
+
+// ── 카드 ──────────────────────────────────────────
+.detail-card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #E0E0E0;
+  padding: 28px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .header-left {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+
+  .header-actions {
+    display: flex; gap: 8px;
+  }
+}
+
+.device-name {
+  font-size: 22px; font-weight: 700; color: #1A237E; margin: 0;
+}
+
+.name-input {
+  font-size: 20px; font-weight: 700; color: #1A237E;
+  border: 2px solid #1565C0; border-radius: 8px;
+  padding: 6px 12px; outline: none; min-width: 200px;
+}
+
+.status-badge {
+  font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 12px;
+  &.online  { background: #E8F5E9; color: #2E7D32; }
+  &.offline { background: #ECEFF1; color: #607D8B; }
+  &.pending { background: #FFF9C4; color: #F57F17; }
+}
+
+.btn-edit {
+  background: #E3F2FD; color: #1565C0; border: 1px solid #90CAF9;
+  border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; &:hover { background: #BBDEFB; }
+}
+
+.btn-save {
+  background: #1565C0; color: white; border: none;
+  border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; &:hover { background: #0D47A1; }
+  &:disabled { background: #B0BEC5; cursor: not-allowed; }
+}
+
+.btn-cancel {
+  background: #ECEFF1; color: #546E7A; border: none;
+  border-radius: 8px; padding: 8px 16px; font-size: 13px;
+  cursor: pointer; &:hover { background: #CFD8DC; }
+}
+
+.alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
+  &.error { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+}
+
+// ── sections ──────────────────────────────────────
+.sections { display: flex; flex-direction: column; gap: 24px; }
+
+.info-section { }
+
+.section-title {
+  font-size: 12px; font-weight: 700; color: #546E7A;
+  text-transform: uppercase; letter-spacing: .05em;
+  margin: 0 0 10px;
+  display: flex; align-items: center; gap: 10px;
+
+  &.danger { color: #C62828; }
+  &.collapsible {
+    cursor: pointer; user-select: none;
+    &:hover { color: #1565C0; }
+  }
+
+  .locked-hint {
+    font-size: 11px; color: #90A4AE; text-transform: none;
+    letter-spacing: 0; font-weight: 400;
+  }
+
+  .chevron {
+    margin-left: auto;
+    font-size: 18px; color: #B0BEC5;
+    display: inline-block;
+    transform: rotate(0deg);
+    transition: transform .2s;
+    &.open { transform: rotate(90deg); }
+  }
+}
+
+.info-grid {
+  background: #FAFAFA; border-radius: 10px;
+  border: 1px solid #ECEFF1; overflow: hidden;
+}
+
+.info-row {
+  display: flex; align-items: center;
+  padding: 12px 18px; font-size: 13px;
+  border-bottom: 1px solid #ECEFF1;
+  &:last-child { border-bottom: none; }
+
+  .label { color: #90A4AE; min-width: 100px; font-size: 12px; font-weight: 600; }
+  .value {
+    color: #263238; font-weight: 500;
+    &.mono { font-family: monospace; font-size: 12px; }
+    &.locked { color: #607D8B; }
+    &.online-text { color: #2E7D32; font-weight: 700; }
+  }
+}
+
+.status-dot {
+  font-size: 14px; margin-right: 4px;
+  &.online  { color: #4CAF50; }
+  &.offline { color: #9E9E9E; }
+  &.pending { color: #FFA000; }
+}
+
+// ── 危險區 ────────────────────────────────────────
+.danger-zone {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #FFCDD2;
+}
+
+.danger-desc { font-size: 13px; color: #90A4AE; margin: 0 0 14px; }
+
+.btn-danger {
+  background: #FFEBEE; color: #C62828;
+  border: 1px solid #FFCDD2; border-radius: 8px;
+  padding: 9px 20px; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  &:hover { background: #FFCDD2; }
+}

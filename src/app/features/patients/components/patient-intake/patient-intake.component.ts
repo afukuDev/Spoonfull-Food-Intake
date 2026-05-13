@@ -23,6 +23,7 @@ export class PatientIntakeComponent implements OnInit, OnChanges, OnDestroy {
 
   ltcPatient: LTCPatient | null = null;
   intakes: IntakeRecord[] = [];
+  expandedIntakeId: number | null = null;
   // Pagination state
   pageSizeOptions: number[] = [5, 10, 20];
   pageSize: number = 4;
@@ -220,6 +221,10 @@ public getConsumedPercentage(intake: IntakeRecord): string {
     }
   }
   
+  toggleMenu(intakeId: number): void {
+    this.expandedIntakeId = this.expandedIntakeId === intakeId ? null : intakeId;
+  }
+
   navigateToIntakeReport(intakeId: number): void {
     if (this.patientId && intakeId) {
       this.router.navigate(['/patient-info', this.patientId, 'intakes', intakeId, 'view']);

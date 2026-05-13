@@ -1,0 +1,131 @@
+<div class="wizard-page">
+  <app-menu-bar></app-menu-bar>
+
+  <div class="wizard-content">
+
+    <!-- 麵包屑 -->
+    <div class="breadcrumb">
+      <span class="crumb link" (click)="backToList()">機台管理</span>
+      <span class="sep">›</span>
+      <span class="crumb">新增機台精靈</span>
+    </div>
+
+    <div class="wizard-card">
+      <h1 class="wizard-title">機台設定精靈</h1>
+
+      <!-- 步驟條 -->
+      <div class="step-bar">
+        @for (s of [1,2,3]; track s) {
+          <div class="step-item" [class.active]="step === s" [class.done]="step > s">
+            <div class="step-circle">{{ step > s ? '✓' : s }}</div>
+            <div class="step-label">
+              @switch (s) {
+                @case (1) { 確認硬體資訊 }
+                @case (2) { 指派代號 }
+                @case (3) { 完成 }
+              }
+            </div>
+          </div>
+          @if (s < 3) { <div class="step-line" [class.done]="step > s"></div> }
+        }
+      </div>
+
+      <!-- ══ Step 1：確認硬體資訊 ══ -->
+      @if (step === 1) {
+        <div class="step-body">
+          <h2 class="step-heading">Step 1 — 確認機台硬體資訊</h2>
+
+          @if (incomingDevice) {
+            <p class="step-desc">以下為機台自動回報的資訊，請確認後繼續。</p>
+            <div class="info-grid">
+              <div class="info-row"><span class="info-label">硬體序號</span><span class="info-value mono">{{ serial }}</span></div>
+              <div class="info-row"><span class="info-label">主機名稱</span><span class="info-value">{{ hostname }}</span></div>
+              <div class="info-row"><span class="info-label">Tailscale IP</span><span class="info-value mono">{{ ip || '未知' }}</span></div>
+              <div class="info-row"><span class="info-label">申請時間</span><span class="info-value">{{ incomingDevice.registered_at | date:'yyyy/MM/dd HH:mm' }}</span></div>
+            </div>
+          } @else {
+            <p class="step-desc">找不到待審核的機台。請先確認小 Nano 已開機並執行 <code>device_register.py</code>，機台出現在清單後再點「審核並指派」。</p>
+            <div class="notice warn">
+              若機台已開機但未出現，請至機台管理頁等待，或手動確認網路連線。
+            </div>
+          }
+        </div>
+      }
+
+      <!-- ══ Step 2：指派代號 ══ -->
+      @if (step === 2) {
+        <div class="step-body">
+          <h2 class="step-heading">Step 2 — 指派機台代號</h2>
+          <p class="step-desc">機台代號為系統唯一識別碼，一旦指派後若需更改請先移除再重新審核。</p>
+
+          <div class="form-group">
+            <label>機台代號 <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="deviceId"
+                   placeholder="例：machine_1"
+                   [class.invalid]="deviceIdError" />
+            @if (deviceIdError) {
+              <small class="field-error">{{ deviceIdError }}</small>
+            }
+            <small class="hint">只允許小寫英數字、底線（_）、連字號（-）</small>
+          </div>
+
+          <div class="form-group">
+            <label>顯示名稱</label>
+            <input type="text" [(ngModel)]="displayName"
+                   [placeholder]="hostname || '例：小Nano一號'" />
+            <small class="hint">選填，不填則使用主機名稱</small>
+          </div>
+
+          @if (saveError) {
+            <div class="notice error">{{ saveError }}</div>
+          }
+        </div>
+      }
+
+      <!-- ══ Step 3：完成 ══ -->
+      @if (step === 3) {
+        <div class="step-body center">
+          @if (result) {
+            <div class="success-icon">✅</div>
+            <h2>機台已成功設定！</h2>
+            <div class="result-info">
+              <div class="info-row">
+                <span class="info-label">機台代號</span>
+                <span class="info-value mono">{{ result.device_id }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">顯示名稱</span>
+                <span class="info-value">{{ result.display_name }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">IP</span>
+                <span class="info-value mono">{{ result.tailscale_ip || '—' }}</span>
+              </div>
+            </div>
+            <p class="step-desc center-desc">機台下次發送心跳時將自動取得指派的代號，無需在機台端手動設定。</p>
+          } @else {
+            <div class="success-icon">ℹ️</div>
+            <h2>等待機台上線</h2>
+            <p class="step-desc center-desc">請確認小 Nano 已連網並執行 <code>start_nano_backend.sh</code>，機台將自動完成註冊。</p>
+          }
+        </div>
+      }
+
+      <!-- 按鈕列 -->
+      <div class="wizard-actions">
+        @if (step > 1 && step < 3) {
+          <button class="btn-back" (click)="back()">← 上一步</button>
+        }
+        @if (step < 3) {
+          <button class="btn-next" (click)="next()" [disabled]="saving || (step===1 && !incomingDevice)">
+            {{ step === 2 ? (saving ? '指派中…' : '確認指派') : '下一步 →' }}
+          </button>
+        }
+        @if (step === 3) {
+          <button class="btn-next" (click)="finish()">完成，回到機台管理</button>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>

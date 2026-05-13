@@ -13,6 +13,13 @@ export interface CaptureError {
   details: string[];
 }
 
+export interface CaptureZipResult {
+  rgbBlob: Blob;
+  csvBlob: Blob;
+  netWeight: number;
+  weightBleOk: boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class CaptureService {
   constructor(
@@ -22,12 +29,7 @@ export class CaptureService {
     private appConfig: AppConfigService,
   ) {}
 
-  async capture(
-    machineIp: string,
-    assignment: MealAssignment,
-    mealPhase: '前' | '後',
-    intakes: IntakeRecord[]
-  ): Promise<IntakeRecord> {
+  async captureZip(machineIp: string): Promise<CaptureZipResult> {
     const zipBlob = await firstValueFrom(
       this.http.post(`${machineIp}/api/capture/meal/`, {}, { responseType: 'blob', withCredentials: false })
     );
@@ -44,24 +46,29 @@ export class CaptureService {
     if (!csvBlob) throw new Error('depth.csv not found in ZIP');
 
     let netWeight = 0;
+    let weightBleOk = true;
     try {
-      netWeight = JSON.parse(await weightBlob.text())?.net_weight ?? 0;
-    } catch { /* keep 0 */ }
+      const parsed = JSON.parse(await weightBlob.text());
+      netWeight = parsed?.net_weight ?? 0;
+      weightBleOk = parsed?.weight_ble_ok !== false;
+    } catch { /* keep defaults */ }
+
+    return { rgbBlob, csvBlob, netWeight, weightBleOk };
+  }
+
+  async submitCapture(
+    assignment: MealAssignment,
+    mealPhase: '前' | '後',
+    zipResult: CaptureZipResult
+  ): Promise<IntakeRecord> {
+    const { rgbBlob, csvBlob, netWeight } = zipResult;
 
     const formData = new FormData();
     formData.append('meal', assignment.meal.toString());
     formData.append('ltc_patient', (assignment.ltc_patient || 0).toString());
     formData.append('weight_g', netWeight.toString());
 
-    if (mealPhase === '前') {
-      formData.append('volume_ml', '100');
-    } else {
-      const before = intakes.find(r => r.meal_phase === '前');
-      if (before && before.weight_g > 0) {
-        const consumed = ((before.weight_g - netWeight) / before.weight_g) * 100;
-        formData.append('volume_ml', Math.max(0, Math.min(100, consumed)).toFixed(2));
-      }
-    }
+    // volume_ml 由後端或手動輸入決定，前端拍照時不帶入
 
     formData.append('recorded_at', new Date().toISOString());
     formData.append('meal_phase', mealPhase);
@@ -74,6 +81,16 @@ export class CaptureService {
     formData.append('recorded_by', user.email?.split('@')[0] ?? 'Unknown');
 
     return await firstValueFrom(this.intakeService.createIntake(formData)) as IntakeRecord;
+  }
+
+  async capture(
+    machineIp: string,
+    assignment: MealAssignment,
+    mealPhase: '前' | '後',
+    intakes: IntakeRecord[]
+  ): Promise<IntakeRecord> {
+    const zipResult = await this.captureZip(machineIp);
+    return this.submitCapture(assignment, mealPhase, zipResult);
   }
 
   async buildErrorDetails(error: unknown, fallbackTitle = '伺服器錯誤'): Promise<CaptureError> {

@@ -58,6 +58,9 @@ export class AddMealFormComponent implements OnInit {
   knownMealNames: Set<string> = new Set();
   nameConfirmed = false;
   showNewNameDialog = false;
+
+  suggestions: string[][] = [[]];
+  activeSuggestionSlot: number = -1;
   pendingNewNameText = '';
 
   serveDateOptions: { value: string; label: string }[] = [];
@@ -133,11 +136,54 @@ export class AddMealFormComponent implements OnInit {
     return this.knownMealNames.has(trimmed) ? 'existing' : 'new';
   }
 
-  // === New-name confirmation dialog ===
+  // === Autocomplete suggestions ===
 
-  onMealNameInput(): void {
+  onMealNameInput(index: number, event: Event): void {
+    this.nameConfirmed = false;
+    const q = ((event.target as HTMLInputElement).value || '').trim();
+    if (!this.suggestions[index]) this.suggestions[index] = [];
+    if (q.length === 0) {
+      this.suggestions[index] = [];
+      this.activeSuggestionSlot = -1;
+      return;
+    }
+    this.suggestions[index] = Array.from(this.knownMealNames)
+      .filter(n => n.includes(q))
+      .sort((a, b) => {
+        const ai = a.indexOf(q), bi = b.indexOf(q);
+        if (ai !== bi) return ai - bi;
+        return a.localeCompare(b, 'zh-Hant');
+      })
+      .slice(0, 8);
+    this.activeSuggestionSlot = q.length > 0 ? index : -1;
+  }
+
+  selectSuggestion(index: number, name: string): void {
+    this.mealNames[index] = name;
+    this.suggestions[index] = [];
+    this.activeSuggestionSlot = -1;
     this.nameConfirmed = false;
   }
+
+  closeSuggestions(index: number): void {
+    setTimeout(() => {
+      if (this.suggestions[index]) this.suggestions[index] = [];
+      if (this.activeSuggestionSlot === index) this.activeSuggestionSlot = -1;
+    }, 150);
+  }
+
+  addMealNameAtWithSuggestion(index: number): void {
+    if (!this.suggestions[index]) this.suggestions[index] = [];
+    this.suggestions.splice(index + 1, 0, []);
+    this.addMealNameAt(index);
+  }
+
+  removeMealNameAtWithSuggestion(index: number): void {
+    this.suggestions.splice(index, 1);
+    this.removeMealNameAt(index);
+  }
+
+  // === New-name confirmation dialog ===
 
   onMealNameBlurAt(index: number): void {
     const name = (this.mealNames[index] || '').trim();

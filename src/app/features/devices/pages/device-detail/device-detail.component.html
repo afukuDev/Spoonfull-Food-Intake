@@ -1,0 +1,143 @@
+<div class="detail-page">
+  <app-menu-bar></app-menu-bar>
+
+  <div class="page-content">
+
+    <!-- 返回 + 麵包屑 -->
+    <div class="top-nav">
+      <button class="btn-back" (click)="back()">← 返回機台管理</button>
+      <div class="breadcrumb">
+        <span class="crumb link" (click)="back()">機台管理</span>
+        <span class="sep">›</span>
+        <span class="crumb">{{ device?.display_name || device?.hostname || '詳細資訊' }}</span>
+      </div>
+    </div>
+
+    @if (loading) { <div class="state-msg">載入中…</div> }
+    @if (error)   { <div class="state-msg error">{{ error }}</div> }
+
+    @if (device) {
+      <div class="detail-card">
+
+        <!-- 標題列 -->
+        <div class="card-header">
+          <div class="header-left">
+            @if (editing) {
+              <input class="name-input" [(ngModel)]="editName" placeholder="顯示名稱" autofocus />
+            } @else {
+              <h1 class="device-name">{{ device.display_name || device.hostname }}</h1>
+            }
+            <span class="status-badge" [class]="statusClass()">{{ statusLabel() }}</span>
+          </div>
+          <div class="header-actions">
+            @if (!editing) {
+              <button class="btn-edit" (click)="startEdit()">✎ 編輯</button>
+            } @else {
+              <button class="btn-save" (click)="save()" [disabled]="saving">
+                {{ saving ? '儲存中…' : '✓ 儲存' }}
+              </button>
+              <button class="btn-cancel" (click)="cancelEdit()">✕ 取消</button>
+            }
+          </div>
+        </div>
+
+        @if (saveError) {
+          <div class="alert error">{{ saveError }}</div>
+        }
+
+        <div class="sections">
+
+          <!-- 識別資訊 -->
+          <section class="info-section">
+            <h2 class="section-title collapsible" (click)="toggle('identity')">
+              識別資訊
+              <span class="locked-hint">🔒 固定不可修改</span>
+              <span class="chevron" [class.open]="!collapsed['identity']">›</span>
+            </h2>
+            @if (!collapsed['identity']) {
+              <div class="info-grid">
+                <div class="info-row">
+                  <span class="label">機台代號</span>
+                  <span class="value mono locked">{{ device.device_id }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">硬體序號</span>
+                  <span class="value mono locked">{{ device.serial }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">主機名稱</span>
+                  <span class="value mono locked">{{ device.hostname || '—' }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Tailscale IP</span>
+                  <span class="value mono locked">{{ device.tailscale_ip || '—' }}</span>
+                </div>
+              </div>
+            }
+          </section>
+
+          <!-- 連線狀態 -->
+          <section class="info-section">
+            <h2 class="section-title collapsible" (click)="toggle('connection')">
+              連線狀態
+              <span class="chevron" [class.open]="!collapsed['connection']">›</span>
+            </h2>
+            @if (!collapsed['connection']) {
+              <div class="info-grid">
+                <div class="info-row">
+                  <span class="label">目前狀態</span>
+                  <span class="value">
+                    <span class="status-dot" [class]="statusClass()">●</span>
+                    {{ statusLabel() }}
+                  </span>
+                </div>
+                <div class="info-row">
+                  <span class="label">最後上線</span>
+                  <span class="value" [class.online-text]="device.is_online">
+                    {{ lastSeenLabel() }}
+                  </span>
+                </div>
+                <div class="info-row">
+                  <span class="label">秤重來源</span>
+                  <span class="value">
+                    {{ device.health?.weight_source === 'ble' ? '📡 BLE 藍芽' : '🔌 有線串口' }}
+                  </span>
+                </div>
+              </div>
+            }
+          </section>
+
+          <!-- 時間記錄（預設收合） -->
+          <section class="info-section">
+            <h2 class="section-title collapsible" (click)="toggle('timestamps')">
+              時間記錄
+              <span class="chevron" [class.open]="!collapsed['timestamps']">›</span>
+            </h2>
+            @if (!collapsed['timestamps']) {
+              <div class="info-grid">
+                <div class="info-row">
+                  <span class="label">註冊時間</span>
+                  <span class="value">{{ formatDate(device.registered_at) }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">核准時間</span>
+                  <span class="value">{{ formatDate(device.approved_at) }}</span>
+                </div>
+              </div>
+            }
+          </section>
+
+        </div>
+
+        <!-- 危險區 -->
+        <div class="danger-zone">
+          <h2 class="section-title danger">危險操作</h2>
+          <p class="danger-desc">移除後機台需重新向 NUC 申請審核，連線記錄將清除。</p>
+          <button class="btn-danger" (click)="deleteDevice()">移除此機台</button>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</div>

@@ -16,9 +16,11 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class PlateTypeLabelPipe implements PipeTransform {
   private static readonly LABEL_MAP: Record<string, string> = {
-    '金属板': '金屬鐵盤',
-    '金属碗': '金屬碗',
-    '陶瓷碗': '陶瓷碗',
+    '金属板':        '金屬鐵盤',
+    '金属碗':        '金屬碗',
+    '免洗便當盒_無格': '免洗便當盒（無格）',
+    '免洗便當盒_3格': '免洗便當盒（3格）',
+    '免洗便當盒_4格': '免洗便當盒（4格）',
   };
 
   transform(value: string | null | undefined): string {

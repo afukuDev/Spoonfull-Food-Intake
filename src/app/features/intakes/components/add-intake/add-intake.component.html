@@ -36,7 +36,19 @@
   <!-- Show Add Intake Section -->
 @if (scanResult && hasAvailableAssignment) {
   <div class="header-section">
-    <h2>新增食物攝取紀錄</h2>
+    @if (patient) {
+      <div class="patient-card">
+        <span class="patient-room">{{ patient.room_number }}-{{ patient.bed_number }}</span>
+        <span class="patient-name">{{ patient.name }}</span>
+      </div>
+    }
+    <div class="label">
+      <div class="label-heading-row">
+        <h4>請選擇用餐時間</h4>
+        <button type="button" class="btn-patient-menu" (click)="openPatientMenu()" title="查看今日配餐">📋 查看配餐</button>
+      </div>
+      <p>{{ mealPeriodAssignmentLabel }}</p>
+    </div>
     <button class="nav-button primary"
       (click)="openCapturePopup()"
       [disabled]="mealPhaseStatus == 'done' || !settingsService.machineIp || !selectedMealType || isLoadingPhase">
@@ -114,6 +126,35 @@
     (cancelled)="onCaptureCancelled()">
   </app-pop-up>
 
+  <!-- BLE Weight Error Dialog -->
+  <ng-container *ngIf="showBleErrorDialog">
+    <div class="error-dialog-backdrop">
+      <div class="error-dialog" (click)="$event.stopPropagation()">
+        <div class="error-dialog__header">
+          <h3>⚠️ 無線秤重模組無法連線</h3>
+        </div>
+        <div class="error-dialog__body">
+          <ng-container *ngIf="!bleErrorConfirmed">
+            <p>目前無法從 ESP32 取得秤重資料，可能是藍芽連線中斷。</p>
+            <p>請確認秤重模組電源正常後點擊「重試」，或點擊「確認」略過秤重繼續記錄。</p>
+          </ng-container>
+          <ng-container *ngIf="bleErrorConfirmed">
+            <p>⚠️ <strong>此餐無法記錄秤重，請通知技術人員。</strong></p>
+            <p>紀錄將以重量 0g 儲存，後續可由管理員修正。</p>
+          </ng-container>
+        </div>
+        <div class="error-dialog__footer" *ngIf="!bleErrorConfirmed">
+          <button class="error-dialog__button--secondary" (click)="onBleRetry()">🔄 重試</button>
+          <button class="error-dialog__button" (click)="onBleConfirm()">確認</button>
+        </div>
+        <div class="error-dialog__footer" *ngIf="bleErrorConfirmed">
+          <button class="error-dialog__button--secondary" (click)="onBleDialogClose()">取消</button>
+          <button class="error-dialog__button--danger" (click)="onBleConfirmedSubmit()">仍要記錄（0g）</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
   <ng-container *ngIf="showErrorDialog">
     <div class="error-dialog-backdrop" (click)="closeErrorDialog()">
       <div class="error-dialog" (click)="$event.stopPropagation()">
@@ -135,6 +176,46 @@
       <div class="spinner"></div>
       <p class="loading-text">上傳食物攝取記錄中…</p>
     </div>
-  </ng-container>  
+  </ng-container>
+
+  <!-- 查看配餐 modal -->
+  <div *ngIf="patientMenuVisible" class="patient-menu-overlay" (click)="closePatientMenu()">
+    <div class="patient-menu-dialog" (click)="$event.stopPropagation()">
+      <div class="patient-menu-header">
+        <div>
+          <div class="patient-menu-title">📋 {{ patient?.room_number }}-{{ patient?.bed_number }} {{ patient?.name }} 今日配餐</div>
+          <div class="patient-menu-sub">{{ patientMenuDateLabel }}</div>
+        </div>
+        <button class="patient-menu-close" (click)="closePatientMenu()">×</button>
+      </div>
+      <div class="patient-menu-body">
+        <div class="meal-section">
+          <div class="meal-section-title lunch">☀ 午餐（{{ patientTodayLunchMeals.length }} 道）</div>
+          <ul *ngIf="patientTodayLunchMeals.length > 0" class="meal-list">
+            <li *ngFor="let m of patientTodayLunchMeals; let i = index" [class.primary]="i === 0">
+              <span class="dot">•</span>
+              <span class="meal-name">{{ m.meal_name }}</span>
+              <span class="first-tag" *ngIf="i === 0">首選</span>
+            </li>
+          </ul>
+          <div *ngIf="patientTodayLunchMeals.length === 0" class="meal-empty">今日午餐未配餐</div>
+        </div>
+        <div class="meal-section">
+          <div class="meal-section-title dinner">🌙 晚餐（{{ patientTodayDinnerMeals.length }} 道）</div>
+          <ul *ngIf="patientTodayDinnerMeals.length > 0" class="meal-list">
+            <li *ngFor="let m of patientTodayDinnerMeals; let i = index" [class.primary]="i === 0">
+              <span class="dot">•</span>
+              <span class="meal-name">{{ m.meal_name }}</span>
+              <span class="first-tag" *ngIf="i === 0">首選</span>
+            </li>
+          </ul>
+          <div *ngIf="patientTodayDinnerMeals.length === 0" class="meal-empty">今日晚餐未配餐</div>
+        </div>
+      </div>
+      <div class="patient-menu-footer">
+        <button class="patient-menu-btn-ok" (click)="closePatientMenu()">關閉</button>
+      </div>
+    </div>
+  </div>
 
 </div>

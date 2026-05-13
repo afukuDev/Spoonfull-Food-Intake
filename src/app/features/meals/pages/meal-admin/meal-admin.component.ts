@@ -77,9 +77,11 @@ export class MealAdminComponent implements OnInit {
   editError: string | null = null;
 
   plateTypeOptions = [
-    { value: '金属板', label: '金屬鐵盤' },
-    { value: '金属碗', label: '金屬碗' },
-    { value: '陶瓷碗', label: '陶瓷碗' },
+    { value: '金属板',        label: '金屬鐵盤' },
+    { value: '金属碗',        label: '金屬碗' },
+    { value: '免洗便當盒_無格', label: '免洗便當盒（無格）' },
+    { value: '免洗便當盒_3格', label: '免洗便當盒（3格）' },
+    { value: '免洗便當盒_4格', label: '免洗便當盒（4格）' },
   ];
 
   constructor(

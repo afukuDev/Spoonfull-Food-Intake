@@ -60,7 +60,8 @@ export class PatientInfoComponent implements OnInit {
   loading: boolean = true;
   error: string | null = null;
 
-  currentView: string = 'default'; 
+  currentView: string = 'default';
+  viewIntakeId: number = 0;
 
   lunchHasMeal: boolean = false;
   dinnerHasMeal: boolean = false;
@@ -153,10 +154,9 @@ export class PatientInfoComponent implements OnInit {
 
       const match = path.match(/\/patient-info\/(\d+)\/intakes\/(\d+)\/view$/);
       if (match) {
-        this.patientId = parseInt(match[1], 10);
-        const intakeId = parseInt(match[2], 10);
-        console.log('Patient ID:', this.patientId);
-        console.log('Intake ID:', intakeId);
+        this.patientId    = parseInt(match[1], 10);
+        this.viewIntakeId = parseInt(match[2], 10);
+        console.log('Patient ID:', this.patientId, 'Intake ID:', this.viewIntakeId);
       }
     }
     else {

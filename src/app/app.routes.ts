@@ -17,6 +17,9 @@ import { NotificationComponent } from './features/engineering/components/notif/n
 import { PopUpComponent } from './shared/components/pop-up/pop-up.component';
 import { EngineeringComponent } from './pages/engineering/engineering.component';
 import { ForbiddenComponent } from './pages/forbidden/forbidden.component';
+import { DeviceListComponent } from './features/devices/pages/device-list/device-list.component';
+import { DeviceWizardComponent } from './features/devices/pages/device-wizard/device-wizard.component';
+import { DeviceDetailComponent } from './features/devices/pages/device-detail/device-detail.component';
 import { MealAdminComponent } from './features/meals/pages/meal-admin/meal-admin.component';
 import { AssignmentsWeekComponent } from './features/assignments/pages/assignments-week/assignments-week.component';
 import { moduleGuard } from './guards/module.guard';
@@ -59,6 +62,9 @@ export const routes: Routes = [
     { path: 'patient-info/:id/intakes/:intakeId/view', canActivate: [authGuard, moduleGuard], component: PatientInfoComponent },
 
     { path: 'settings', canActivate: [authGuard, moduleGuard], component: SettingsComponent },
+    { path: 'devices', canActivate: [authGuard, moduleGuard], component: DeviceListComponent },
+    { path: 'devices/register', canActivate: [authGuard, moduleGuard], component: DeviceWizardComponent },
+    { path: 'devices/:id', canActivate: [authGuard, moduleGuard], component: DeviceDetailComponent },
 
     //Machine interface routes
     { path: 'patients', canActivate: [authGuard], component: PatientsComponent },
